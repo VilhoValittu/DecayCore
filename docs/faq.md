@@ -21,6 +21,10 @@ No. CamillaDSP is one option. DecayCore also writes ready-made files for Roon, J
 
 No. Most of the work comes from controlled cuts and modest shaping. Boost is deliberately limited. If the room cancels a note at your seat, asking the woofer to try harder can use up headroom without solving much. That is a good moment to look at placement, rather than reach for another 6 dB.
 
+## Should the corrected curve be flat?
+
+No. In a room, most listeners prefer a gentle downward tilt, and the right amount depends on the speakers, the room and the music. A response pulled flat at the microphone often sounds bright or thin. Treat the target as a starting point and adjust it by ear. [Why a flatter graph is not a better sound]({{ '/#listen' | relative_url }}).
+
 ## Does DecayCore include measurement?
 
 Yes, and it is the recommended starting point. Packaged releases include guided measurement of the speaker response, RT60 decay, and harmonic distortion. See [Measurement]({{ '/measurement-workflow/' | relative_url }}) for current platform support and routing requirements.

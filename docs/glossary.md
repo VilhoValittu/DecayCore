@@ -55,6 +55,10 @@ An estimate of how long sound energy takes to decay by 60 dB. DecayCore uses rel
 
 The frequency-response shape that guides correction. A target is a listening preference and system goal, not proof that every measured deviation can be corrected safely.
 
+## Target error
+
+How far the predicted response is from the target, in dB RMS. Automatic mode ranks candidates with it. Lower means closer to the target, not better sound.
+
 ## Taps
 
 The number of samples in an FIR filter. More taps increase its time span and low-frequency resolution, but also increase processing cost and often latency.

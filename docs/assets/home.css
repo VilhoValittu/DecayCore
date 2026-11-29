@@ -155,5 +155,7 @@
   /* stacked faq: air between the release card and the questions; the exports list in one column on a phone */
   @media (max-width: 1023px) { #faq .faq { margin-top: var(--s-6); } }
   @media (max-width: 639px) { .pc .chips { grid-template-columns: 1fr; } }
+  /* listen: the closing line under the three cards */
+  #listen .listen-note { margin: var(--card-gap) 0 0; max-width: 60ch; font-size: var(--t-lead); line-height: 1.5; }
   /* 320px: the closing button's label fits the screen */
   @media (max-width: 359px) { .closing__cta .btn--xl { font-size: var(--t-body); padding-inline: var(--s-5); } }

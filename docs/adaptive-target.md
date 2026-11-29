@@ -19,6 +19,8 @@ In AUTO mode, DecayCore can determine the target curve in three ways:
 - **Auto: search best built-in**: evaluates multiple built-in target curves in parallel and picks the best-ranked match.
 - **Use selected target curve from Target page**: uses the target curve manually selected in the Target tab and disables automatic target search.
 
+Best-ranked means the closest fit to your measurement, not the sound you will prefer. If the result sounds off, try another target and listen again.
+
 Adaptive Target uses the built-in curves for base selection but skips the full candidate search across those targets.
 
 ## How it works

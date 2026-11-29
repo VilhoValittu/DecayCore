@@ -10,12 +10,12 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">FIR room correction software</h1>
-        <p class="hero__lead">Measure in your listening chair. DecayCore builds the filter. Runs on Windows, Linux and macOS.</p>
+        <p class="hero__lead">Measure in your listening chair. DecayCore builds the filter. Your ears decide if it stays. Runs on Windows, Linux and macOS.</p>
         <div class="hero__cta dc-hero-cta">
           <a class="btn btn--secondary" href="{{ '/getting-started/' | relative_url }}">Read the setup guide</a>
         </div>
       </div>
-      <div class="ly-collage span-9 start-4" role="img" aria-label="DecayCore's result graph with the measured, predicted and target curves, its decay control settings, and the target error falling on both channels">
+      <div class="ly-collage span-9 start-4" role="img" aria-label="DecayCore's result graph with the measured, predicted and target curves, its decay control settings, and the corrected and bypass filters for a listening comparison">
         <div class="ly-collage__set is-on">
           <div class="ly-piece crop crop--result" style="left: 4%; top: 0%; width: 92%"></div>
           <div class="ly-piece pc pc--limits pc--below" style="left: 40%; width: 27%">
@@ -24,9 +24,9 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
             <div class="ln"><span>Range</span><b>18–230 Hz</b></div>
           </div>
           <div class="ly-piece pc pc--below pc--error" style="left: 4%; width: 33%">
-            <span class="lbl">Target error, RMS</span>
-            <div class="ln"><span>Left</span><b>2.57 → <span class="good">1.47 dB</span></b></div>
-            <div class="ln"><span>Right</span><b>3.77 → <span class="good">2.40 dB</span></b></div>
+            <span class="lbl">Listen both ways, same volume</span>
+            <div class="ln"><span>Corrected</span><b>Left, Right</b></div>
+            <div class="ln"><span>Bypass</span><b class="good">Included</b></div>
           </div>
           <div class="ly-piece pc pc--exports pc--below" style="left: 70%; width: 26%">
             <span class="lbl">Exports for</span>
@@ -73,8 +73,8 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
   <section class="section" id="result" aria-labelledby="result-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 id="result-h" class="span-5">Automatic mode scores every correction filter</h2>
-        <p class="span-6 start-7">It tries filter types and limits, scores each against the target, and keeps the one that tracks it best inside the boost limit. <a class="link" href="#features">See what the limits hold</a></p>
+        <h2 id="result-h" class="span-5">Automatic mode finds a safe starting point</h2>
+        <p class="span-6 start-7">It tries filter types and limits, scores each against the target and keeps the closest one inside the boost limit. The score picks the candidate. Your listening picks the filter. <a class="link" href="#features">See what the limits hold</a></p>
       </div>
       <div class="ui app fill" role="img" aria-label="DecayCore's Automatic mode scoring filter candidates beside the chosen filter's left channel response, with the target error falling from 2.57 to 1.47 dB RMS" data-ui-pause-host>
         <div class="app__pane app__pane--list" data-ui-loop>
@@ -152,13 +152,38 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
             <figure class="mo-pc__visual"><img src="{{ '/pics/home/step-setup.webp' | relative_url }}" srcset="{{ '/pics/home/step-setup-640.webp' | relative_url }} 640w, {{ '/pics/home/step-setup.webp' | relative_url }} 1280w" sizes="(min-width: 1024px) 45vw, 90vw" alt="DecayCore's Setup tab with Automatic mode selected and the Mixed phase filter type" width="1280" height="960" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>The correction loaded in your player</h3>
-            <p>Play a record you know and compare with bypass at the same volume. If it sounds worse, it is worse.</p>
+            <h3>Listen before you keep it</h3>
+            <p>Play a record you know and compare with bypass at the same volume. If it sounds worse, it is worse, whatever the graph says.</p>
             <figure class="mo-pc__visual"><img src="{{ '/pics/home/step-result.webp' | relative_url }}" srcset="{{ '/pics/home/step-result-640.webp' | relative_url }} 640w, {{ '/pics/home/step-result.webp' | relative_url }} 1248w" sizes="(min-width: 1024px) 45vw, 90vw" alt="DecayCore's result view: the left channel response with measured, predicted and target curves" width="1248" height="936" loading="lazy"></figure>
           </li>
         </ol>
       </div>
       <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- why listening decides: three text cards on span-4 -->
+  <section class="section" id="listen" aria-labelledby="listen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="listen-h">A flatter graph is not a better sound</h2>
+        <p>A microphone hears one point. You hear with two ears, a moving head and a brain that tells the speaker from the walls. A response pulled flat at the microphone often sounds bright, thin or lifeless.</p>
+      </div>
+      <div class="grid">
+        <article class="card span-4">
+          <h3>Rooms tilt, and that is fine</h3>
+          <p>A good speaker in a real room measures with more bass than treble. Pull it flat and the treble jumps forward. DecayCore's targets keep the tilt.</p>
+        </article>
+        <article class="card span-4">
+          <h3>A dip is not missing sound</h3>
+          <p>A deep dip is usually a cancellation at the microphone. Filling it spends headroom and changes little you can hear.</p>
+        </article>
+        <article class="card span-4">
+          <h3>The curve does not show time</h3>
+          <p>A flat curve can still ring after a note. Only listening tells you whether the bass stops when the player does.</p>
+        </article>
+      </div>
+      <p class="listen-note">Compare with bypass at the same volume, on records you know. <a class="link" href="{{ '/results/' | relative_url }}">How to compare</a></p>
     </div>
   </section>
 
@@ -209,7 +234,7 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
       <div class="grid">
         <article class="card card--row card--open span-6 m-nolift">
           <h3>A correction summary for each channel</h3>
-          <p>The summary lists the gain, the delay removed and the error before and after, per channel.</p>
+          <p>The summary lists the gain, the delay removed and the error before and after, per channel. Lower error means closer to the target, not better sound.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:96px;--ay-sm:16px">
               <div class="ui ui-panel dc-card">
@@ -302,6 +327,7 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>What do I need to measure the room?</h3><p>A calibrated measurement microphone, a way to play the sweep, and a player that loads FIR convolution filters.</p></div>
+          <div class="faq__item"><h3>Should the corrected curve be flat?</h3><p>No. In a room, most listeners prefer a gentle downward tilt, and the right amount depends on the speakers, the room and the music. Treat the target as a starting point and adjust it by ear.</p></div>
           <div class="faq__item"><h3>Which correction filter should I start with?</h3><p>Automatic mode with the Mixed phase filter type, the default. It tries conservative settings first and shows which ones it chose.</p></div>
           <div class="faq__item"><h3>Does the graph show my corrected room?</h3><p>No. The predicted curve is the measurement with the filter applied in software. To measure the corrected room, route a sweep through your convolver.</p></div>
           <div class="faq__item"><h3>What does DecayCore cost?</h3><p>Nothing for non-commercial use. The packaged release adds guided measurement and Automatic mode to the manual Basic and Advanced modes.</p></div>

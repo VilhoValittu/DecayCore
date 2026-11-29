@@ -93,6 +93,8 @@ Start at a low volume with those familiar recordings. Can you follow the bass li
 
 Compare with bypass at the same volume. A louder result will often seem better. The volume knob has won enough unfair comparisons already.
 
+A result that measures flatter can still sound brighter, thinner or smaller. Believe what you hear, then change the target or the limits.
+
 Use a few different records before making up your mind. One beautifully recorded acoustic guitar cannot speak for your entire collection. If the filter sounds worse, go back and change it; the plots can help you work out why.
 
 DecayCore does not include exported filters in its own measurement path. Measuring with correction active is possible only if you route the sweep through your convolver. If you are not sure how to do that, skip the verification measurement and trust the listening test.

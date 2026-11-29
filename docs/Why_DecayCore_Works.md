@@ -105,3 +105,7 @@ When comparing or adjusting filters:
 5. Re-check output diagnostics and Summary before final deployment.
 
 See the [TDC impulse example]({{ '/pics/tdc_impulse_example.png' | relative_url }}).
+
+## 9) Listening is the last check
+
+Every guard above keeps the filter safe. None of them knows what you like. Compare with bypass at matched level before you keep a filter. A flatter graph is not a better sound: see [Check it is safe, then trust your ears]({{ '/results/' | relative_url }}).

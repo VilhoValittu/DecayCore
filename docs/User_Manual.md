@@ -131,10 +131,10 @@ Selecting a mode does not rewrite every visible value. Use **Apply mode defaults
 ### Target strategies in Automatic mode
 
 - **Adaptive: derive target from room acoustics** (default) scores built-in curves to select a base, then makes low-frequency changes of at most ±1 dB from stereo measurement evidence. Reliable RT60 data can permit additional bass lift, but never creates it by itself.
-- **Auto: search best built-in** evaluates several built-in curves and selects the best-ranked result. A good alternative when measurement metadata is limited or the sources are external.
+- **Auto: search best built-in** evaluates several built-in curves and selects the best-ranked result. Best-ranked means the closest fit to your measurement, not the sound you will prefer. A good alternative when measurement metadata is limited or the sources are external.
 - **Use selected target curve from Target page** uses the curve you chose or imported and skips automatic target selection.
 
-In Basic and Advanced modes, select the target directly on **Target**. A mild house curve is usually a safer starting point than a perfectly flat in-room target.
+In Basic and Advanced modes, select the target directly on **Target**. A mild house curve is usually a safer starting point than a perfectly flat in-room target. A good speaker in a room measures with more bass than treble, so a flat target usually sounds bright. Bright or thin? Choose more tilt. Dull or heavy? Less.
 
 ### Filter types
 
@@ -324,6 +324,8 @@ Set the sample rate to the fixed rate your plugin runs at, for example 96 kHz on
 
 ## 9. Listen
 
+A filter is successful only if it sounds better. A flatter graph on its own proves nothing.
+
 1. Start playback at reduced level.
 2. Confirm Left, Right, and any Sub output are routed correctly.
 3. Use recordings you know well.
@@ -370,5 +372,3 @@ Check clipping, noise, cables, device selection, sweep level, and microphone mov
 - **Group delay:** frequency-dependent delay, used to inspect timing behavior.
 - **RT60:** an estimate of how long sound energy takes to decay by 60 dB.
 - **Taps:** the number of samples in the FIR; more taps increase time span and processing cost.
-
-A filter is successful only if it sounds better. A flatter graph on its own proves nothing.

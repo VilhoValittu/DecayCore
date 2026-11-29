@@ -14,6 +14,8 @@ The Automatic goal tells DecayCore what to favor when it ranks candidate filters
   <figcaption>Balanced is the reference by default. Change the reference inside the demo to see each difference from another goal.</figcaption>
 </figure>
 
+These plots describe one measured example. Lower target error or less boost does not by itself establish better audible performance. Check headroom and safety first, then compare filters at matched playback level with familiar recordings.
+
 <div class="action-row">
   <a class="button button--primary" href="{{ '/demos/auto-mode-goals/' | relative_url }}">Explore the goal comparison</a>
   <a class="button" href="{{ '/fir-comparison-demo/' | relative_url }}">Compare phase strategies</a>
@@ -37,7 +39,5 @@ Balanced tracks the target most closely and uses the most boost. Room-safe and L
 - signed magnitude and group-delay differences against any chosen reference;
 - relative or raw FIR magnitude and phase, with or without bulk delay;
 - the predicted corrected response of each filter against the target.
-
-These plots describe one measured example. Lower target error or less boost does not by itself establish better audible performance. Check headroom and safety first, then compare filters at matched playback level with familiar recordings.
 
 To choose a goal for your own system, see [Choose the operating mode]({{ '/manual/' | relative_url }}#3-choose-the-operating-mode) in the manual.
