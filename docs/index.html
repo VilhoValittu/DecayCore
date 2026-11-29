@@ -15,20 +15,20 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
           <a class="btn btn--secondary" href="{{ '/getting-started/' | relative_url }}">Read the setup guide</a>
         </div>
       </div>
-      <div class="ly-collage span-9 start-4" role="img" aria-label="DecayCore's target view, its decay control settings and a result showing the target error falling on both channels">
+      <div class="ly-collage span-9 start-4" role="img" aria-label="DecayCore's result graph with the measured, predicted and target curves, its decay control settings, and the target error falling on both channels">
         <div class="ly-collage__set is-on">
-          <div class="ly-piece crop crop--target" style="left: 4%; top: 0%; width: 62%; height: 50%"></div>
-          <div class="ly-piece pc pc--limits" style="left: 70%; top: 4%; width: 26%">
+          <div class="ly-piece crop crop--result" style="left: 4%; top: 0%; width: 92%"></div>
+          <div class="ly-piece pc pc--limits pc--below" style="left: 40%; width: 27%">
             <span class="lbl">Correction limits</span>
             <div class="ln"><span>Max boost</span><b>5 dB</b></div>
             <div class="ln"><span>Range</span><b>18–230 Hz</b></div>
           </div>
-          <div class="ly-piece pc" style="left: 4%; top: 62%; width: 50%">
+          <div class="ly-piece pc pc--below pc--error" style="left: 4%; width: 33%">
             <span class="lbl">Target error, RMS</span>
             <div class="ln"><span>Left</span><b>2.57 → <span class="good">1.47 dB</span></b></div>
             <div class="ln"><span>Right</span><b>3.77 → <span class="good">2.40 dB</span></b></div>
           </div>
-          <div class="ly-piece pc pc--exports" style="left: 58%; top: 62%; width: 38%; height: 34%">
+          <div class="ly-piece pc pc--exports pc--below" style="left: 70%; width: 26%">
             <span class="lbl">Exports for</span>
             <div class="chips"><span>CamillaDSP</span><span>Roon</span><span>JRiver</span><span class="hide-sm">HQPlayer</span><span class="hide-sm">Equalizer APO</span><span class="hide-sm">miniDSP</span></div>
           </div>
@@ -78,6 +78,12 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
       </div>
       <div class="ui app fill" role="img" aria-label="DecayCore's Automatic mode scoring filter candidates beside the chosen filter's left channel response, with the target error falling from 2.57 to 1.47 dB RMS" data-ui-pause-host>
         <div class="app__pane app__pane--list" data-ui-loop>
+          <svg class="dc-ft-defs" aria-hidden="true" focusable="false">
+            <symbol id="ft-min" viewBox="0 0 24 24"><path d="M3 14H6.5L7.5 4 8.8 19 10.3 11 11.8 16.2 13.6 13 16 14.6 18 14H21"/></symbol>
+            <symbol id="ft-linear" viewBox="0 0 24 24"><path d="M3 14H5.5L7 15 8.5 12.5 10.2 17 12 4 13.8 17 15.5 12.5 17 15 18.5 14H21"/></symbol>
+            <symbol id="ft-mixed" viewBox="0 0 24 24"><path d="M3 14H6L7.5 13 9 15.5 10.5 4.5 12 18.5 13.5 11 15.5 15.5 17.5 13.6 19 14H21"/></symbol>
+            <symbol id="ft-asym" viewBox="0 0 24 24"><path d="M3 14H4.5L6 13.2 7.5 15 9 12.6 10.5 16 12 4.5 13.4 17.5 14.9 12.2 16.6 14.8 18 14H21"/></symbol>
+          </svg>
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Scoring" data-done="Scored">
             <div class="ui-win__bar">
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -96,15 +102,15 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
               <div class="ui-win__main">
                 <div class="ui-win__cols" aria-hidden="true"><span>Filter</span><span>Settings</span><span>Status</span><span>Error</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AS</span><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC normal · adaptive target</span><span class="ui-win__st is-done" data-st>Chosen</span><span class="ui-win__age">1.47</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MX</span><span class="ui-win__who">Mixed phase</span><span class="ui-win__sub">TDC normal · adaptive target</span><span class="ui-win__st is-done" data-st>Scored</span><span class="ui-win__age">1.58</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AS</span><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC safe · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">MN</span><span class="ui-win__who">Minimum phase</span><span class="ui-win__sub">TDC off · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">LP</span><span class="ui-win__who">Linear phase</span><span class="ui-win__sub">TDC normal · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MX</span><span class="ui-win__who">Mixed phase</span><span class="ui-win__sub">TDC safe · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AS</span><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC aggressive · adaptive</span><span class="ui-win__st is-you" data-st>Over limit</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MN</span><span class="ui-win__who">Minimum phase</span><span class="ui-win__sub">TDC normal · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">LP</span><span class="ui-win__who">Linear phase</span><span class="ui-win__sub">TDC safe · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-asym"/></svg><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC normal · adaptive target</span><span class="ui-win__st is-done" data-st>Chosen</span><span class="ui-win__age">1.47</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-mixed"/></svg><span class="ui-win__who">Mixed phase</span><span class="ui-win__sub">TDC normal · adaptive target</span><span class="ui-win__st is-done" data-st>Scored</span><span class="ui-win__age">1.58</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-asym"/></svg><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC safe · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-min"/></svg><span class="ui-win__who">Minimum phase</span><span class="ui-win__sub">TDC off · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-linear"/></svg><span class="ui-win__who">Linear phase</span><span class="ui-win__sub">TDC normal · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-mixed"/></svg><span class="ui-win__who">Mixed phase</span><span class="ui-win__sub">TDC safe · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-asym"/></svg><span class="ui-win__who">Asymmetric</span><span class="ui-win__sub">TDC aggressive · adaptive</span><span class="ui-win__st is-you" data-st>Over limit</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-min"/></svg><span class="ui-win__who">Minimum phase</span><span class="ui-win__sub">TDC normal · Harman +6 dB</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
+                  <li class="ui-win__row" data-row><svg class="dc-ft" aria-hidden="true"><use href="#ft-linear"/></svg><span class="ui-win__who">Linear phase</span><span class="ui-win__sub">TDC safe · adaptive target</span><span class="ui-win__st" data-st>Queued</span><span class="ui-win__age">–</span></li>
                 </ul>
               </div>
             </div>
@@ -285,10 +291,10 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
             <div class="dc-os__icons"><img loading="lazy" data-icon="windows" src="{{ '/assets/kit/icons/windows.svg' | relative_url }}" alt="Windows" width="40" height="40"><img loading="lazy" data-icon="linux-tux" src="{{ '/assets/kit/icons/linux-tux.svg' | relative_url }}" alt="Linux" width="40" height="40"><img loading="lazy" data-icon="apple" src="{{ '/assets/kit/icons/apple.svg' | relative_url }}" alt="macOS" width="40" height="40" class="ic-ink"></div>
             <div class="ui ui-panel dc-release">
               <div class="ui-head"><div class="ui-title">Latest release</div><span class="ui-spacer"></span><div class="ui-meta">{% include latest-version.html %}</div></div>
-              <dl class="dc-out__rows">
-                <dt>Windows</dt><dd>x64</dd>
-                <dt>Linux</dt><dd>x86_64 and ARM64</dd>
-                <dt>macOS</dt><dd>Apple silicon and Intel</dd>
+              <dl class="dc-out__rows dc-dl-rows">
+                <dt>Windows</dt><dd><a class="link" href="{% include release-asset-url.html suffix="windows" %}" data-dc-asset="windows">x64</a></dd>
+                <dt>Linux</dt><dd><a class="link" href="{% include release-asset-url.html suffix="linux" %}" data-dc-asset="linux">x86_64</a> <a class="link" href="{% include release-asset-url.html suffix="linux_arm64" %}" data-dc-asset="linux_arm64">ARM64</a></dd>
+                <dt>macOS</dt><dd><a class="link" href="{% include release-asset-url.html suffix="macos_arm64" %}" data-dc-asset="macos_arm64">Apple silicon</a> <a class="link" href="{% include release-asset-url.html suffix="macos_x86_64" %}" data-dc-asset="macos_x86_64">Intel</a></dd>
               </dl>
               <p class="dc-release__links"><a class="link" href="{{ '/changelog/' | relative_url }}">Read the changelog</a></p>
             </div>

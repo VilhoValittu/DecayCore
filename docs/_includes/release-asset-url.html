@@ -1,0 +1,13 @@
+{%- comment -%}
+  Direct download URL of one platform package in the latest release, e.g.
+  {% include release-asset-url.html suffix="windows" %} -> .../releases/download/v1.4.8/DecayCore_1.4.8_windows.7z
+  Package names follow .github/workflows/_release-publish.yml: DecayCore_<version>_<suffix>.7z.
+  Without release metadata it falls back to the latest release page. The script in _layouts/home.html
+  replaces the URL with the asset's own URL from the GitHub API.
+{%- endcomment -%}
+{%- assign dc_tag = site.github.latest_release.tag_name | default: "" -%}
+{%- if dc_tag != "" -%}
+https://github.com/{{ site.repository }}/releases/download/{{ dc_tag }}/DecayCore_{{ dc_tag | remove_first: "v" }}_{{ include.suffix }}.7z
+{%- else -%}
+https://github.com/{{ site.repository }}/releases/latest
+{%- endif -%}

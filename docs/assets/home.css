@@ -22,7 +22,18 @@
   .ly-collage { container-type: inline-size; }
   .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 22px 48px -22px rgb(20 40 50 / .35); background: #fff; }
   .ly-piece.crop { background-repeat: no-repeat; background-color: #f5f8fa; }
-  .ly-collage .crop--target { background: #fff url(../pics/home/target-preview.webp) center / contain no-repeat; }
+  .ly-collage .crop--result { aspect-ratio: 1210 / 482; background: #fff url(../pics/home/result-hero.webp) center / contain no-repeat; }
+  /* the hero's first set: the cards sit 4cqw under the result graph (92% of the collage wide, 1210:482) */
+  .ly-collage .pc--below { top: calc(92cqw * 482 / 1210 + 4cqw); }
+  @media (max-width: 1279px) {
+    .ly-collage .pc--limits { display: none; }
+    .ly-collage .pc--error { width: 44% !important; }
+    .ly-collage .pc--exports { left: 52% !important; width: 44% !important; }
+  }
+  @media (max-width: 639px) {
+    .ly-collage .pc--error { width: 50% !important; }
+    .ly-collage .pc--exports { left: 58% !important; width: 38% !important; }
+  }
   .ly-collage .crop--tdc { background: #fff url(../pics/home/decay-control.webp) center / contain no-repeat; }
   .pc { color: #1f3038; padding: 3.4cqw 3.6cqw; display: grid; gap: 1.6cqw; align-content: start; font: 400 max(13px, 2cqw)/1.35 var(--font-text); }
   .pc .lbl { color: #5d6b72; font-size: max(13px, 1.7cqw); }
@@ -34,7 +45,7 @@
   .pc .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw 2cqw; }
   .pc .chips span { font-size: max(13px, 1.8cqw); font-weight: 500; }
   .pc svg { width: 100%; height: auto; display: block; }
-  @media (max-width: 639px) { .pc .hide-sm, .pc--limits { display: none; } .ly-collage .crop--target { width: 92% !important; } .pc--exports { height: auto !important; } }
+  @media (max-width: 639px) { .pc .hide-sm, .pc--limits { display: none; } .ly-collage .crop--result { width: 92% !important; } .pc--exports { height: auto !important; } }
   /* the hero's headline column starts on the collage's top line, its actions under the lead */
   .hero--triptych .hero__grid > :first-child { align-self: start; }
   .hero--triptych .dc-hero-cta { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-3); margin-top: var(--s-6); }
@@ -115,6 +126,18 @@
   .dc-peaks { height: 196px; }
   .dc-peaks path { vector-effect: non-scaling-stroke; }
   @media (max-width: 639px) { .dc-peaks { height: 104px; } }
+  /* the app frame's filter types: a small impulse shape per type (minimum, linear, mixed, asymmetric) */
+  .dc-ft-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .dc-ft { width: 24px; height: 24px; border-radius: 6px; background: #e4f1f3; color: #0b5f69;
+    fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  @container ui-win (max-width: 539px) { .ui-win .ui-win__row .dc-ft { grid-row: 1 / 3; } }
+  /* downloads: one link per platform package under the closing button and in the release card */
+  .footer .dc-dl { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; padding: 0; list-style: none; font-size: var(--t-body); }
+  .dc-dl a { display: inline-flex; gap: var(--s-2); align-items: baseline; color: inherit; font-weight: 500;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+  .dc-dl a:hover { text-decoration-color: currentColor; }
+  .dc-dl span { font-weight: 400; opacity: .72; }
+  .dc-dl-rows dd { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   /* the app frame's chosen candidate reads at full contrast */
   .app .ui-win__st.is-done { color: var(--u-muted, #5d6b72); }
   /* playback: the output window's frame as tall as the screen allows */

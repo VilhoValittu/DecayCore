@@ -47,13 +47,14 @@
               <a href="#how">Measure<span>Guided sweep with your mic</span></a>
               <a href="#result">Automatic mode<span>Searches settings for you</span></a>
               <a href="#playback">Export<span>WAV, FIR and PEQ files</span></a>
+              <a href="#faq">Questions<span>Before you measure</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Correction</p>
               <a href="#features">Limits<span>Boost and gain kept in bounds</span></a>
               <a href="#features">Decay control<span>Shorter ringing bass notes</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="#result">
+            <a class="menu-card span-3 start-10" href="{{ '/changelog/' | relative_url }}">
               <div class="panel"><img class="frame__img" src="{{ '/pics/home/result-thumb.webp' | relative_url }}" alt="DecayCore result view with the left channel response graph" width="640" height="272" loading="lazy"></div>
               <span class="t-card">{% include latest-version.html %}</span>
               <span class="t-small muted">The latest packaged release</span>
@@ -61,9 +62,10 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
-      <div class="nav__item"><a class="nav__link" href="#playback">Playback</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ '/getting-started/' | relative_url }}">Start here</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ '/manual/' | relative_url }}">Manual</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ '/playback/' | relative_url }}">Playback</a></div>
+      <div class="nav__item"><a class="nav__link" href="{{ '/results/' | relative_url }}">Results</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://github.com/VilhoValittu/DecayCore/releases/latest">Download DecayCore</a>
@@ -85,6 +87,13 @@
         <p>Windows, Linux and macOS. Free for non-commercial use.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/VilhoValittu/DecayCore/releases/latest">Download DecayCore<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <ul class="dc-dl" aria-label="Direct downloads">
+        <li><a href="{% include release-asset-url.html suffix="windows" %}" data-dc-asset="windows">Windows<span>x64</span></a></li>
+        <li><a href="{% include release-asset-url.html suffix="linux" %}" data-dc-asset="linux">Linux<span>x86_64</span></a></li>
+        <li><a href="{% include release-asset-url.html suffix="linux_arm64" %}" data-dc-asset="linux_arm64">Linux<span>ARM64</span></a></li>
+        <li><a href="{% include release-asset-url.html suffix="macos_arm64" %}" data-dc-asset="macos_arm64">macOS<span>Apple silicon</span></a></li>
+        <li><a href="{% include release-asset-url.html suffix="macos_x86_64" %}" data-dc-asset="macos_x86_64">macOS<span>Intel</span></a></li>
+      </ul>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -93,7 +102,7 @@
           <p class="footer__lede">Measures speakers in the room and builds FIR correction filters.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3>Get started</h3><ul><li><a href="{{ '/getting-started/' | relative_url }}">First filter</a></li><li><a href="{{ '/installation/' | relative_url }}">Installation</a></li><li><a href="{{ '/measurement-workflow/' | relative_url }}">Measurement</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Learn</h3><ul><li><a href="{{ '/manual/' | relative_url }}">Manual</a></li><li><a href="{{ '/how-it-works/' | relative_url }}">How it works</a></li><li><a href="{{ '/glossary/' | relative_url }}">Glossary</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Learn</h3><ul><li><a href="{{ '/manual/' | relative_url }}">Manual</a></li><li><a href="{{ '/playback/' | relative_url }}">Playback</a></li><li><a href="{{ '/how-it-works/' | relative_url }}">How it works</a></li><li><a href="{{ '/results/' | relative_url }}">Results</a></li><li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li><li><a href="{{ '/glossary/' | relative_url }}">Glossary</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="{{ '/changelog/' | relative_url }}">Changelog</a></li><li><a href="https://github.com/VilhoValittu/DecayCore">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -109,26 +118,39 @@
 </nav>
 
 <script>
-  /* Latest release version: the build-time value stays if the GitHub API is unreachable or rate-limited. */
+  /* Latest release version and per-platform download links: the build-time values stay if the GitHub API
+     is unreachable or rate-limited. */
   (function () {
-    var els = document.querySelectorAll('[data-dc-version]');
-    if (!els.length || !window.fetch) return;
+    var versions = document.querySelectorAll('[data-dc-version]');
+    var assets = document.querySelectorAll('[data-dc-asset]');
+    if ((!versions.length && !assets.length) || !window.fetch) return;
     var KEY = 'dc-latest-release';
-    function show(tag) {
-      var v = String(tag || '').replace(/^v/, '');
+    function show(rel) {
+      var v = String(rel.tag || '').replace(/^v/, '');
       if (!/^\d+(\.\d+)+$/.test(v)) return;
-      els.forEach(function (el) { el.textContent = 'Version ' + v; });
+      versions.forEach(function (el) { el.textContent = 'Version ' + v; });
+      assets.forEach(function (el) {
+        var url = rel.assets && rel.assets[el.getAttribute('data-dc-asset')];
+        if (url) el.href = url;
+      });
     }
     try {
       var cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (cached && Date.now() - cached.t < 3600000) { show(cached.tag); return; }
+      if (cached && cached.assets && Date.now() - cached.t < 3600000) { show(cached); return; }
     } catch (e) {}
     fetch('https://api.github.com/repos/{{ site.repository }}/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.tag_name) return;
-        show(d.tag_name);
-        try { sessionStorage.setItem(KEY, JSON.stringify({ tag: d.tag_name, t: Date.now() })); } catch (e) {}
+        var rel = { tag: d.tag_name, assets: {}, t: Date.now() };
+        var prefix = 'DecayCore_' + d.tag_name.replace(/^v/, '') + '_';
+        (d.assets || []).forEach(function (a) {
+          var name = String(a.name || '');
+          if (name.indexOf(prefix) !== 0 || !/\.7z$/.test(name) || !a.browser_download_url) return;
+          rel.assets[name.slice(prefix.length, -3)] = a.browser_download_url;
+        });
+        show(rel);
+        try { sessionStorage.setItem(KEY, JSON.stringify(rel)); } catch (e) {}
       })
       .catch(function () {});
   })();
