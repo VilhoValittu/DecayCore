@@ -55,7 +55,7 @@
             </div>
             <a class="menu-card span-3 start-10" href="#result">
               <div class="panel"><img class="frame__img" src="{{ '/pics/home/result-thumb.webp' | relative_url }}" alt="DecayCore result view with the left channel response graph" width="640" height="272" loading="lazy"></div>
-              <span class="t-card">Version 1.4.7</span>
+              <span class="t-card">{% include latest-version.html %}</span>
               <span class="t-small muted">The latest packaged release</span>
             </a>
           </div>
@@ -108,6 +108,31 @@
   <a class="btn btn--primary" href="https://github.com/VilhoValittu/DecayCore/releases/latest">Download DecayCore</a>
 </nav>
 
+<script>
+  /* Latest release version: the build-time value stays if the GitHub API is unreachable or rate-limited. */
+  (function () {
+    var els = document.querySelectorAll('[data-dc-version]');
+    if (!els.length || !window.fetch) return;
+    var KEY = 'dc-latest-release';
+    function show(tag) {
+      var v = String(tag || '').replace(/^v/, '');
+      if (!/^\d+(\.\d+)+$/.test(v)) return;
+      els.forEach(function (el) { el.textContent = 'Version ' + v; });
+    }
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (cached && Date.now() - cached.t < 3600000) { show(cached.tag); return; }
+    } catch (e) {}
+    fetch('https://api.github.com/repos/{{ site.repository }}/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.tag_name) return;
+        show(d.tag_name);
+        try { sessionStorage.setItem(KEY, JSON.stringify({ tag: d.tag_name, t: Date.now() })); } catch (e) {}
+      })
+      .catch(function () {});
+  })();
+</script>
 <script type="module" src="{{ '/assets/kit/system.js' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/kit/motion/motion.js' | relative_url }}"></script>
 <script type="module" src="{{ '/assets/kit/layout/layout.js' | relative_url }}"></script>

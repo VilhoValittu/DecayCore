@@ -1,0 +1,7 @@
+{%- comment -%}
+  The latest DecayCore release, e.g. "Version 1.4.8". GitHub Pages fills site.github.latest_release
+  at build time; the script in _layouts/home.html replaces the text with the current release from the
+  GitHub API, because publishing a release does not rebuild the site.
+{%- endcomment -%}
+{%- assign dc_tag = site.github.latest_release.tag_name | default: "" -%}
+<span data-dc-version>{% if dc_tag != "" %}Version {{ dc_tag | remove_first: "v" }}{% else %}On GitHub{% endif %}</span>
