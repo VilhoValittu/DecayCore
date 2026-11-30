@@ -35,7 +35,7 @@ The high-level processing sequence is:
 5. Estimate acoustic confidence and apply smoothing or frequency-dependent windowing.
 6. Form bounded magnitude correction.
 7. Apply low-bass, excursion, slope, and boost/cut guards.
-8. Apply optional Temporal Decay Control and Hybrid IIR policy.
+8. Apply optional Temporal Decay Control and Hybrid IIR modal cuts. In Hybrid IIR and miniDSP modes, the finished magnitude correction moves into a PEQ bank and the FIR keeps phase only.
 9. Construct the selected phase response and apply phase safety guards.
 10. Synthesize, align, gain-stage, and window the FIR impulse.
 11. Validate the final response and export filters, configurations, plots, and summary data.
@@ -118,15 +118,16 @@ The phase path includes bounded correction strength, full/fade frequency limits,
 
 ## 9. Hybrid IIR + FIR
 
-Hybrid IIR targets supported narrow bass modes with CamillaDSP peaking filters while FIR retains broadband magnitude and phase responsibilities. The workflow:
+Hybrid IIR moves the magnitude correction into CamillaDSP peaking filters, so the FIR keeps only phase and group-delay correction and can be short. It is available only when CamillaDSP is the sole player. miniDSP export and FIR-only player files (Equalizer APO, PipeWire, HLC, Roon, JRiver, HQPlayer) turn it off for the run. Subwoofer outputs keep their EQ in the FIR. The workflow:
 
-1. identifies candidate modes from magnitude, confidence, and group-delay evidence
-2. checks what remains after bounded FIR correction
-3. transfers supported FIR cut into an IIR biquad and compensates that transfer in FIR
-4. permits extra residual cut only when the remaining mode independently passes its guards
-5. exports both stages in the CamillaDSP configuration
+1. identifies room modes between 20 and 200 Hz from peak height, Q, confidence, group-delay excess, and voice-clarity risk
+2. designs up to the configured number of modal cuts (default 3, 0 = off); each transfers the supported FIR cut into a biquad and adds a residual cut only where the mode still rings and passes the residual-authority guard
+3. fits a PEQ bank (default 10 filters, up to 100) to the finished FIR gain curve, after boost caps, LF guards, and excursion limits; a FIR shorter than 65,536 taps gets its PEQ from a design pass at that length
+4. builds the FIR with a flat magnitude and headroom that covers the IIR chain's true peak
+5. moves the high-pass to a CamillaDSP IIR stage and shortens the FIR with tap automation
+6. exports the modal cuts and the fitted PEQ as Peaking biquads ahead of the FIR convolver
 
-The combined cut remains bounded by configured cut authority and source-mode evidence. A Hybrid result is incomplete if only the FIR WAV is deployed.
+A modal cut is at most 6 dB and never deeper than the measured peak. The modal-cut gates are internal policy, so saved values from older versions no longer apply. Final IR validation, Automatic mode's realized group-delay check, and the Results plots evaluate the FIR and the IIR chain together. If the PEQ fit fails, the FIR keeps its magnitude correction. A Hybrid result is incomplete if only the FIR WAV is deployed: the FIR alone corrects phase, not magnitude. See [Hybrid IIR + FIR]({{ '/hybrid-iir-fir/' | relative_url }}).
 
 ## 10. Bass Integration
 

@@ -1,78 +1,89 @@
 ---
 title: Hybrid IIR + FIR Room Correction
 nav_title: Hybrid IIR
-description: How DecayCore combines narrow IIR biquad cuts with FIR correction for stubborn room modes in the bass region.
+description: How DecayCore splits room correction between CamillaDSP PEQ filters, which carry the EQ, and a short phase-only FIR.
 permalink: /hybrid-iir-fir/
 ---
 
-Sometimes one or two bass resonances keep drawing attention to themselves, whatever record you put on. Hybrid IIR + FIR adds a small set of narrow IIR peaking EQ cuts to DecayCore's normal FIR workflow for those stubborn room modes. It is optional; a well-behaved bass response does not need extra filters just because there is a checkbox available.
+Hybrid IIR + FIR moves DecayCore's magnitude correction into CamillaDSP peaking (PEQ) filters and leaves the FIR to correct phase and group delay only. Because the FIR no longer has to resolve narrow bass EQ, it can be much shorter, which keeps the latency low. It is optional and works with CamillaDSP only.
 
 ## In brief
 
-Hybrid mode assigns supported narrow bass cuts to IIR filters and leaves broadband magnitude and phase work to FIR. Deploy both stages together.
+With Hybrid IIR on, fitted PEQ filters carry the whole EQ, boosts included. Optional modal cuts add a little extra attenuation where a room mode still rings. The FIR corrects only phase and group delay, and DecayCore shortens it automatically. Load the PEQ filters and the FIR together: either one alone is an incomplete correction.
 
-## What it is
+## What it does
 
-Standard FIR correction distributes correction energy across the entire filter length. For very narrow, high-Q room modes, which are common in small or untreated rooms, a long FIR filter may not be the most efficient tool. An IIR biquad peaking filter can resolve a narrow resonance precisely, with no minimum tap-count requirement.
+DecayCore first designs the correction as usual. The finished FIR gain curve is the one left after every boost cap, low-frequency guard and excursion limit. Hybrid IIR then splits that correction in two:
 
-The hybrid approach uses both:
+- **IIR chain (Peaking EQ biquads):** fitted PEQ filters follow the FIR gain curve, and modal cuts handle the room modes that still ring. The fit never asks for more than the FIR design allowed.
+- **FIR:** keeps the phase and group-delay correction, with a flat magnitude.
 
-- **IIR (Peaking EQ biquads):** handle the narrowest, most confident modal peaks in the bass.
-- **FIR filter:** corrects the broadband magnitude and phase behavior after the IIR stage has already addressed the strongest peaks.
+The high-pass also moves out of the FIR to a CamillaDSP IIR stage (`main_hpf`), because PEQ filters cannot reproduce a high-pass slope.
 
 ## How it works
 
-When hybrid IIR is enabled, DecayCore:
+When Hybrid IIR is enabled, DecayCore:
 
-1. Detects room modes in the configured bass frequency range using confidence and group-delay excess criteria.
-2. Checks which confirmed modes remain after the bounded FIR magnitude correction.
-3. Moves the supported FIR cut into a Peaking EQ biquad and compensates that transferred part in the FIR.
-4. Adds a bounded, uncompensated residual cut only when the remaining mode independently passes the confidence, group-delay, priority, voice-risk, and residual-authority guards.
-5. Exports the IIR biquad parameters in the CamillaDSP YAML configuration alongside the FIR convolver block.
+1. Detects room modes between 20 and 200 Hz using peak height, Q, confidence, group-delay excess and voice-clarity risk.
+2. Designs up to the configured number of modal cuts. Each cut moves the part the FIR would already have cut into the IIR. It adds a bounded residual cut only where the mode still rings after correction and passes the residual-authority guard. A cut is at most 6 dB and never deeper than the measured peak.
+3. Fits the PEQ bank to the remaining FIR magnitude correction. When the FIR is shorter than 65,536 taps, the PEQ comes from a design pass at 65,536 taps, so narrow modes are resolved even when the short FIR's frequency grid is too coarse to show them.
+4. Builds the FIR with a flat magnitude, so it keeps only phase and group-delay correction. Its headroom covers the true peak of the IIR chain, including narrow boosts that fall between FFT bins.
+5. Shortens the exported FIR with tap automation, which is always on while Hybrid IIR is on (the packaged FIR engine is needed for this; without it the FIR keeps its design length).
+6. Exports the modal cuts and the fitted PEQ as Peaking biquads in the CamillaDSP YAML, ahead of the FIR convolver.
 
-This keeps the IIR and FIR responsibilities separated while allowing verified residual modes to receive additional narrow-band reduction. The combined IIR cut never exceeds the configured maximum or the supported source-mode height.
+The final IR validation, Automatic mode's realized group-delay check and the Results plots all judge the FIR and the IIR chain together, as CamillaDSP runs them.
+
+If the modal-cut design fails, the run continues without modal cuts. If the PEQ fit fails, the FIR keeps its magnitude correction and no PEQ is exported.
+
+Subwoofer outputs always keep their EQ in the FIR. Hybrid IIR applies to the left and right main channels.
 
 ## When to use
 
-Consider hybrid IIR when:
+Consider Hybrid IIR when:
 
-- one or two narrow room modes in the bass remain clearly audible despite FIR correction
-- measurements show high-confidence, high-Q peaks with strong group delay excess
-- you are using CamillaDSP and can deploy an IIR filter stage in your pipeline
+- you play through CamillaDSP and can run an IIR stage before the FIR convolver
+- you want low FIR latency without losing bass EQ resolution
+- your CamillaDSP host has limited CPU for long convolution
 
-Be more conservative or leave it disabled when:
+Leave it off when:
 
-- measurements are noisy or uncertain
-- the room bass does not show clear narrow modal peaks
-- you are deploying to a system that cannot run IIR biquads alongside FIR convolution
+- you also need Equalizer APO, PipeWire, HLC, Roon, JRiver or HQPlayer files. These players load the FIR alone and would miss the EQ, so DecayCore turns Hybrid IIR off while any of them is ticked in Output settings.
+- you export for miniDSP. miniDSP mode already splits the correction the same way and fits all IIR filters, modal cuts included, into its own PEQ bank. See [miniDSP FIR and PEQ filters]({{ '/playback/minidsp/' | relative_url }}).
 
 ## Output and CamillaDSP deployment
 
-When hybrid IIR produces biquads, they are added to the exported CamillaDSP YAML configuration as Peaking EQ filter entries alongside the FIR convolver block.
+The CamillaDSP YAML lists the filters per main channel in this order: master gain, delay, `main_hpf`, `l_hybrid_iir_N` / `r_hybrid_iir_N` (modal cuts first, then the fitted PEQ), and finally the FIR convolver.
 
-Keep both the IIR and FIR stages active in your CamillaDSP pipeline. If you load only the FIR WAV without the IIR biquads, the transferred modal correction and any verified residual reduction are missing.
+Keep every stage active. Without the IIR filters, the FIR plays with phase correction only and no EQ.
 
-## Parameters
+## Settings
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `enabled` | `false` | Enable or disable hybrid IIR preconditioning |
-| `max_filters_per_channel` | `3` | Maximum number of IIR biquad cuts per channel |
-| `min_freq_hz` | `20 Hz` | Lowest frequency considered for IIR modal detection |
-| `max_freq_hz` | `200 Hz` | Highest frequency considered for IIR modal detection |
-| `min_peak_db` | `4.0 dB` | Minimum peak height required to qualify for an IIR cut |
-| `min_q` | `3.0` | Minimum allowed Q for designed biquads |
-| `max_q` | `12.0` | Maximum allowed Q for designed biquads |
-| `max_cut_db` | `6.0 dB` | Maximum combined transfer + residual cut depth per biquad |
-| `min_confidence` | `0.30` | Minimum confidence required at the mode frequency |
-| `min_gd_excess_ms` | `10.0 ms` | Minimum group delay excess required for mode detection |
-| `min_cut_priority` | `0.0` | Minimum cut priority score required to place a filter |
+Hybrid IIR lives in the **Hybrid FIR-IIR** section of the Advanced tab.
 
-These parameters are available in the Advanced tab under the hybrid IIR tuning section.
+| Setting | Default | Description |
+|---------|---------|-------------|
+| Enable Hybrid IIR EQ (`hybrid_iir_enabled`) | off | Moves the EQ into CamillaDSP PEQ filters and keeps a phase-only FIR |
+| Max modal cuts / channel (`hybrid_iir_max_filters_per_channel`) | 3 | Number of modal cuts on top of the fitted PEQ; 0 turns modal cuts off |
+| Fitted PEQ filters / channel (`hybrid_iir_peq_max_filters`) | 10 | Size of the fitted PEQ bank, 1 to 100 |
+
+While Hybrid IIR is on, the Run page's automatic tap count is ticked and locked. Your own choice comes back when you turn Hybrid IIR off.
+
+The modal-cut gates are internal policy. Saved values from older versions no longer apply:
+
+| Gate | Value |
+|------|-------|
+| Frequency range | 20–200 Hz |
+| Minimum peak height | 4.0 dB |
+| Q range | 3.0–12.0 |
+| Maximum cut per biquad (transfer + residual) | 6.0 dB |
+| Minimum confidence | 0.30 (0.25 for a room mode with strong modal evidence) |
+| Minimum group-delay excess | 10 ms |
+| Maximum voice-clarity risk | 0.45 |
 
 ## Related pages
 
 - [FIR Room Correction]({{ '/fir-room-correction/' | relative_url }})
 - [CamillaDSP FIR Room Correction]({{ '/playback/camilladsp/' | relative_url }})
+- [miniDSP FIR and PEQ filters]({{ '/playback/minidsp/' | relative_url }})
 - [Technical Reference: Hybrid IIR + FIR]({{ '/how-it-works/pipeline/' | relative_url }})
 - [Temporal Decay Control]({{ '/temporal-decay-control/' | relative_url }})
