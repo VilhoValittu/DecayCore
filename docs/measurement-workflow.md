@@ -33,6 +33,23 @@ The measurement engine is included in packaged releases, not in the public sourc
 
 For subwoofer measurement on Windows, configure the output device for 5.1 or 7.1 in Windows Sound settings before starting. DecayCore sends the subwoofer sweep to the LFE channel.
 
+### Linux: measuring through CamillaDSP
+
+You may already run IIR filters or a crossover in CamillaDSP and want the measurement to include them. In that case, send the sweep through CamillaDSP the same way your music goes. A common Linux chain is a PipeWire virtual sink → ALSA Loopback → CamillaDSP → audio interface. Run `./run.sh --audio-diagnostics` first. It lists every device DecayCore can see, along with its host API and current sample rate.
+
+1. **Output device:** the PipeWire sink that feeds CamillaDSP (PulseAudio host API, for example `CamillaSink`).
+2. **Input device:** the interface's own ALSA device, for example `UMC204HD 192k: USB Audio (hw:1,0)`. CamillaDSP holds the interface's playback side, so the interface often shows inputs only and does not appear as a PulseAudio source. That is expected. Do not pick `Default Source` or a `.monitor` device. Those can record the digital signal instead of the microphone, and the result looks perfect and means nothing.
+3. **Sample rate:** the rate CamillaDSP plays to the interface. A USB interface's input shares the output clock, so its ALSA input opens only at that rate. The diagnostics list shows it as the device's `default_samplerates`.
+4. **Measured channel:** **Left** plays the sweep on sink channel 1 and **Right** on channel 2. For **Subwoofer (LFE)**, set **Subwoofer output channel** to the sink channel that your CamillaDSP mixer routes to the sub (default 4).
+
+Read the `mixers` section of your CamillaDSP config before measuring. For example, a 4-in/4-out mixer that maps input 0 → output 0 (left), input 1 → output 2 (right) and input 3 → output 3 (sub) keeps all three separate, and the defaults above fit. If your mixer builds the sub feed from left and right (bass management), a Left sweep also plays through the sub, so you measure left + sub together. That shows how the crossover sums. To measure each speaker on its own, mute the sub output while you measure left and right, then measure the sub with the mains muted.
+
+While you measure, keep the IIR filters you want included. Bypass any existing FIR convolution, such as an older DecayCore filter, so the new filter is not built on top of it. Keep the volume fixed, with no loudness or dynamic filters. If CamillaDSP captures from the Loopback with `enable_rate_adjust`, leave it on so CamillaDSP stays locked to the interface clock during the sweep.
+
+On the first Left sweep, watch the CamillaDSP level meters or just listen: only the left speaker should play. For Left and Right, DecayCore opens a 2-channel stream on the sink. If PipeWire upmixes stereo to the sink's extra channels, part of the sweep can reach the sub. `pactl list sinks` shows the sink's channel map. One way to turn the upmix off is a file such as `~/.config/pipewire/pipewire-pulse.conf.d/no-upmix.conf` containing `stream.properties = { channelmix.upmix = false }`, followed by `systemctl --user restart pipewire-pulse`.
+
+When you deploy, keep the same IIR filters in the CamillaDSP pipeline and place the new FIR after them. The filter was calculated with them already in the path. If you change or remove the IIR filters later, measure again.
+
 ## Importing existing measurements
 
 Compatible imports remain useful when built-in measurement is unavailable or you want to work with an existing measurement set. A suitable imported impulse response can also supply RT60 through decay analysis. Ordinary frequency-response text exports do not include the recorded decay, and a normal linear impulse-response WAV does not include the separate harmonic curves saved by DecayCore's own session.
