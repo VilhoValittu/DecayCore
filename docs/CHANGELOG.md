@@ -11,6 +11,20 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.4.9] - 2-12-2026
+
+### Full speed on Windows in the background
+
+Windows 11 slowed DecayCore down to save power when its console window was minimized or behind other windows, which is usual during an Automatic run. DecayCore now turns this off. A test run took 74 s instead of 115 s. The filters stay the same.
+
+### Same inputs, same filter
+
+Earlier runs no longer steer Automatic mode, so the same measurement and settings give the same filter every time. Repeating a finished run reuses its filter and takes seconds instead of minutes. Earlier Automatic results are rebuilt.
+
+### Steadier pre-ringing guard
+
+The pre-ringing guard on the final filter now acts in proportion to how far the filter is over its limit. Before, going just over could change the response by up to 4.7 dB.
+
 ## [1.4.8] - 29-11-2026
 
 ### Better group delay correction
@@ -116,37 +130,3 @@ Output settings now has one box each for the Equalizer APO, PipeWire and HLC con
 ### Faster Linear Phase calculation
 
 Linear Phase filters calculate about 25% faster. The filters are unchanged.
-
-## [1.4.4] - 13-11-2026
-
-### Intel Macs get their own package
-
-Releases now include a macOS package for Intel Macs next to the Apple silicon one. Download the one that matches your Mac.
-
-### Phase correction works better
-
-Automatic mode keeps the phase correction unless dropping it clearly helps, and the group-delay limiter now covers the bass too, so room modes near 30 Hz no longer slip through. If the limiter's result is still too strong, the correction is scaled down until it fits.
-
-### Resonances are cut deeper
-
-Automatic mode now judges tone at matched level, so room-mode peaks come down 0.5 to 1.6 dB further on a reference measurement. A resonance that is cut until its decay can no longer be measured counts as fixed.
-
-### Left and right stay balanced
-
-With stereo link on, both channels keeps balance better compared to each other.
-
-### Measurement starts with your default devices
-
-The Measure page now selects your system's default microphone and output when you have no saved choice.
-
-### Faster Automatic mode on Windows
-
-Automatic mode runs about 15% faster on Windows.
-
-### Record test for audio problems
-
-If measurement stops recording, start DC with : `--audio-record-test` extension in a terminal. It records three seconds through two audio paths and prints which one works. Send the output with your log file. Command works at every OS.
-
-### Quicker error when the input stops
-
-If the microphone stops delivering audio during a measurement, DecayCore now gives up after a few seconds of silence instead of waiting for each retry to time out. The log file also records why a measurement failed.
