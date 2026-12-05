@@ -11,6 +11,49 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.0] - 5-12-2026
+
+### Measure with the filter
+
+Measure a speaker through your last filter or a saved one on the Measure page, and see how close it comes to the prediction. DecayCore applies the filter itself, so no player setup is needed. Only 48 kHz filters are supported.
+
+The graph shows magnitude, phase or group delay, with the filter's target behind the magnitude curve.
+
+### New Automatic mode goal: Full range
+
+Full range corrects the bass the way Balanced does, then evens out the rest of the range in gentle 1/1 octave steps, by at most +3 or -6 dB. Boost fades out above 10 kHz.
+
+### No clipping on loud music
+
+Each final filter is tested with loud, limited pink noise and turned down if it would clip. Automatic filters play at least 1 dB quieter, and their high-pass stops at 24 dB/oct. Earlier Automatic results are rebuilt.
+
+### Same bass at every tap count and sample rate
+
+The bass correction no longer changes with the tap count or sample rate. Before, the same measurement could give filters up to 3 dB apart in the bass.
+
+### More bass from Prefer bass
+
+Prefer bass now gives more bass, without boosting into room peaks. The finish line shows the real correction boost instead of 0.0 dB.
+
+### Run progress you can follow
+
+The run card names the filter type and current step, shows the time left once it can be measured, and has a Stop button. With All four filter types, each finished type shows its score while the next one runs.
+
+### Warning for measurements from other programs
+
+DecayCore tells you when a measurement was not made with DecayCore, in the sidebar, the Choose files dialog and the result. Such files still work, but DecayCore's own measurements give the best result.
+
+### Clearer graphs
+
+Response graphs show the deviation from the target in a panel of their own, with the measurement as a thin grey line. Hovering shows every curve's value at once. Measure and Target graphs follow the light or dark theme.
+
+### Also fixed
+
+- TXT measurements without phase data no longer get phase correction for timing that was never measured.
+- TXT files with duplicated or out-of-order rows load, and errors name the file.
+- In Advanced mode with manual level, the target tilt reaches the filter once instead of twice.
+- With a gain margin set, the subwoofer no longer plays louder than the mains.
+
 ## [1.4.9] - 2-12-2026
 
 ### Full speed on Windows in the background
@@ -78,55 +121,3 @@ An HQPlayer convolution folder, bass and treble shelves for the target, a Harman
 ### miniDSP filters that fit the FIR block
 
 With miniDSP ticked, the filters fit the 4096-tap pool of a 2x4 HD or Flex: 2042 taps for two outputs, 1362 with a subwoofer, 1024 with two. Output settings, Setup and START show the limit, and your tap setting stays saved.
-
-## [1.4.5] - 18-11-2026
-
-### Filters for miniDSP
-
-Tick miniDSP files in Output settings. The FIR then corrects phase only, and PEQ filters carry the EQ, including boosts and room-mode cuts. Set how many per output below the box; the default is 10.
-
-The high-pass goes to the plugin's crossover block instead of the FIR. The README gives its type and frequency, and the export adds it as biquad files. Export at the plugin's sample rate. Hybrid IIR and the Equalizer APO, PipeWire, HLC, Roon and JRiver files are unavailable while miniDSP is ticked.
-
-### Clearer START page
-
-Pick Standard or All four filter types, tick Automatic tap count for either, then press the one START button. Output settings has its own page in the sidebar, just above START. START shows your output choices in one line, and Change… opens the page.
-
-### Filters ready for Roon and JRiver
-
-Tick Roon convolution ZIP or JRiver convolution folder in Output settings. Each holds your filters for every exported rate, so the player switches to the one that matches playback. Roon takes the ZIP as it is. The export then skips the CamillaDSP files, so each filter is saved once. Filters with subwoofer outputs still need CamillaDSP.
-
-### Compare filters inside DecayCore
-
-The new Compare FIRs page puts saved filters side by side in the built-in FIR Compare, with each predicted response against the target the run used. Compare filters on the Results page opens it with the run, or the whole batch, selected.
-
-### Targets saved with your filters
-
-Each filter ZIP now holds the target each channel was designed for, as a REW-compatible text file. Compare FIRs lists runs saved from this version on. Add older filters as WAV files.
-
-### Automatic mode goals now pick different filters
-
-Room-safe now favors less boost and gentler correction, Low-ripple the smoothest bass, and Subwoofers the closest match to the target from 20 to 200 Hz. Before, all three picked the same filter as Balanced 90% of the time. Balanced is unchanged. Earlier Automatic results are rebuilt.
-
-### Measurements on macOS record to the end
-
-On macOS the microphone could stop a moment into the sweep while playback went on, and the measurement timed out. DecayCore no longer checks audio devices during a measurement, which is what stopped the recording. Thanks to **PaulZH** from ASR-forum for helping solve this.
-
-### Bass phase correction no longer fades run by run
-
-Automatic mode no longer weakens bass phase correction a little more on every run. It could fade to zero, leaving the FIR with no bass phase correction. Earlier Automatic results are rebuilt.
-
-### Full bass from short filters
-
-Short filters no longer roll off the bass. At 2048 taps and 96 kHz they lost about 4 dB at 20 Hz and 25 dB at 5 Hz. Earlier Automatic results are rebuilt.
-
-### Hybrid IIR only with CamillaDSP alone
-
-Hybrid IIR can't be ticked while Output settings adds Equalizer APO, PipeWire, HLC, Roon or JRiver files. Those play the FIR alone and would miss the IIR cuts. The setup panel shows when Hybrid IIR is on.
-
-### Equalizer APO, PipeWire and HLC files ticked separately
-
-Output settings now has one box each for the Equalizer APO, PipeWire and HLC convolver files. If you had ticked the shared Equalizer APO and PipeWire box, both stay on. HLC files are no longer added unless you tick them.
-
-### Faster Linear Phase calculation
-
-Linear Phase filters calculate about 25% faster. The filters are unchanged.
