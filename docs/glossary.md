@@ -15,6 +15,10 @@ These definitions describe how terms are used in DecayCore. They are intentional
 
 The process a playback engine uses to apply an FIR impulse response to audio. CamillaDSP, Roon, and Equalizer APO can perform convolution.
 
+## Correction range
+
+The frequency band where the filter corrects magnitude toward the target, normally the bass. Outside it the filter changes only level and timing. In Automatic mode, the **Full range** goal adds a gentle correction above it, smoothed to 1/1 octave and limited to +3/-6 dB.
+
 ## Excess phase
 
 Phase behavior left after ordinary propagation delay and the selected phase baseline are removed. DecayCore corrects it only within explicit strength and frequency limits.
@@ -73,4 +77,4 @@ The propagation delay from loudspeaker to microphone. DecayCore removes this lin
 
 ## Verification measurement
 
-A measurement made with the exported filters active. DecayCore does not create this route automatically; the sweep must pass through your convolver. It is useful for checking the setup, but it does not replace listening.
+A measurement made with the exported filters active. **Measure with the filter** on the Measure page plays DecayCore's sweep through a 48 kHz filter in software and compares the result with the prediction, for the left and right speakers. Crossovers, subwoofer routing and player gains are not simulated there; to include them, route the sweep through your convolver. It is useful for checking the filter and the setup, but it does not replace listening.

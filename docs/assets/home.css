@@ -90,6 +90,40 @@
   .dc-graph .tgt { fill: none; stroke: #c06a1d; stroke-width: 1.8; stroke-dasharray: 8 5; }
   .dc-graph text { font: 400 11px var(--font-text); fill: #5d6b72; }
 
+  /* proof: DecayCore's "Measure with the filter" screenshots (pics/verify, legend rows cropped off) with an
+     HTML legend in the app's line colours, numbered marks placed in % of the 1568x428 image */
+  .dc-proof { margin: var(--s-7) 0 0; background: #fff; border: 1px solid var(--u-border, #e3e9ec); border-radius: var(--u-r, 16px);
+    box-shadow: var(--u-shadow, 0 1px 2px rgb(0 0 0 / .06), 0 12px 28px rgb(20 40 50 / .07)); padding: 20px 24px 22px; color: #1f3038; }
+  .dc-proof__head { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .dc-proof .tab { --line: #d5dee2; --line-strong: #9ea7ab; --muted: #5d6b72; --ink: #1f3038; --bg: #fff; }
+  .dc-key { display: inline-block; width: 22px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+  .dc-proof .dc-key--without { border-color: #afbaca; border-top-width: 1.5px; }
+  .dc-proof .dc-key--pred { border-color: #38bdf8; border-top-style: dashed; }
+  .dc-proof .dc-key--meas { border-color: #ef4444; border-top-width: 3px; }
+  .dc-proof .dc-key--tgt { border-color: #34d399; border-top-style: dashed; }
+  .dc-proof:has(#proof-mag[hidden]) .dc-proof__tgt { display: none; }
+  .dc-proof__plot { position: relative; container-type: inline-size; }
+  .dc-proof__plot img { display: block; width: 100%; height: auto; }
+  .dc-mark { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: max(22px, 2.1cqw); height: max(22px, 2.1cqw);
+    border-radius: 50%; background: #1f3038; color: #fff; font: 500 max(12px, 1.1cqw)/1 var(--font-text); font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 3px #fff; }
+  .dc-proof__notes { counter-reset: dc-note; list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; font-size: 15px; line-height: 1.5; color: #2f3f47; }
+  .dc-proof__notes li { counter-increment: dc-note; position: relative; padding-left: 34px; }
+  .dc-proof__notes li::before { content: counter(dc-note); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 50%; background: #1f3038; color: #fff; font: 500 12px/1 var(--font-text); }
+  .dc-proof__notes b { display: block; font-weight: 500; color: #1f3038; }
+  .dc-proof__note { margin: 18px 0 0; max-width: 72ch; font-size: 15px; line-height: 1.5; color: #2f3f47; }
+  .dc-proof__cap { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #e3e9ec; font-size: 14px; line-height: 1.5; color: #5d6b72; }
+  @media (max-width: 1023px) { .dc-proof__notes { grid-template-columns: minmax(0, 1fr); } }
+  /* phones: the graph keeps a readable width and scrolls sideways inside the card */
+  .dc-proof__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  @media (max-width: 639px) { .dc-proof__plot { min-width: 620px; } }
+  @media (max-width: 639px) {
+    .dc-proof { padding: 16px 14px 18px; margin-inline: calc(var(--s-2) * -1); }
+    .dc-proof__legend { gap: 8px 14px; font-size: 12px; }
+    .dc-mark { width: 20px; height: 20px; font-size: 11px; box-shadow: 0 0 0 2px #fff; }
+  }
+
   /* feature panels */
   #features .panel { --p-h: 300px; }
   @media (max-width: 639px) { #features .panel { --p-h: 176px; } }

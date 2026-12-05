@@ -63,7 +63,7 @@ For a first run in a packaged release:
 - Target strategy: **Adaptive: derive target from room acoustics**
 - Max boost: leave the default conservative limit
 
-Automatic mode tries several presets within safety limits and ranks the results. Leave the boost limit alone for now. A deep dip can tempt you into adding another few decibels, but a cancellation is remarkably unimpressed by amplifier effort. Speaker placement, crossover changes, or room treatment are usually more useful there.
+Automatic mode tries several presets within safety limits and ranks the results. Balanced corrects the bass. Once you trust the measurement and the target, the **Full range** goal also corrects broad tonal balance above the bass, gently and smoothed to 1/1 octave. Leave the boost limit alone for now. A deep dip can tempt you into adding another few decibels, but a cancellation is remarkably unimpressed by amplifier effort. Speaker placement, crossover changes, or room treatment are usually more useful there.
 
 Source checkouts do not include the packaged Automatic mode engine. Use **Basic** for a conservative manual starting point when running from source.
 
@@ -97,7 +97,7 @@ A result that measures flatter can still sound brighter, thinner or smaller. Bel
 
 Use a few different records before making up your mind. One beautifully recorded acoustic guitar cannot speak for your entire collection. If the filter sounds worse, go back and change it; the plots can help you work out why.
 
-DecayCore does not include exported filters in its own measurement path. Measuring with correction active is possible only if you route the sweep through your convolver. If you are not sure how to do that, skip the verification measurement and trust the listening test.
+To check the filter in the room, open **Measure** and use **Measure with the filter**. DecayCore plays its sweep through the filter in software, so nothing has to be loaded into a player, and compares the new measurement with the prediction. Leave the microphone where it was, load the same calibration file, and use a 48 kHz filter. It does not include your player's crossovers, subwoofer routing or gains; for those, route the sweep through your convolver. See [Measure with the filter]({{ '/manual/#measure-with-the-filter' | relative_url }}) in the manual.
 
 ## Next steps
 

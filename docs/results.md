@@ -13,7 +13,7 @@ The filters are ready. Before reaching for the volume knob, check the result vie
   <a href="{{ '/pics/result-response-example.png' | relative_url }}">
     <img src="{{ '/pics/result-response-example.png' | relative_url }}" alt="DecayCore result: the left channel response with measured, predicted and target curves" width="1232" height="712" loading="lazy">
   </a>
-  <figcaption>Completed result: the left channel response with measured, predicted and target curves. DecayCore predicts the exported filter's effect here; measuring the corrected playback requires a separate sweep through your convolver.</figcaption>
+  <figcaption>Completed result: the left channel response with measured, predicted and target curves. DecayCore predicts the exported filter's effect here. To check the prediction in the room, see [Measured with the filter](#measured-with-the-filter).</figcaption>
 </figure>
 
 Resolve every critical System Health finding and understand the warnings. Check headroom, boost, channel routing, and the sample rate. These checks keep the playback safe. They do not tell you whether the filter sounds better.
@@ -61,13 +61,56 @@ The [interactive FIR comparison]({{ '/fir-comparison-demo/' | relative_url }}) p
 
 ## Compare Automatic goals
 
-The [Automatic goal comparison]({{ '/auto-mode-goals-demo/' | relative_url }}) shows the filters Automatic mode picks with the Balanced, Room-safe, and Low-ripple goals on the same measurement. See how much boost each goal allows and what that costs in target error.
+The [Automatic goal comparison]({{ '/auto-mode-goals-demo/' | relative_url }}) shows the filters Automatic mode picks with the Balanced, Room-safe, and Low-ripple goals on the same measurement. See how much boost each goal allows and what that costs in target error. The newer Full range goal is not in that comparison: its bass correction is Balanced's, and it adds a gentle 1/1-octave correction above the bass ([Full range goal]({{ '/manual/#full-range-goal' | relative_url }})).
 
 <p class="action-row"><a class="button button--primary" href="{{ '/auto-mode-goals-demo/' | relative_url }}">Open the goal comparison</a></p>
 
-## Optional measurement through the convolver
+## Measured with the filter
 
-DecayCore does not apply exported filters to its own measurement sweep. To measure with correction active, you must route the sweep through the convolver yourself.
+From version 1.5.0 the Measure page has a **Measure with the filter** card. It plays the sweep through the filter in software and measures the room again, so nothing has to be loaded into a player. The new measurement is drawn over the prediction after one level offset, so the shapes can be compared. It works with 48 kHz filters and the left and right speakers.
+
+This is one real room, measured with DecayCore 1.5.0: one speaker, mic at the listening position, Automatic mode with the Prefer bass goal, Harman +8 dB target and an Asymmetric filter of 65,536 taps at 48 kHz. The filter corrects level from 15 to 268 Hz and lowers the overall level by 5.5 dB for headroom, so the grey line sits above the others.
+
+<p class="verify-legend" aria-label="Line colours in the graphs below">
+  <span><i class="verify-key verify-key--without"></i>Without the filter</span>
+  <span><i class="verify-key verify-key--pred"></i>Predicted with the filter</span>
+  <span><i class="verify-key verify-key--meas"></i>Measured with the filter</span>
+  <span><i class="verify-key verify-key--tgt"></i>Target (magnitude only)</span>
+</p>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/magnitude-bass.png' | relative_url }}">
+    <img src="{{ '/pics/verify/magnitude-bass.png' | relative_url }}" alt="Magnitude from 20 to 500 Hz with and without the filter: the measured and predicted lines follow the target below 100 Hz apart from a dip at 75 Hz, and follow each other through the peaks and dips" width="1568" height="428" loading="lazy">
+  </a>
+  <figcaption>Magnitude, 20–500 Hz. Below 100 Hz the room peaks are brought down to the target, and the measurement agrees with the prediction. The dips at 75 and 120 Hz are not filled.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/magnitude-full.png' | relative_url }}">
+    <img src="{{ '/pics/verify/magnitude-full.png' | relative_url }}" alt="Magnitude from 20 Hz to 20 kHz with and without the filter: above the correction range the predicted line follows the grey line at a lower level, and the measured line runs about 1 to 2 dB under the prediction above 2 kHz" width="1568" height="428" loading="lazy">
+  </a>
+  <figcaption>Magnitude, 20 Hz–20 kHz. Above the correction range the filter only lowers the level. Above 2 kHz the measurement with the filter runs 1–2 dB under the prediction. The shape is the same.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/phase-full.png' | relative_url }}">
+    <img src="{{ '/pics/verify/phase-full.png' | relative_url }}" alt="Phase from 20 Hz to 20 kHz: measured and predicted lines lie together up to about 3 kHz, then part by up to about 120 degrees at 20 kHz" width="1568" height="428" loading="lazy">
+  </a>
+  <figcaption>Phase, 20 Hz–20 kHz. The measured line lies on the prediction up to about 3 kHz. Above that the two part, and the gap grows with frequency the way a fixed time offset does: about 20 µs, one sample at 48 kHz. Each curve is timed from its own main peak to the nearest sample, so an offset of this size is expected and is not a change in the filter.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/gd-full.png' | relative_url }}">
+    <img src="{{ '/pics/verify/gd-full.png' | relative_url }}" alt="Group delay from 20 Hz to 20 kHz: the measured line follows the predicted line, including the peak at 40 Hz that drops from about 41 to 32 milliseconds" width="1568" height="428" loading="lazy">
+  </a>
+  <figcaption>Group delay, 20 Hz–20 kHz. The delay peak of the 40 Hz room mode drops from about 41 to 32 ms, and the measurement follows the prediction. The filter includes a subsonic high-pass at 13 Hz, so below 30 Hz the delay rises with the filter, as predicted.</figcaption>
+</figure>
+
+What this shows: the filter does in the room what DecayCore said it would, in level and in timing. What it does not show: that it sounds better. That part is still your ears, at matched volume, with recordings you know.
+
+### Measuring through your own convolver
+
+Measure with the filter does not include your player: its crossovers, subwoofer routing and gains are not simulated. To check those, route DecayCore's sweep through the convolver yourself.
 
 This can catch routing, gain, crossover, polarity, and sample-rate mistakes. Do it only if you understand the routing. The measurement is an extra check, not a replacement for listening. On Linux, [Measuring through CamillaDSP]({{ '/measurement-workflow/#linux-measuring-through-camilladsp' | relative_url }}) shows how to pick the devices, sample rate and channels.
 

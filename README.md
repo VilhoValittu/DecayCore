@@ -22,8 +22,8 @@ DecayCore helps you measure what is happening and build FIR correction filters f
 
 | | |
 | --- | --- |
-| **Measure** | Guided sweeps with RT60 and harmonic distortion in the packaged release, or REW text exports and impulse-response WAV files |
-| **Correct** | Linear, Minimum, Mixed and Asymmetric phase FIR. Automatic, Basic and Advanced modes |
+| **Measure** | Guided sweeps with RT60 and harmonic distortion in the packaged release, or REW text exports and impulse-response WAV files. Measure the room again through the finished filter and compare it with the prediction |
+| **Correct** | Linear, Minimum, Mixed and Asymmetric phase FIR. Automatic, Basic and Advanced modes. Bass correction by default; the Automatic goal Full range adds a gentle 1/1-octave correction above the bass |
 | **Protect** | Cuts first, limited boost only where the measurement supports it, guarded deep nulls, Temporal Decay Control for lingering bass |
 | **Export** | WAV impulse responses for CamillaDSP, Roon, Equalizer APO and other convolvers. miniDSP: phase FIR plus PEQ biquads |
 
@@ -37,7 +37,8 @@ DecayCore puts controlled cuts first. It keeps correction within defined frequen
 
 1. **Measure your room.** Use the built-in measurement workflow in the packaged release. Compatible REW-style measurement data can also be used.
 2. **Build your correction.** Choose your target and filter settings, then generate FIR filters from your measurements.
-3. **Load the filters and listen.** Export convolution-ready WAV files for CamillaDSP, Roon convolution, Equalizer APO, or another FIR engine that loads WAV impulse responses. For MiniDSP, tick the miniDSP files in Output settings: the FIR then corrects phase only, and PEQ biquad text carries the EQ.
+3. **Check it in the room.** In the packaged release, Measure with the filter plays the sweep through a 48 kHz filter in software and compares the new measurement with the prediction, so nothing has to be loaded into a player first.
+4. **Load the filters and listen.** Export convolution-ready WAV files for CamillaDSP, Roon convolution, Equalizer APO, or another FIR engine that loads WAV impulse responses. For MiniDSP, tick the miniDSP files in Output settings: the FIR then corrects phase only, and PEQ biquad text carries the EQ.
 
 You need a calibrated measurement microphone, a way to play the measurement sweep, and a playback system that accepts FIR convolution filters.
 

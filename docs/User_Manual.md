@@ -29,6 +29,7 @@ DecayCore accepts impulse-response WAV files and text exports containing frequen
 4. Press **START** on **START / Results**.
 5. Check the warnings and selected solution.
 6. Export the ZIP, load the filters, and listen to familiar music.
+7. Optionally, check the filter in the room with **Measure with the filter** on the Measure page (48 kHz filters).
 
 When running from source, use **Basic** instead of Automatic mode.
 
@@ -76,6 +77,8 @@ Use mono WAV files with consistent sample rate, gain, and timing. When exporting
 
 A suitable imported IR can provide RT60 from its recorded decay. Standard frequency-response text exports lack that decay information, and ordinary linear IR WAVs do not include the separate harmonic curves saved by DecayCore. Imports remain supported, but use DecayCore's own measurement when possible to supply the fuller set of measurement data.
 
+When a loaded measurement was not made with DecayCore, a yellow line in the sidebar, the **Choose files…** window and the Measure page says so, and the result card repeats it. Nothing is blocked. DecayCore recognises its own measurements by the session files saved beside each WAV, so a DecayCore WAV that was uploaded on its own also counts as imported. Choose it from the measurement folder or by path instead.
+
 ### Input checklist
 
 - Avoid clipping, background noise, and changed routing between channels.
@@ -98,10 +101,23 @@ Choose an AUTO goal:
 - **balanced**: general-purpose default
 - **room-safe**: more conservative for difficult measurements
 - **low-ripple**: prioritizes smoother low-frequency response around modes
-- **prefer bass**: gives bass target matching more weight
+- **prefer bass**: gives bass target matching more weight. It always uses the target curve selected on the Target page
 - **subwoofers**: focuses analysis and leveling on subwoofer work
+- **full range**: corrects the bass exactly as **balanced** does, then adds a gentle correction above the bass correction range (see below)
 
 The scores compare candidates from the same measurement set. Do not use them to compare unrelated speakers or rooms.
+
+#### Full range goal
+
+The other goals correct only inside the correction range, normally the bass. **Full range (Balanced bass + 1/1 octave above it)** also corrects broad tonal balance above it:
+
+- The target choice, search and bass correction are the same as with **balanced**, so the bass part of the filter is Balanced's.
+- Above the correction range, the difference between the target and the measurement is smoothed to 1/1 octave. Only broad trends are corrected: no narrow peaks, dips or reflections.
+- That correction is limited to +3 dB boost and -6 dB cut, or less if your own boost and cut limits are lower.
+- Boost fades out between 10 and 16 kHz and stops above 16 kHz. Treble roll-off at the microphone comes mostly from tweeter directivity and microphone angle, and lifting it costs headroom. Cuts still apply there.
+- It applies only in Automatic mode. In Basic and Advanced the saved Full range goal acts as Balanced. Subwoofer outputs never get correction above their own band.
+
+Use it when the measurement is trustworthy across the band, ideally with a microphone calibration file, and the target's treble tilt suits you. Above the bass, the result depends much more on the target than in the bass. If the treble sounds forward or dull, change the target before blaming the filter.
 
 To see how the goals differ on one real measurement, open the [Automatic goal comparison](https://vilhovalittu.github.io/DecayCore/auto-mode-goals-demo/).
 
@@ -130,7 +146,7 @@ Selecting a mode does not rewrite every visible value. Use **Apply mode defaults
 
 ### Target strategies in Automatic mode
 
-- **Adaptive: derive target from room acoustics** (default) scores built-in curves to select a base, then makes low-frequency changes of at most ±1 dB from stereo measurement evidence. Reliable RT60 data can permit additional bass lift, but never creates it by itself.
+- **Adaptive: derive target from room acoustics** (default) scores built-in curves to select a base, then sets the bass amount from stereo measurement evidence (up to 3 dB less or 1 dB more bass) and follows part of the room's broad tonal slope (at most ±0.3 dB per octave). Reliable RT60 data can permit bass lift, but never creates it by itself.
 - **Auto: search best built-in** evaluates several built-in curves and selects the best-ranked result. Best-ranked means the closest fit to your measurement, not the sound you will prefer. A good alternative when measurement metadata is limited or the sources are external.
 - **Use selected target curve from Target page** uses the curve you chose or imported and skips automatic target selection.
 
@@ -185,7 +201,7 @@ retain the original error limits.
 
 ### Correction range
 
-Use the lower and upper correction limits to keep correction inside the measured, trustworthy band. Broad full-range correction requires better measurement quality than bass-focused correction.
+Use the lower and upper correction limits to keep correction inside the measured, trustworthy band. Broad full-range correction requires better measurement quality than bass-focused correction. In Automatic mode, the **full range** goal adds a limited 1/1-octave correction above the upper limit; the other goals and modes correct only inside the range.
 
 ### Maximum boost and cut
 
@@ -252,10 +268,12 @@ The check only reports; it never changes the filter. With a low crossover, an As
 
 Open **START / Results** and press **START**. For separate results for all four filter types, choose **All four filter types** under **Run** first. This runs the full calculation for each type and takes longer than a single run. The choice isn't saved, so DecayCore starts with **Standard** next time. During an Automatic run, DecayCore may evaluate targets, search preset candidates, refine finalists, and validate the winner. Repeated runs with the same measurements and relevant settings may reuse compatible cache data.
 
+While it runs, the run card names the filter type and the current step, shows the time left once DecayCore has timed a finished filter type, and has a **Stop run** button. A stopped run keeps the results already finished; a filter type that has started saving its files finishes first.
+
 Review these items before export:
 
 - **System Health:** resolve every `CRIT`; inspect each `WARN`.
-- **Magnitude:** confirm the broad target match improved without implausible boost.
+- **Magnitude:** confirm the broad target match improved without implausible boost. The **Deviation from target** panel under the response shows the predicted response minus the target.
 - **Phase and Group Delay:** look for contained, smooth timing behavior.
 - **Filter:** check the actual correction demand and headroom.
 - **Impulse:** inspect energy around the main peak, especially with linear or mixed-phase filters.
@@ -334,7 +352,20 @@ A filter is successful only if it sounds better. A flatter graph on its own prov
 
 If it sounds worse, do not keep the filter because the graph looks better. Change one major setting at a time and listen again.
 
-DecayCore does not apply exported filters to its own measurement sweep. A corrected-system measurement requires you to route the sweep through the convolver. It can help find setup errors, but it is optional and does not replace listening.
+### Measure with the filter
+
+The **Measure with the filter** card on the **Measure** page measures the room again through a filter and compares the result with the response DecayCore predicted. DecayCore plays its sweep through the filter in software, so nothing has to be loaded into a player.
+
+1. Keep the microphone where it was for the measurement the filter was made from, and load the same microphone calibration file in step 1. Without it, the microphone's own error shows up as a difference from the prediction, and DecayCore asks before it measures.
+2. Set the Measure page to 48000 Hz. Only 48 kHz filters can be measured.
+3. Under **Choose filter**, keep **Last run** or pick a saved 48 kHz filter ZIP from the filters folder. Multi-rate and older exports are listed when they contain 48 kHz filters.
+4. Press **Measure left with the filter** or **Measure right with the filter**.
+
+The card levels the new measurement to the prediction and reports the difference per octave band: within 2 dB is a match, within 4 dB is close. The **Graph** choice shows Magnitude (with the filter's target), Phase or Group delay, over 20–500 Hz or the full range. The curve without the filter and the prediction for a saved filter need that speaker's measurement loaded as a WAV at the filter's sample rate.
+
+What is applied: the FIR and, with Hybrid IIR, its peaking filters. Not simulated: crossovers, subwoofer routing and gains from a player or convolver config. Only the left and right speakers can be measured. A measurement made here is never saved and cannot be used as a source for a correction.
+
+Differences usually come from a moved microphone, a different level, or parts of the playback chain that are not simulated. To check those too, route DecayCore's sweep through your own convolver. Neither measurement replaces listening.
 
 ## 10. Troubleshooting
 

@@ -1491,3 +1491,29 @@ a:hover {
 .chips a:hover {
   text-decoration: underline;
 }
+
+/* ---------- Results: measured with the filter ---------- */
+
+/* the line colours of DecayCore's "Measure with the filter" graphs (pics/verify, legend cropped off) */
+.verify-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.verify-key {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 6px;
+  border-top: 2px solid;
+  vertical-align: middle;
+}
+
+.verify-key--without { border-color: #afbaca; border-top-width: 1.5px; }
+.verify-key--pred { border-color: #38bdf8; border-top-style: dashed; }
+.verify-key--meas { border-color: #ef4444; border-top-width: 3px; }
+.verify-key--tgt { border-color: #34d399; border-top-style: dashed; }

@@ -50,11 +50,24 @@ On the first Left sweep, watch the CamillaDSP level meters or just listen: only 
 
 When you deploy, keep the same IIR filters in the CamillaDSP pipeline and place the new FIR after them. The filter was calculated with them already in the path. If you change or remove the IIR filters later, measure again.
 
+## Measure with the filter
+
+After a run, the **Measure with the filter** card on the Measure page measures the room again through the filter and compares the result with DecayCore's prediction. DecayCore plays the sweep through the filter itself, reference chirps included, so the timing stays anchored and nothing has to be loaded into a player.
+
+- Keep the microphone where it was for the measurement the filter was made from, and load the same calibration file.
+- Only 48 kHz filters, and only the left and right speakers. Set the Measure page to 48000 Hz.
+- **Choose filter** picks the last run or a saved 48 kHz filter ZIP from the filters folder.
+- The FIR is applied and, with Hybrid IIR, its peaking filters. Crossovers, subwoofer routing and player gains are not simulated.
+- If the filtered sweep would peak above -1 dBFS, the whole sweep is lowered by one gain and the card says so.
+- The measurement stays in the comparison: it is never saved and cannot be used as a correction source.
+
+The [Results guide]({{ '/results/#measured-with-the-filter' | relative_url }}) shows a real room measured this way, and the [manual]({{ '/manual/#measure-with-the-filter' | relative_url }}) describes the card step by step.
+
 ## Importing existing measurements
 
 Compatible imports remain useful when built-in measurement is unavailable or you want to work with an existing measurement set. A suitable imported impulse response can also supply RT60 through decay analysis. Ordinary frequency-response text exports do not include the recorded decay, and a normal linear impulse-response WAV does not include the separate harmonic curves saved by DecayCore's own session.
 
-Without usable measured decay, any decay estimate reconstructed from magnitude is diagnostic only; it does not stand in for measured RT60 when driving decay correction. Missing harmonic data also means the extra harmonic-based boost-risk guidance is unavailable. Normal filter generation still works, but DecayCore's own measurement gives it a more complete starting point.
+Without usable measured decay, any decay estimate reconstructed from magnitude is diagnostic only; it does not stand in for measured RT60 when driving decay correction. Missing harmonic data also means the extra harmonic-based boost-risk guidance is unavailable. Normal filter generation still works, but DecayCore's own measurement gives it a more complete starting point. When a loaded measurement was not made with DecayCore, the sidebar, the file window and the Measure page show a yellow warning; nothing is blocked. DecayCore recognises its own WAVs by the session files saved beside them, so load them from the measurement folder or by path rather than as a lone upload.
 
 ### REW text export
 
@@ -73,4 +86,4 @@ Resist moving a speaker “just a little” halfway through. I know all too well
 - Keep speakers, crossovers, routing, and volume unchanged during a measurement set.
 - Save the uncorrected measurements for comparison.
 
-Continue with [Getting Started]({{ '/getting-started/' | relative_url }}). The [Results guide]({{ '/results/' | relative_url }}) explains listening tests and optional measurements through a convolver.
+Continue with [Getting Started]({{ '/getting-started/' | relative_url }}). The [Results guide]({{ '/results/' | relative_url }}) explains listening tests, measuring with the filter, and measurements through your own convolver.

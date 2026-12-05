@@ -35,7 +35,7 @@ Goal: let DecayCore search for a good preset automatically.
 
 ### What AUTO does
 
-- Runs automatic preset search before final export.
+- Runs automatic preset search before final export, ranked for the selected goal.
 - Can auto-select the target curve, or respect the selected target if `auto_target_mode=selected`.
 - Reuses cache hits when the same measurements and relevant settings are seen again.
 - Uses the current UI values as the search baseline and constraints, then reports the winning preset.
@@ -44,11 +44,34 @@ Goal: let DecayCore search for a good preset automatically.
 
 In AUTO mode, three target strategies are available from the Setup tab:
 
-- **Adaptive: derive target from room acoustics** (default): scores built-in curves to select a base, then adjusts it by at most ±1 dB using broad, stereo-consistent bass evidence. It reduces adaptation when channels disagree, preserves the selected curve above 500 Hz by default, and permits additional bass lift only with reliable stereo RT60 evidence. It skips the full multi-curve candidate search.
+- **Adaptive: derive target from room acoustics** (default): scores built-in curves to select a base, then moves it within -3 to +1 dB using broad, stereo-consistent evidence: a bass shelf below 500 Hz sets the bass amount, and a broadband tilt around 1 kHz (at most ±0.3 dB/oct, from the 500 Hz-10 kHz slope) follows half of the room's slope. It reduces adaptation when channels disagree and permits bass lift only with reliable stereo RT60 evidence. An uncertain base choice falls back to Harman6; Speech and Cinema are never a base. It skips the full multi-curve candidate search.
 - **Auto: search best built-in**: evaluates multiple built-in target curves in parallel and picks the best-ranked match. Use it when the measurement source is unknown or external.
 - **Use selected target curve from Target page**: uses the target curve manually selected in the Target tab. Disables automatic target search.
 
-When `auto_goal` is set to "Prefer Bass", the mode is locked to `selected`.
+When `auto_goal` is set to "Prefer bass", the mode is locked to `selected`.
+
+### Goals (auto_goal)
+
+The goal decides what the ranking favors among candidates from the same measurements.
+
+| Goal | `auto_goal` | Behavior |
+|---|---|---|
+| Balanced (default) | `balanced` | General-purpose ranking. |
+| Room-safe | `room-safe` | More conservative for difficult measurements. |
+| Low-ripple | `low-ripple` | Prefers a smoother low-frequency response around modes. |
+| Prefer bass | `flat` | Gives bass target matching more weight; target strategy locked to `selected`. |
+| Subwoofers | `subwoofers` | Smart Scan 20-200 Hz; analysis and leveling for subwoofer work. |
+| Full range | `full-range` | Balanced bass, plus a 1/1-octave correction above the bass correction band. |
+
+**Full range** runs the target choice and the search as `balanced`, so the bass correction, the winner and the search cache entry are Balanced's. The exported filter then also corrects above the correction band (`mag_c_max`):
+
+- error = target minus the levelled measurement, smoothed to 1/1 octave, with the same soft dead band as the bass correction
+- limited to +3 dB boost and -6 dB cut, never above the filter's own `max_boost_db` / `max_cut_db`
+- boost fades out from 10 to 16 kHz (cosine on log frequency) and is 0 above 16 kHz; cuts apply up to the top
+- fades in above the bass band with the complement of its transition fade, and stays inside the measured coverage
+- rank metrics read the bass band only, so the score is Balanced's
+
+The correction is applied only in AUTO. In BASIC and ADVANCED a saved `full-range` goal acts as `balanced`. Subwoofer outputs are always built without it. The log line `Full range correction above … Hz` and the `full_range_correction_*` channel statistics record the largest boost and cut it added.
 
 ### AUTO defaults when applying mode defaults
 

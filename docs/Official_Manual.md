@@ -40,7 +40,7 @@ The high-level processing sequence is:
 10. Synthesize, align, gain-stage, and window the FIR impulse.
 11. Validate the final response and export filters, configurations, plots, and summary data.
 
-Automatic mode wraps this pipeline in target selection, candidate search, ranking, refinement, and final validation. It does not replace the DSP guards.
+Automatic mode wraps this pipeline in target selection, candidate search, ranking, refinement, and final validation. It does not replace the DSP guards. Its **Full range** goal adds one bounded 1/1-octave stage above the bass correction band (see section 5).
 
 ## 3. Measurement inputs
 
@@ -81,6 +81,17 @@ Target leveling and correction are separate operations. Leveling establishes the
 | Stereo Link | Coordinates channel decisions without requiring identical filters. |
 
 The configured boost limit is a maximum authority, not a requested amount. Automatic mode may apply a stricter effective limit during search and finalization.
+
+### Full range goal (Automatic mode)
+
+By default, magnitude correction stops at the upper correction limit. The Automatic goal **Full range** adds a post-limit stage after the bass band's transition fade:
+
+1. The error is the target minus the levelled measurement, smoothed to 1/1 octave, with the same soft dead band as the bass correction.
+2. It is limited to +3 dB boost and -6 dB cut, or to the filter's own boost and cut limits if those are lower.
+3. Boost fades out between 10 and 16 kHz and is zero above 16 kHz; cuts apply up to the top. Treble roll-off at the microphone is mostly tweeter directivity and microphone angle, not room.
+4. The stage fades in above the bass band with the complement of the band's transition fade, and measurement coverage limits it like the bass correction.
+
+Target selection, search, ranking and the bass correction run as **Balanced**, so the bass part of the filter and the score are Balanced's. Basic and Advanced never apply the stage, and subwoofer outputs are always built without it.
 
 ## 6. Frequency-dependent analysis
 
@@ -137,7 +148,7 @@ With two subwoofers, the Direct DAC / CamillaDSP path combines their measured pr
 
 ## 11. FIR synthesis and export windowing
 
-After magnitude and phase construction, inverse transformation produces the FIR impulse. Gain staging reserves the requested margin and keeps stereo behavior consistent. Alignment places the main impulse according to the filter strategy and convolver requirements.
+After magnitude and phase construction, inverse transformation produces the FIR impulse. Gain staging reserves the requested margin and keeps stereo behavior consistent. The final headroom covers the sinusoidal peak and the step/pulse sample peak; each exported output also passes a deterministic limited pink-noise music test, and one common attenuation keeps the loudest output at least the gain margin below full scale. Alignment places the main impulse according to the filter strategy and convolver requirements.
 
 Export windowing is a later realization step:
 
@@ -159,6 +170,12 @@ A normal export can contain:
 - `Summary_...txt` with effective settings, guards, warnings, and Automatic-mode decisions
 
 Multi-rate export changes sample rate and tap count by rate family while preserving the intended time span and correction policy. Each rate receives final validation.
+
+### Measuring with the filter
+
+The packaged Measure page can measure the room through a finished 48 kHz filter. The whole playback buffer, reference chirps included, passes through each speaker's chain in software: the exported FIR (f64 overlap-add FFT convolution) and, with Hybrid IIR, the exported peaking filters. The deconvolution keeps the clean sweep, so the captured IR is room × filter. If the filtered buffer would peak above -1 dBFS, the whole buffer is lowered by one gain and the attenuation is reported. The curve is read with the run's IR window widened by the filter's span, so a linear-phase filter's pre-ringing stays inside it, as in the prediction.
+
+The result is levelled to the prediction over the run's levelling window and compared in octave bands. Crossovers, subwoofer routing and player gains are not simulated, and the measurement is never saved or offered as a correction source.
 
 ## 13. Reproducibility and caches
 

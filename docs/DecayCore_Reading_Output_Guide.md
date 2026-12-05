@@ -30,15 +30,18 @@ The result view groups the plots by purpose:
 ### 2.1 Magnitude and Alignment
 
 Shows:
-- Measured (blue)
-- Target (green dashed)
-- Predicted (orange)
-- Level reference line and smart scan window shading
-- Correction range shading (`mag_c_min` to `mag_c_max`)
+- Measured (thin neutral grey context line)
+- Effective target (green dashed)
+- Predicted with the exported filter (the channel's colour)
+- **Deviation from target** panel under the response: predicted minus effective target, orange above and blue below
+- The correction range and LF guard named as bands above the plot (for example "Correction range 48–240 Hz")
+- Auto gain, headroom and removed filter delay as figures in the plot header
 
 Read it like this:
 - Predicted should track target without narrow high-Q spikes.
 - Strong LF lift means headroom risk; check Summary headroom section.
+- With the Automatic **Full range** goal, the prediction also follows the target above the correction range, but only as broad 1/1-octave trends. Narrow deviations there are expected and are not corrected.
+- The prediction is arithmetic. To check it in the room, use **Measure with the filter** on the Measure page.
 
 ### 2.2 Confidence
 

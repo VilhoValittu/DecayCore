@@ -33,6 +33,8 @@ Before correction, the same measurement was 4.06 dB RMS from the target between 
 
 Balanced tracks the target most closely and uses the most boost. Room-safe and Low-ripple accept up to 0.1 dB more target error for less boost. In this room the goals end up close to each other. A room with deeper modes or a less reliable measurement can separate them further.
 
+Prefer bass, Subwoofers and Full range are not part of this example. Full range uses Balanced's bass correction and adds a gentle 1/1-octave correction above the bass correction range, so in the bass it matches the Balanced filter above.
+
 ## What you can inspect
 
 - target error, gain, latency, settling, and impulse-energy metrics side by side;

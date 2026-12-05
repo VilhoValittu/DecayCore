@@ -78,6 +78,7 @@ A "good" filter that clips is still a bad filter.
 
 DecayCore uses an auto-headroom model:
 - output attenuation follows realized max boost plus margin
+- the final gain also covers step/pulse peaks and a limited pink-noise music test on every exported output, because loud music overshoots more than a sine sweep shows
 - normalization remains optional as extra safety
 - stereo-link shares the leveling anchor and window, and both channels get the lower of the two broadband gains
 

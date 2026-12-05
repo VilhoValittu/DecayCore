@@ -25,7 +25,7 @@ DecayCore produces repeatable outputs.
 
 The pipeline keeps its behavior deterministic for fixed inputs and settings.
 Automatic mode may use seeded Optuna-backed search, but the seed is derived deterministically from the measurement/signature context so identical runs remain reproducible.
-Cache reuse in automatic-mode target and preset search does not change this.
+Cache reuse in automatic-mode target and preset search does not change this. Nothing an earlier run saved steers a new search: there is no warm start from earlier winners or journals, and the seed leaves out measurement metadata. An exact repeat with the same signature returns the stored result instead of searching again.
 
 ## 2) Input robustness: TXT and WAV/IR
 

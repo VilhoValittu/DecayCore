@@ -68,6 +68,8 @@ Limits excessive energy before the main impulse peak to preserve transient reali
 **Why:**
 Prevents unrealistic amplification demands on the system.
 
+The Automatic **Full range** goal (`full-range`) adds a correction above `mag_c_max` with its own fixed limits: +3 dB boost and -6 dB cut, never above `max_boost_db` / `max_cut_db`, on a 1/1-octave smoothed error. Its boost fades out from 10 to 16 kHz and is 0 above 16 kHz (`dsp/full_range_correction.py`).
+
 **Prevents:**
 - Clipping
 - Driver overload
@@ -129,15 +131,16 @@ Reduces correction strength in low-confidence regions.
 - Excess boost in cancellation-dominated regions
 
 ### 8. Auto Headroom / Auto Gain
-**Location:** dsp/phase_ir_autogain.py
+**Location:** dsp/phase_ir_autogain.py, dsp/final_headroom.py
 **Stage:** Final normalization
 
 **Config (typical):**
 - auto_headroom_enable
 - auto_gain_spike_threshold_db
+- gain margin (Automatic mode: 1.10 dB)
 
 **Why:**
-Keeps the global output level safe.
+Keeps the global output level safe. The final headroom gain covers the sinusoidal peak and the step/pulse sample peak plus the margin. Each exported output is then convolved with a deterministic, limited pink-noise music test, and one common gain (attenuation only) keeps the loudest output's peak at least the margin below full scale, so L/R/sub balance is kept. The summary reports it as `Music-test peak (limited pink noise)`.
 
 **Prevents:**
 - Clipping after filter export

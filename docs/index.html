@@ -135,6 +135,55 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
     </div>
   </section>
 
+  <!-- proof: DecayCore's own "Measure with the filter" graphs from a real room, one graph per tab -->
+  <section class="section" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="proof-h" class="span-5">Measured with the filter, not only predicted</h2>
+        <p class="span-6 start-7">A prediction is arithmetic. DecayCore can also play its sweep through the finished filter and measure the room again. In this real room the new measurement follows the prediction peak for peak. <a class="link" href="{{ '/results/#measured-with-the-filter' | relative_url }}">See the full-range graphs</a></p>
+      </div>
+      <figure class="dc-proof">
+        <div class="dc-proof__head">
+          <div class="tabs" role="tablist" aria-label="Graph">
+            <button class="tab" type="button" role="tab" id="proof-tab-mag" aria-controls="proof-mag" aria-selected="true">Magnitude</button>
+            <button class="tab" type="button" role="tab" id="proof-tab-phase" aria-controls="proof-phase" aria-selected="false" tabindex="-1">Phase</button>
+            <button class="tab" type="button" role="tab" id="proof-tab-gd" aria-controls="proof-gd" aria-selected="false" tabindex="-1">Group delay</button>
+          </div>
+          <div class="dc-legend dc-proof__legend">
+            <span><i class="dc-key dc-key--without"></i>Without the filter</span>
+            <span><i class="dc-key dc-key--pred"></i>Predicted with the filter</span>
+            <span><i class="dc-key dc-key--meas"></i>Measured with the filter</span>
+            <span class="dc-proof__tgt"><i class="dc-key dc-key--tgt"></i>Target</span>
+          </div>
+        </div>
+        <div class="dc-proof__panel" role="tabpanel" id="proof-mag" aria-labelledby="proof-tab-mag">
+          <div class="dc-proof__scroll"><div class="dc-proof__plot">
+            <img src="{{ '/pics/verify/magnitude-bass.png' | relative_url }}" alt="Magnitude from 20 to 500 Hz: without the filter the bass sits well above the target with room peaks; predicted and measured with the filter both follow the target below 100 Hz apart from a dip at 75 Hz, and the measured line follows the predicted one through the peaks and dips" width="1568" height="428" loading="lazy">
+            <span class="dc-mark" style="left: 36.7%; top: 29%">1</span>
+            <span class="dc-mark" style="left: 57.1%; top: 74%">2</span>
+          </div></div>
+          <ol class="dc-proof__notes">
+            <li><b>Room peaks brought down to the target.</b> Below 100 Hz the corrected bass follows the target, and the measurement agrees with the prediction. The dip at 75 Hz is not filled.</li>
+            <li><b>The cancellation at 120 Hz is left alone.</b> A dip like this is not missing sound, so the filter does not spend headroom on it.</li>
+          </ol>
+        </div>
+        <div class="dc-proof__panel" role="tabpanel" id="proof-phase" aria-labelledby="proof-tab-phase" hidden>
+          <div class="dc-proof__scroll"><div class="dc-proof__plot">
+            <img src="{{ '/pics/verify/phase-bass.png' | relative_url }}" alt="Phase from 20 to 500 Hz: the filter turns the phase below 100 Hz, and the measured line lies on the predicted line across the range" width="1568" height="428" loading="lazy">
+          </div></div>
+          <p class="dc-proof__note">The filter turns the phase below 100 Hz. The measured line lands on the predicted one across the range, including each wrap at ±180°.</p>
+        </div>
+        <div class="dc-proof__panel" role="tabpanel" id="proof-gd" aria-labelledby="proof-tab-gd" hidden>
+          <div class="dc-proof__scroll"><div class="dc-proof__plot">
+            <img src="{{ '/pics/verify/gd-bass.png' | relative_url }}" alt="Group delay from 20 to 500 Hz: the delay peak at 40 Hz drops from about 41 to 32 milliseconds, and the measured line follows the predicted one" width="1568" height="428" loading="lazy">
+          </div></div>
+          <p class="dc-proof__note">The delay peak of the 40 Hz room mode drops from about 41 to 32 ms. Below 30 Hz the delay rises with the filter, as the prediction shows. The filter includes a subsonic high-pass at 13 Hz.</p>
+        </div>
+        <figcaption class="dc-proof__cap">One speaker in a real listening room, 20–500 Hz. Automatic mode with the Prefer bass goal, Harman +8 dB target, Asymmetric filter, 65,536 taps at 48 kHz. The filter lowers the overall level by 5.5 dB for headroom, so the grey line sits higher. Measured with Measure with the filter in DecayCore 1.5.0 beta 3.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- pinned-chapters (moments.md): two screens, three steps, one screen each -->
   <section class="section" id="how" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
     <div class="wrap mo-pc__grid">
@@ -148,7 +197,7 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
           </li>
           <li class="mo-pc__step">
             <h3>Automatic mode picks the correction</h3>
-            <p>Start with Automatic mode and the Mixed-phase filter. DecayCore shows which settings it chose and why.</p>
+            <p>Start with Automatic mode and the Mixed-phase filter. The Balanced goal corrects the bass; Full range also evens out broad tonal balance above it. DecayCore shows which settings it chose and why.</p>
             <figure class="mo-pc__visual"><img src="{{ '/pics/home/step-setup.webp' | relative_url }}" srcset="{{ '/pics/home/step-setup-640.webp' | relative_url }} 640w, {{ '/pics/home/step-setup.webp' | relative_url }} 1280w" sizes="(min-width: 1024px) 45vw, 90vw" alt="DecayCore's Setup tab with Automatic mode selected and the Mixed phase filter type" width="1280" height="960" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
@@ -329,7 +378,7 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
           <div class="faq__item"><h3>What do I need to measure the room?</h3><p>A calibrated measurement microphone, a way to play the sweep, and a player that loads FIR convolution filters.</p></div>
           <div class="faq__item"><h3>Should the corrected curve be flat?</h3><p>No. In a room, most listeners prefer a gentle downward tilt, and the right amount depends on the speakers, the room and the music. Treat the target as a starting point and adjust it by ear.</p></div>
           <div class="faq__item"><h3>Which correction filter should I start with?</h3><p>Automatic mode with the Mixed phase filter type, the default. It tries conservative settings first and shows which ones it chose.</p></div>
-          <div class="faq__item"><h3>Does the graph show my corrected room?</h3><p>No. The predicted curve is the measurement with the filter applied in software. To measure the corrected room, route a sweep through your convolver.</p></div>
+          <div class="faq__item"><h3>Does the graph show my corrected room?</h3><p>The predicted curve is the measurement with the filter applied in software. To check it in the room, use Measure with the filter on the Measure page: DecayCore plays its sweep through the filter and measures again.</p></div>
           <div class="faq__item"><h3>What does DecayCore cost?</h3><p>Nothing for non-commercial use. The packaged release adds guided measurement and Automatic mode to the manual Basic and Advanced modes.</p></div>
           <div class="faq__item"><h3>Was DecayCore called CamillaFIR?</h3><p>Yes. The name changed to avoid confusion with CamillaDSP, which DecayCore still exports for.</p></div>
         </div>

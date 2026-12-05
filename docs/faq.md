@@ -25,6 +25,14 @@ No. Most of the work comes from controlled cuts and modest shaping. Boost is del
 
 No. In a room, most listeners prefer a gentle downward tilt, and the right amount depends on the speakers, the room and the music. A response pulled flat at the microphone often sounds bright or thin. Treat the target as a starting point and adjust it by ear. [Why a flatter graph is not a better sound]({{ '/#listen' | relative_url }}).
 
+## Does DecayCore correct only the bass?
+
+By default, yes: the correction range covers the bass, where the room does most of its damage and the measurement is most reliable. In Automatic mode the **Full range** goal also corrects the broad tonal balance above it. That part is smoothed to 1/1 octave and limited to +3/-6 dB, and it adds no boost above 16 kHz, so it follows broad trends rather than every reflection. It depends more on the target and on a calibrated microphone than bass correction does.
+
+## Can I check the filter in the room?
+
+Yes. **Measure with the filter** on the Measure page plays the sweep through a 48 kHz filter in software, measures the left or right speaker again and compares the result with the prediction, including phase and group delay. Nothing has to be loaded into a player. Your player's crossovers, subwoofer routing and gains are not included; route the sweep through your convolver to check those. The [Results guide]({{ '/results/#measured-with-the-filter' | relative_url }}) shows an example.
+
 ## Does DecayCore include measurement?
 
 Yes, and it is the recommended starting point. Packaged releases include guided measurement of the speaker response, RT60 decay, and harmonic distortion. See [Measurement]({{ '/measurement-workflow/' | relative_url }}) for current platform support and routing requirements.

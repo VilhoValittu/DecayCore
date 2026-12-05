@@ -9,7 +9,7 @@ Choosing a target curve can easily become the whole evening. Adaptive Target sco
 
 ## In brief
 
-Adaptive Target makes small low-frequency changes to the selected built-in curve when both channels provide consistent evidence. Start with DecayCore's own measurement so the target has the session's RT60 decay data available. Use the built-in target search when measurement metadata is limited.
+Adaptive Target starts from a built-in curve and makes small, bounded changes when both channels provide consistent evidence: a bass shelf sets the bass amount, and a gentle broadband tilt follows part of the room's tonal slope. Start with DecayCore's own measurement so the target has the session's RT60 decay data available. Use the built-in target search when measurement metadata is limited.
 
 ## What it is
 
@@ -27,14 +27,15 @@ Adaptive Target uses the built-in curves for base selection but skips the full c
 
 When adaptive target is selected, DecayCore:
 
-1. Scores the built-in curves against the measurements and selects a base target.
+1. Scores the built-in curves against the measurements and selects a base target. When the fit cannot tell the curve families apart (less than 0.5 dB between the best two), it uses Harman6. A confident Flat base keeps Flat above 250 Hz and takes the Harman4 bass below it. Speech and Cinema are use-case curves and are never chosen as a base; you can still select them yourself.
 2. Aligns each channel to the reference before measuring broad bass residuals, so the reference curve's own bass shelf is not mistaken for room buildup.
 3. Smooths and evaluates the channels separately, then reduces adaptation when they disagree.
-4. Bounds target changes to ±1.0 dB relative to that base and fades adaptation out by 500 Hz.
-5. Allows additional bass lift only when reliable stereo RT60 bands are available, and suppresses that lift in a slow-decay room.
-6. Preserves the selected base curve above 500 Hz by default and passes the target to Automatic mode's filter search.
+4. Sets the bass amount with a shelf below 500 Hz: room bass above the base lowers it by up to 3 dB, and a dry room short of bass raises it by up to 1 dB.
+5. Allows that bass lift only when reliable stereo RT60 bands are available, and suppresses it in a slow-decay room.
+6. Tilts the whole target around 1 kHz by half of the room's measured slope between 500 Hz and 10 kHz, at most ±0.3 dB per octave and held constant outside that band. Channel disagreement and low signal-to-noise ratio reduce the tilt.
+7. Keeps the combined change within -3 to +1 dB of the base at every frequency and passes the target to Automatic mode's filter search.
 
-RT60 never creates a tonal adjustment on its own. Optional high-frequency adaptation is disabled in AUTO and requires explicit high-SNR, stereo-consistent evidence at DSP-helper level.
+RT60 never creates a tonal adjustment on its own. A change smaller than 0.25 dB is reported as the base curve.
 
 ## When to use adaptive target
 
