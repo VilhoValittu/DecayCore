@@ -61,7 +61,6 @@ For a first run in a packaged release:
 - Filter type: **Mixed Phase** (the default)
 - AUTO goal: **balanced**
 - Target strategy: **Adaptive: derive target from room acoustics**
-- Max boost: leave the default conservative limit
 
 Automatic mode tries several presets within safety limits and ranks the results. Balanced corrects the bass. Once you trust the measurement and the target, the **Full range** goal also corrects broad tonal balance above the bass, gently and smoothed to 1/1 octave. Leave the boost limit alone for now. A deep dip can tempt you into adding another few decibels, but a cancellation is remarkably unimpressed by amplifier effort. Speaker placement, crossover changes, or room treatment are usually more useful there.
 
