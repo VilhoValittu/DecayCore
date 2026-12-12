@@ -24,7 +24,7 @@ DecayCore accepts impulse-response WAV files and text exports containing frequen
 ### A safe first run
 
 1. Use **Measure** for guided Left and Right measurements with RT60 and harmonic data, then press **Use final measurements**. To import existing measurements, open **Choose files…** in the sidebar.
-2. Select **DecayCore automatic mode (recommended)** and **Mixed Phase** (the default).
+2. Select **DecayCore automatic mode (recommended)** and **Bounded Phase** (the default).
 3. Keep the **balanced** goal and **Adaptive: derive target from room acoustics** target strategy.
 4. Press **START** on **START / Results**.
 5. Check the warnings and selected solution.
@@ -156,12 +156,14 @@ In Basic and Advanced modes, select the target directly on **Target**. A mild ho
 
 | Filter type | Use it when | Main tradeoff |
 |---|---|---|
-| **Asymmetric** | You want a general-purpose alternative to the default. | Balances latency, phase correction, and pre-ringing containment. |
-| **Minimum Phase** | Low latency and causal behavior matter most. | Does not provide linear-phase correction. |
-| **Mixed Phase** | You want the default: bounded excess-phase correction in a selected band. | Needs careful phase limits and verification. |
-| **Linear Phase** | Linear-phase behavior matters more than latency. | Long filters can add latency and energy before the main impulse. |
+| **Bounded Phase** (formerly Asymmetric) | You want the default: general-purpose correction with phase correction and pre-ringing kept in check. | Magnitude EQ in minimum phase (so it also undoes the room's minimum-phase timing) plus bounded excess-phase and crossover phase correction. The main peak sits at the left IR window, 85 ms into the filter by default (at most 0.4 of the filter length, so 34 ms at 4,096 taps and 48 kHz). Bounded Phase always uses the asymmetric IR window. Export file names and saved settings still use `Asymmetric`. Balances latency, phase correction and pre-ringing containment. |
+| **Minimum Phase** | Low latency and causal behavior matter most. | Corrects magnitude only: no excess-phase or crossover-phase correction. |
+| **Split Phase** (formerly Mixed Phase) | You want excess-phase correction only below a split frequency you set, minimum phase above it. | The filter is not linear-phase in the bass: like Bounded Phase it keeps the magnitude EQ in minimum phase and adds bounded phase correction, but only below the split. Saved settings and export file names still use `Mixed`. Main peak about 80 ms into the filter (at most half its length). Needs careful phase limits and verification. |
+| **Linear Phase** | You want a linear-phase FIR: magnitude correction that adds no phase change of its own. | The FIR is symmetric and its main peak sits in the middle, so latency is half the filter length (683 ms at 65,536 taps and 48 kHz). It corrects magnitude only: no excess-phase, crossover or room timing correction, and every correction rings as much before the peak as after it. A manual asymmetric IR window is used as a symmetric one. |
 
-[Mixed Phase](https://vilhovalittu.github.io/DecayCore/mixed-phase-room-correction/) and [Minimum Phase](https://vilhovalittu.github.io/DecayCore/minimum-phase-fir-generator/) have their own pages on the website.
+The filter type card on Setup shows each type's latency at the current rate and length.
+
+[Split Phase](https://vilhovalittu.github.io/DecayCore/mixed-phase-room-correction/) and [Minimum Phase](https://vilhovalittu.github.io/DecayCore/minimum-phase-fir-generator/) have their own pages on the website.
 
 ## 5. Set practical limits
 
@@ -179,7 +181,7 @@ In packaged builds, tick **Shorten FIRs automatically** under **Run** on
 the current settings and then shortens their exported support within a strict
 response-error bound: at every frequency the exported filter stays within 1%
 (about 0.09 dB) of the design response, measured against the local response with
-a floor of 0.1% of the response peak. It works with Asymmetric, Minimum, Mixed
+a floor of 0.1% of the response peak. It works with Bounded Phase, Minimum, Split
 and Linear Phase.
 The taps setting still controls the design resolution; it is not replaced by
 the final export length. Each sample rate is checked separately.
@@ -217,7 +219,7 @@ Maximum cut controls the strongest permitted attenuation. Leave enough headroom 
 
 A high-pass filter (HPF) protects the system below its useful range. In Automatic mode, enabling HPF lets the search choose its frequency and slope. Low-bass boost lock and Excursion Protection can block risky boost while still allowing cuts.
 
-Asymmetric, Mixed Phase and Minimum Phase filters keep the HPF's natural minimum-phase response, so it adds no pre-ringing. Linear Phase makes it linear-phase, which rings equally before and after the peak. Below 65,536 taps the HPF runs as a separate IIR filter and the FIR leaves it alone. **HPF in the final FIR** in the Results tab compares the exported filter with the HPF you set. Very steep settings reach a floor near -60 dB because the filter is finite.
+Bounded Phase, Split Phase and Minimum Phase filters keep the HPF's natural minimum-phase response, so it adds no pre-ringing. Linear Phase makes it linear-phase, which rings equally before and after the peak. Below 65,536 taps the HPF runs as a separate IIR filter and the FIR leaves it alone, so it stays minimum-phase with every filter type. **HPF in the final FIR** in the Results tab compares the exported filter with the HPF you set. Very steep settings reach a floor near -60 dB because the filter is finite.
 
 ### Level matching and Stereo Link
 
@@ -262,7 +264,7 @@ The filter inverts the phase of every crossover you enter, so an entry the speak
 - **mismatch - check XO**: the measurement shows less group-delay spread without this crossover than with it. Recheck the frequency, slope and type. The log carries the same warning.
 - **not verifiable**: the crossover's own group-delay swing is under 1 ms, room reflections hide it, or it lies outside the measured range. At 24 dB/oct the first case starts at about 250 Hz.
 
-The check only reports; it never changes the filter. With a low crossover, an Asymmetric filter also limits room phase correction so the filter adds no pre-ringing beyond the crossover's own.
+The check only reports; it never changes the filter. With a low crossover, a Bounded Phase filter also limits room phase correction so the filter adds no pre-ringing beyond the crossover's own.
 
 ## 7. Generate and read the result
 
@@ -274,9 +276,9 @@ Review these items before export:
 
 - **System Health:** resolve every `CRIT`; inspect each `WARN`.
 - **Magnitude:** confirm the broad target match improved without implausible boost. The **Deviation from target** panel under the response shows the predicted response minus the target.
-- **Phase and Group Delay:** look for contained, smooth timing behavior.
+- **Phase and Group Delay:** look for contained, smooth timing behavior. The filter's delay is removed first. A Linear Phase filter is flat here. Every magnitude change in the other types turns phase as well: a Minimum Phase filter shows the minimum phase of its EQ (for example tens of milliseconds of group delay below 20 Hz under a bass boost), which is not an excess-phase correction.
 - **Filter:** check the actual correction demand and headroom.
-- **Impulse:** inspect energy around the main peak, especially with linear or mixed-phase filters.
+- **Impulse:** inspect energy around the main peak, especially with Linear Phase or Split Phase filters.
 - **Summary:** confirm mode, target, effective limits, warnings, and Automatic winner details.
 
 Automatic ranking compares filters made from the same measurements. It is not a sound-quality score.
@@ -338,7 +340,7 @@ miniDSP plugins don't load WAV files and run short FIR blocks next to a PEQ bank
 - Equalizer APO, PipeWire, HLC, Roon and JRiver files are unavailable, because they would play the FIR without any EQ. The CamillaDSP file carries the same PEQ.
 - Subwoofer outputs keep their EQ in the FIR.
 
-Set the sample rate to the fixed rate your plugin runs at, for example 96 kHz on the 2x4 HD. The four outputs of a 2x4 HD or Flex share 4,096 FIR taps, so DecayCore shortens a longer tap setting for the run: 2,042 taps per output for left and right, 1,362 with one subwoofer, 1,024 with two. Your saved tap setting stays as it is. Output settings, Setup and START show the limit. Load each `.bin` from the `MiniDSP` folder into the FIR block of the matching output, and each `_PEQ.txt` into the PEQ bank of the same output with the plugin's advanced biquad import. Without the PEQ files the correction has no EQ at all. With subwoofers, set the crossover, delay, gain and polarity in the plugin's own blocks, using the values in the CamillaDSP file. Choose Mixed Phase, Asymmetric or Linear Phase: Minimum Phase has no phase correction left for the FIR to do.
+Set the sample rate to the fixed rate your plugin runs at, for example 96 kHz on the 2x4 HD. The four outputs of a 2x4 HD or Flex share 4,096 FIR taps, so DecayCore shortens a longer tap setting for the run: 2,042 taps per output for left and right, 1,362 with one subwoofer, 1,024 with two. Your saved tap setting stays as it is. Output settings, Setup and START show the limit. Load each `.bin` from the `MiniDSP` folder into the FIR block of the matching output, and each `_PEQ.txt` into the PEQ bank of the same output with the plugin's advanced biquad import. Without the PEQ files the correction has no EQ at all. With subwoofers, set the crossover, delay, gain and polarity in the plugin's own blocks, using the values in the CamillaDSP file. Choose Split Phase or Bounded Phase: Minimum Phase and Linear Phase have no phase correction for the FIR to do.
 
 ## 9. Listen
 

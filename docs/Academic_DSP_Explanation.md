@@ -156,7 +156,7 @@ Optional TDC slope limiting constrains $$D(f)$$ in dB/oct to avoid narrow stacke
 ## 7. Phase modeling and guards
 
 ### 7.1 Theoretical phase baseline
-Theoretical phase $$\phi_{theo}(f)$$ is built from the configured XO analog models (Butterworth or Linkwitz-Riley) and the HPF. The FIR baseline inverts the crossovers. It inverts the HPF only in Linear Phase. In the other filter types the HPF stays minimum-phase: its minimum phase, computed from the applied magnitude, is expected in the measurement-plus-correction sum so it is not mistaken for excess phase, and an HPF run as an external IIR is left out of the model.
+Theoretical phase $$\phi_{theo}(f)$$ is built from the configured XO analog models (Butterworth or Linkwitz-Riley) and the HPF. The FIR baseline of Asymmetric and Mixed inverts the crossovers; Linear Phase uses no phase model (below). An HPF inside a Linear Phase FIR is linear-phase with it. In the other filter types the HPF stays minimum-phase: its minimum phase, computed from the applied magnitude, is expected in the measurement-plus-correction sum so it is not mistaken for excess phase, and an HPF run as an external IIR is left out of the model.
 
 ### 7.2 Excess phase correction
 
@@ -192,7 +192,7 @@ $$
 |H_{corr}(f)|=10^{G_{final}(f)/20}.
 $$
 
-Phase depends on mode (Linear, Minimum, Mixed, Asymmetric), then IFFT gives $$h[n]$$.
+Phase depends on mode, then IFFT gives $$h[n]$$. Linear Phase uses zero phase, rolled by $$N/2$$: a symmetric FIR that corrects $$|H_{corr}|$$ only, with a symmetric IR window (a manual asymmetric window becomes symmetric with the longer side). The other modes start from the minimum phase of $$|H_{corr}|$$, so the magnitude EQ also undoes minimum-phase room timing. Minimum uses that phase alone. Asymmetric adds the guarded excess-phase correction and the XO inverse; runs always give it the manual asymmetric window (left 85 ms by default, Tukey 0.25) with the peak at the left window, at most $$0.4N$$. Mixed adds the excess-phase correction below the mixed split and stays minimum phase above it.
 
 Automatic gain staging applies:
 - auto global gain from peak estimate and requested margin,

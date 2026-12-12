@@ -20,8 +20,8 @@ PEQ filters change level at selected frequencies. A magnitude plot alone does no
 | Aspect | Magnitude-only PEQ workflow | DecayCore |
 |---|---|---|
 | Propagation delay (TOF) | No separate phase-analysis step | Removed before excess-phase analysis |
-| Phase strategy | Phase follows the selected PEQ filters | Linear / Minimum / Mixed / Asymmetric |
-| Excess-phase safety | No separate excess-phase correction | Mixed-phase fade + excess-delay and pre-ringing guards |
+| Phase strategy | Phase follows the selected PEQ filters | Linear / Minimum / Split / Bounded Phase |
+| Excess-phase safety | No separate excess-phase correction | Phase-correction fade + excess-delay and pre-ringing guards |
 | Room modes / ringing | PEQ cuts change amplitude | Temporal Decay Control (TDC) with strength + max reduction + slope limit |
 | Reflection handling | Depends on which peaks and dips are selected | Confidence-weighted correction + smoothing + A-FDW |
 | Correction bounds | Set through the chosen PEQ filters | Explicit limits for boost/cut/slope/phase band and low-bass safety |

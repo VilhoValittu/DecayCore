@@ -115,17 +115,17 @@ Constructs a causal minimum-phase realization from the selected magnitude behavi
 
 Uses a symmetric linear-phase realization. It preserves linear phase at the cost of latency and potential energy before the main impulse, which is bounded by FIR and export guards.
 
-### Mixed Phase
+### Split Phase
 
-Blends minimum-phase behavior with bounded excess-phase correction, primarily in the configured low-frequency band. Correction strength fades between the full-correction and end frequencies. It is the default filter type.
+Formerly Mixed Phase; saved settings store it as `Mixed`. Applies the magnitude correction in minimum phase everywhere and adds bounded excess-phase and crossover phase correction only below the split frequency, fading to plain minimum phase across the transition width (defaults 180 Hz and 100 Hz). The filter itself is not linear-phase in the bass: the aim is a more linear system phase there, while room modes keep the minimum-phase correction that shortens their decay. Correction strength also fades between the full-correction and end frequencies, and the same guards as Bounded Phase apply.
 
-### Asymmetric
+### Bounded Phase
 
-Uses an asymmetric impulse layout to balance useful phase correction, latency, and pre-ringing containment.
+Applies the magnitude correction in minimum phase and adds bounded excess-phase and crossover phase correction up to the phase limit, with an asymmetric impulse layout that balances useful correction, latency, and pre-ringing containment. It is the default filter type. Saved settings store it as `Asymmetric`.
 
 ### Phase guards
 
-The phase path includes bounded correction strength, full/fade frequency limits, group-delay gradient containment, alignment checks, and pre-energy validation. Mixed- and asymmetric-phase processing also use mode-specific containment. Frequent last-resort guard activation indicates an upstream measurement or policy problem.
+The phase path includes bounded correction strength, full/fade frequency limits, group-delay gradient containment, alignment checks, and pre-energy validation. Split Phase and Bounded Phase processing also use mode-specific containment. Frequent last-resort guard activation indicates an upstream measurement or policy problem.
 
 ## 9. Hybrid IIR + FIR
 

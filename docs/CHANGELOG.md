@@ -11,6 +11,44 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.1] - 11-12-2026
+
+### Filter types with clearer names
+
+Asymmetric is now Bounded Phase and Mixed is Split Phase, so each name says what the filter does. Saved settings, profiles and file names stay the same. New installs start with Bounded Phase.
+
+### Linear Phase is now a linear-phase filter
+
+Linear Phase now builds a symmetric FIR that corrects magnitude only, with no phase or crossover correction. Choose Bounded Phase or Split Phase for phase correction. Earlier Automatic results are rebuilt.
+
+### Less stereo cancellation in the bass
+
+With DecayCore's own measurements, Automatic mode predicts how L and R add up at the seat and avoids corrections that make them cancel more in the bass. Imported and TXT measurements are not checked. Earlier Automatic results are rebuilt.
+
+### Room phase and group delay in Results
+
+Results shows the room's predicted phase and group delay with the filter. Switch between Room and Filter views with Show. Phase curves no longer jump at ±180°, and each result card shows its own filter.
+
+### Bypass at the level of the correction
+
+Bypass filters now play as loud as the correction, so an A/B no longer favours the louder bypass. Export again to get them.
+
+### Two sample rates, one level
+
+Generate filters for several sample rates can now stop at 44.1 and 48 kHz.
+
+### Super search
+
+Super search (much longer), under Keep improving after the search, refines the winner for 4096 more trials. The progress bar and time left follow it.
+
+### Fewer dips with Bass Integration
+
+Bass Integration avoids cancellation dips between the crossover and the sub low-pass, and tunes crossover and sub gain on the finished filters. In my tests the deepest dip went from 28 dB to about 1 dB.
+
+### No clipping through Hybrid IIR and miniDSP
+
+The loud-music headroom test now plays the whole chain, including Hybrid IIR, miniDSP PEQ and an external high-pass. Before, only the FIR was tested, and the chain could clip by up to 1.5 dB.
+
 ## [1.5.0] - 5-12-2026
 
 ### Measure with the filter
@@ -115,9 +153,3 @@ Bass Integration tunes sub delay and polarity against the finished filters, and 
 ### Also new
 
 An HQPlayer convolution folder, bass and treble shelves for the target, a Harman 6 dB · Horn speakers target, and steadier Automatic results.
-
-## [1.4.6] - 18-11-2026
-
-### miniDSP filters that fit the FIR block
-
-With miniDSP ticked, the filters fit the 4096-tap pool of a 2x4 HD or Flex: 2042 taps for two outputs, 1362 with a subwoofer, 1024 with two. Output settings, Setup and START show the limit, and your tap setting stays saved.

@@ -6,6 +6,12 @@ permalink: /changelog/archive/
 
 This archive preserves earlier release notes and Finnish translations removed from the shorter main changelog. Return to the [current changelog]({{ '/changelog/' | relative_url }}).
 
+## [1.4.6] - 18-11-2026
+
+### miniDSP filters that fit the FIR block
+
+With miniDSP ticked, the filters fit the 4096-tap pool of a 2x4 HD or Flex: 2042 taps for two outputs, 1362 with a subwoofer, 1024 with two. Output settings, Setup and START show the limit, and your tap setting stays saved.
+
 ## [1.4.5] - 18-11-2026
 
 ### Filters for miniDSP

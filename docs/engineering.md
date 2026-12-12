@@ -28,7 +28,7 @@ If you have ever moved a speaker a few centimetres and then listened to the same
   </section>
   <section class="doc-card">
     <h3><a href="{{ '/manual/#4-choose-the-target-and-filter-type' | relative_url }}">Filter types</a></h3>
-    <p>When to use Asymmetric, Minimum Phase, Mixed Phase, or Linear Phase correction.</p>
+    <p>When to use Bounded Phase, Minimum Phase, Split Phase, or Linear Phase correction.</p>
   </section>
 </div>
 
@@ -40,8 +40,8 @@ If you have ever moved a speaker a few centimetres and then listened to the same
     <p>When FIR correction helps, and how measurements become convolution filters.</p>
   </section>
   <section class="doc-card">
-    <h3><a href="{{ '/mixed-phase-room-correction/' | relative_url }}">Mixed Phase</a></h3>
-    <p>Bounded excess-phase correction, and when it is worth the extra care.</p>
+    <h3><a href="{{ '/mixed-phase-room-correction/' | relative_url }}">Split Phase</a></h3>
+    <p>Excess-phase correction below a split frequency, and when it is worth the extra care.</p>
   </section>
   <section class="doc-card">
     <h3><a href="{{ '/minimum-phase-fir-generator/' | relative_url }}">Minimum Phase</a></h3>

@@ -12,9 +12,9 @@ DecayCore focuses on peaks the measurements support correcting, broad tonal erro
 
 ## Available filter strategies
 
-- **Asymmetric** balances phase correction, latency, and pre-ringing containment.
+- **Bounded Phase** (stored as Asymmetric) balances phase correction, latency, and pre-ringing containment.
 - **Minimum Phase** prioritizes causal, lower-latency behavior.
-- **Mixed Phase** adds bounded excess-phase correction in a selected band.
+- **Split Phase** (formerly Mixed Phase) adds bounded excess-phase correction below a split frequency and stays minimum-phase above it.
 - **Linear Phase** prioritizes linear-phase behavior at the cost of latency.
 
 ## What you need

@@ -48,7 +48,7 @@ The magnitude, phase, group-delay, and filter plots can help show why something 
 | **Magnitude** | Broad improvement without implausible boost into deep cancellations. |
 | **Phase and Group Delay** | Smooth, contained timing correction inside the supported range. |
 | **Filter and headroom** | Correction demand that stays inside the reported gain and safety limits. |
-| **Impulse** | Controlled energy around the main peak, especially for linear- and mixed-phase filters. |
+| **Impulse** | Controlled energy around the main peak, especially for Linear Phase and Split Phase filters. |
 | **Summary** | The intended mode, target, filter type, limits, and Automatic winner details. |
 
 [Open the complete Reading DecayCore Output guide]({{ '/manual/reading-output/' | relative_url }}).

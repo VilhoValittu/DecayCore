@@ -76,7 +76,7 @@ The correction is applied only in AUTO. In BASIC and ADVANCED a saved `full-rang
 ### AUTO defaults when applying mode defaults
 
 - Target strategy: `adaptive` (Adaptive: derive target from room acoustics)
-- Filter type: `Mixed Phase`
+- Filter type: `Bounded Phase` (stored as `Asymmetric`)
 - Correction band: `18-230 Hz`
 - Max boost / cut: `+5 dB / -24 dB`
   - Interpretation: cut headroom is intentionally much larger than boost headroom because AUTO is designed to solve more with attenuation than with gain.
@@ -92,7 +92,7 @@ The correction is applied only in AUTO. In BASIC and ADVANCED a saved `full-rang
 - Low-bass cut: ON, `40 Hz`
 
 Notes:
-- Fresh config files currently start with `Mixed` as the default filter type before any mode-defaults button is applied.
+- Fresh config files start with `Asymmetric` (shown as Bounded Phase) as the default filter type before any mode-defaults button is applied.
 - In AUTO, the final winner may differ from the visible seed values because the search is allowed to move around that baseline.
 
 ## BASIC
@@ -111,7 +111,7 @@ Goal: predictable manual results with hard guard rails.
 
 ### BASIC defaults
 
-- Filter type: `Mixed Phase`
+- Filter type: `Bounded Phase` (stored as `Asymmetric`)
 - Correction band: `25-250 Hz`
 - Max boost / cut: `+3 dB / -15 dB`
   - Interpretation: BASIC strongly favors safer cuts and keeps boost on a short leash.
@@ -158,7 +158,7 @@ Goal: manual expert workflow with fewer policy constraints.
 
 ### ADVANCED defaults
 
-- Filter type: `Mixed Phase`
+- Filter type: `Bounded Phase` (stored as `Asymmetric`)
 - Correction band: `18-230 Hz`
 - Max boost / cut: `+5 dB / -24 dB`
   - Interpretation: ADVANCED allows more freedom, but DecayCore still assumes cuts-first correction rather than boost-heavy flattening.
