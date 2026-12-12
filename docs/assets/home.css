@@ -91,7 +91,7 @@
   .dc-graph text { font: 400 11px var(--font-text); fill: #5d6b72; }
 
   /* proof: DecayCore's "Measure with the filter" screenshots (pics/verify, legend rows cropped off) with an
-     HTML legend in the app's line colours, numbered marks placed in % of the 1568x428 image */
+     HTML legend in the app's line colours, left and right speaker stacked in each tab (1574x428 images) */
   .dc-proof { margin: var(--s-7) 0 0; background: #fff; border: 1px solid var(--u-border, #e3e9ec); border-radius: var(--u-r, 16px);
     box-shadow: var(--u-shadow, 0 1px 2px rgb(0 0 0 / .06), 0 12px 28px rgb(20 40 50 / .07)); padding: 20px 24px 22px; color: #1f3038; }
   .dc-proof__head { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -102,6 +102,8 @@
   .dc-proof .dc-key--meas { border-color: #ef4444; border-top-width: 3px; }
   .dc-proof .dc-key--tgt { border-color: #34d399; border-top-style: dashed; }
   .dc-proof:has(#proof-mag[hidden]) .dc-proof__tgt { display: none; }
+  .dc-proof__ch { margin: 14px 0 6px; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: #5d6b72; }
+  .dc-proof__ch:first-child { margin-top: 0; }
   .dc-proof__plot { position: relative; container-type: inline-size; }
   .dc-proof__plot img { display: block; width: 100%; height: auto; }
   .dc-mark { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: max(22px, 2.1cqw); height: max(22px, 2.1cqw);

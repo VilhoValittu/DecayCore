@@ -69,7 +69,7 @@ The [Automatic goal comparison]({{ '/auto-mode-goals-demo/' | relative_url }}) s
 
 From version 1.5.0 the Measure page has a **Measure with the filter** card. It plays the sweep through the filter in software and measures the room again, so nothing has to be loaded into a player. The new measurement is drawn over the prediction after one level offset, so the shapes can be compared. It works with 48 kHz filters and the left and right speakers.
 
-This is one real room, measured with DecayCore 1.5.0: one speaker, mic at the listening position, Automatic mode with the Prefer bass goal, Harman +8 dB target and an Asymmetric filter of 65,536 taps at 48 kHz. The filter corrects level from 15 to 268 Hz and lowers the overall level by 5.5 dB for headroom, so the grey line sits above the others.
+This is one real room, measured with DecayCore 1.5.1.1: left and right speakers, mic at the listening position, Automatic mode with the Balanced goal, HiFi target and a Bounded Phase filter of 65,536 taps at 48 kHz. The speaker's crossovers at 60, 500 and 2,800 Hz were entered on the XO tab. The filter corrects level from 14 to 262 Hz and lowers the overall level by 9.1 dB for headroom, so the grey line sits above the others.
 
 <p class="verify-legend" aria-label="Line colours in the graphs below">
   <span><i class="verify-key verify-key--without"></i>Without the filter</span>
@@ -79,31 +79,45 @@ This is one real room, measured with DecayCore 1.5.0: one speaker, mic at the li
 </p>
 
 <figure class="report-figure">
-  <a href="{{ '/pics/verify/magnitude-bass.png' | relative_url }}">
-    <img src="{{ '/pics/verify/magnitude-bass.png' | relative_url }}" alt="Magnitude from 20 to 500 Hz with and without the filter: the measured and predicted lines follow the target below 100 Hz apart from a dip at 75 Hz, and follow each other through the peaks and dips" width="1568" height="428" loading="lazy">
+  <a href="{{ '/pics/verify/left-magnitude.png' | relative_url }}">
+    <img src="{{ '/pics/verify/left-magnitude.png' | relative_url }}" alt="Left speaker magnitude from 20 to 500 Hz with and without the filter: the measured line follows the predicted one within about 1 to 2 dB below 140 Hz, and above 140 Hz its dips run deeper than predicted" width="1574" height="428" loading="lazy">
   </a>
-  <figcaption>Magnitude, 20–500 Hz. Below 100 Hz the room peaks are brought down to the target, and the measurement agrees with the prediction. The dips at 75 and 120 Hz are not filled.</figcaption>
+  <figcaption>Left speaker, magnitude, 20–500 Hz. The room peaks and the level come down, and below 140 Hz the measurement agrees with the prediction within 1–2 dB. Above 140 Hz the measured dips run deeper than predicted. The dips at 72 and 110 Hz are not filled. The target is levelled at 1.1–2.3 kHz, so here it sits about 7 dB above the corrected curves; compare its shape.</figcaption>
 </figure>
 
 <figure class="report-figure">
-  <a href="{{ '/pics/verify/magnitude-full.png' | relative_url }}">
-    <img src="{{ '/pics/verify/magnitude-full.png' | relative_url }}" alt="Magnitude from 20 Hz to 20 kHz with and without the filter: above the correction range the predicted line follows the grey line at a lower level, and the measured line runs about 1 to 2 dB under the prediction above 2 kHz" width="1568" height="428" loading="lazy">
+  <a href="{{ '/pics/verify/right-magnitude.png' | relative_url }}">
+    <img src="{{ '/pics/verify/right-magnitude.png' | relative_url }}" alt="Right speaker magnitude from 20 to 500 Hz with and without the filter: below 100 Hz the measured and predicted lines follow the target apart from a dip at 47 Hz, and the cancellation at 110 Hz is not filled" width="1574" height="428" loading="lazy">
   </a>
-  <figcaption>Magnitude, 20 Hz–20 kHz. Above the correction range the filter only lowers the level. Above 2 kHz the measurement with the filter runs 1–2 dB under the prediction. The shape is the same.</figcaption>
+  <figcaption>Right speaker, magnitude, 20–500 Hz. Below 100 Hz the room peaks are brought down to the target, and the measurement agrees with the prediction. The dip at 47 Hz and the cancellation at 110 Hz are not filled.</figcaption>
 </figure>
 
 <figure class="report-figure">
-  <a href="{{ '/pics/verify/phase-full.png' | relative_url }}">
-    <img src="{{ '/pics/verify/phase-full.png' | relative_url }}" alt="Phase from 20 Hz to 20 kHz: measured and predicted lines lie together up to about 3 kHz, then part by up to about 120 degrees at 20 kHz" width="1568" height="428" loading="lazy">
+  <a href="{{ '/pics/verify/left-phase.png' | relative_url }}">
+    <img src="{{ '/pics/verify/left-phase.png' | relative_url }}" alt="Left speaker phase from 20 to 500 Hz: the measured line lies on the predicted line across the range" width="1574" height="428" loading="lazy">
   </a>
-  <figcaption>Phase, 20 Hz–20 kHz. The measured line lies on the prediction up to about 3 kHz. Above that the two part, and the gap grows with frequency the way a fixed time offset does: about 20 µs, one sample at 48 kHz. Each curve is timed from its own main peak to the nearest sample, so an offset of this size is expected and is not a change in the filter.</figcaption>
+  <figcaption>Left speaker, phase, 20–500 Hz. The filter turns the phase in the bass, and the measured line lies on the prediction across the range, including each wrap at ±180°.</figcaption>
 </figure>
 
 <figure class="report-figure">
-  <a href="{{ '/pics/verify/gd-full.png' | relative_url }}">
-    <img src="{{ '/pics/verify/gd-full.png' | relative_url }}" alt="Group delay from 20 Hz to 20 kHz: the measured line follows the predicted line, including the peak at 40 Hz that drops from about 41 to 32 milliseconds" width="1568" height="428" loading="lazy">
+  <a href="{{ '/pics/verify/right-phase.png' | relative_url }}">
+    <img src="{{ '/pics/verify/right-phase.png' | relative_url }}" alt="Right speaker phase from 20 to 500 Hz: the measured line lies on the predicted line across the range" width="1574" height="428" loading="lazy">
   </a>
-  <figcaption>Group delay, 20 Hz–20 kHz. The delay peak of the 40 Hz room mode drops from about 41 to 32 ms, and the measurement follows the prediction. The filter includes a subsonic high-pass at 13 Hz, so below 30 Hz the delay rises with the filter, as predicted.</figcaption>
+  <figcaption>Right speaker, phase, 20–500 Hz. As on the left, the measured line lies on the prediction across the range.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/left-gd.png' | relative_url }}">
+    <img src="{{ '/pics/verify/left-gd.png' | relative_url }}" alt="Left speaker group delay from 20 to 500 Hz: the delay peaks near 30 and 40 Hz are lowered, and the measured line follows the predicted one" width="1574" height="428" loading="lazy">
+  </a>
+  <figcaption>Left speaker, group delay, 20–500 Hz. The delay peaks of the room modes near 30 and 40 Hz come down, and the measurement follows the prediction.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/right-gd.png' | relative_url }}">
+    <img src="{{ '/pics/verify/right-gd.png' | relative_url }}" alt="Right speaker group delay from 20 to 500 Hz: the delay peak at 40 Hz drops from about 54 to 36 milliseconds, and the measured line follows the predicted one" width="1574" height="428" loading="lazy">
+  </a>
+  <figcaption>Right speaker, group delay, 20–500 Hz. The delay peak of the 40 Hz room mode drops from about 54 to 36 ms, and the measurement follows the prediction.</figcaption>
 </figure>
 
 What this shows: the filter does in the room what DecayCore said it would, in level and in timing. What it does not show: that it sounds better. That part is still your ears, at matched volume, with recordings you know.
