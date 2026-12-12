@@ -23,7 +23,7 @@ DecayCore helps you measure what is happening and build FIR correction filters f
 | | |
 | --- | --- |
 | **Measure** | Guided sweeps with RT60 and harmonic distortion in the packaged release, or REW text exports and impulse-response WAV files. Measure the room again through the finished filter and compare it with the prediction |
-| **Correct** | Linear, Minimum, Mixed and Asymmetric phase FIR. Automatic, Basic and Advanced modes. Bass correction by default; the Automatic goal Full range adds a gentle 1/1-octave correction above the bass |
+| **Correct** | Bounded, Split, Minimum and Linear Phase FIR. Automatic, Basic and Advanced modes. Bass correction by default; the Automatic goal Full range adds a gentle 1/1-octave correction above the bass |
 | **Protect** | Cuts first, limited boost only where the measurement supports it, guarded deep nulls, Temporal Decay Control for lingering bass |
 | **Export** | WAV impulse responses for CamillaDSP, Roon, Equalizer APO and other convolvers. miniDSP: phase FIR plus PEQ biquads |
 
