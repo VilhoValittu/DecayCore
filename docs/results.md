@@ -69,7 +69,7 @@ The [Automatic goal comparison]({{ '/auto-mode-goals-demo/' | relative_url }}) s
 
 From version 1.5.0 the Measure page has a **Measure with the filter** card. It plays the sweep through the filter in software and measures the room again, so nothing has to be loaded into a player. The new measurement is drawn over the prediction after one level offset, so the shapes can be compared. It works with 48 kHz filters and the left and right speakers.
 
-This is one real room, measured with DecayCore 1.5.1.1: left and right speakers, mic at the listening position, Automatic mode with the Balanced goal, HiFi target and a Bounded Phase filter of 65,536 taps at 48 kHz. The speaker's crossovers at 60, 500 and 2,800 Hz were entered on the XO tab. The filter corrects level from 14 to 262 Hz and lowers the overall level by 9.1 dB for headroom, so the grey line sits above the others.
+This is one real room, measured with DecayCore 1.5.1.1: left and right speakers, mic at the listening position, Automatic mode with the Balanced goal, HiFi target and a Bounded Phase filter of 65,536 taps at 48 kHz. The speaker's crossovers at 60, 500 and 2,800 Hz were entered on the XO tab. The filter corrects level from 14 to 262 Hz.
 
 <p class="verify-legend" aria-label="Line colours in the graphs below">
   <span><i class="verify-key verify-key--without"></i>Without the filter</span>
