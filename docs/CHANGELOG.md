@@ -11,6 +11,32 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.2] - 13-12-2026
+
+### Steadier Automatic results
+
+Automatic mode tries more settings before it refines the winner, so separate runs land closer to the best one. A run takes 10 to 23 % longer. Earlier Automatic results are rebuilt.
+
+### Filters saved in a folder
+
+Each run saves its filters in a folder of its own under Documents/DecayCore/filters, so there is nothing to unpack. **Download filters (.zip)** on the Results page still gives you a ZIP, and headless runs still write one.
+
+### Raw DSP inverts the measurement
+
+The Raw DSP switch in Advanced → Expert / Raw DSP now makes the correction the plain inverse of the measured response in the correction band, and stops at Max boost. Before, it could boost past the limit. 12dB boost is still limit. Automatic mode is unchanged.
+
+### Early reflections in Results
+
+Results → Measurement lists the early reflections in each speaker's measurement: how late each one arrives, how loud it is and how much longer its path is. The export summary lists them too. The filter stays the same.
+
+### Measure with the filter follows the speaker you measured
+
+The page shows one speaker at a time and switches to the one you just measured. Pick the other with **Speaker**.
+
+### Clearer settings
+
+Max modal cuts and Fitted PEQ filters are greyed out while Hybrid IIR EQ is off. Every page names the Harman targets the same way, for example "Harman 6 dB".
+
 ## [1.5.1] - 11-12-2026
 
 ### Filter types with clearer names
@@ -127,29 +153,3 @@ One button starts the guided measurement. Sound check has a card each for Routin
 ### Fewer measurement faults
 
 Averages of repeated takes keep their treble; before, they could lose up to 10 dB above 10 kHz. A speaker nearer the mic keeps its direct sound, timing ignores strong reflections, and takes that silently lost audio samples are measured again. Re-measure sessions from earlier versions.
-
-## [1.4.7] - 27-11-2026
-
-### Less memory at high sample rates
-
-Filters at 192 kHz and above take about half as much memory on Linux and a fifth less on Windows, also when you export every sample rate. The filters stay the same.
-
-### Closer miniDSP and Hybrid IIR filters
-
-The same number of PEQ filters follows the correction about twice as closely. The Filter graph shows the FIR and PEQ filters together, as your player runs them. Hybrid IIR now runs only when you turn it on. Earlier Automatic results are rebuilt.
-
-### More accurate measurements
-
-DecayCore's own measurements read distortion and signal-to-noise at their true level, keep each speaker's and subwoofer's arrival time, and warn when background noise affects the bass. Re-measure older sessions to use this.
-
-### Start delay for measurements
-
-Set up to 20 seconds on the Measure page, and the sweep waits that long after Start or Continue. You get time to step away from the microphone and let the room go quiet.
-
-### Safer Bass Integration
-
-Bass Integration tunes sub delay and polarity against the finished filters, and asks you to re-measure files that have lost the main/sub timing. Sub gain stops at +6 dB, and the mains keep their level when the sub gets a boost.
-
-### Also new
-
-An HQPlayer convolution folder, bass and treble shelves for the target, a Harman 6 dB · Horn speakers target, and steadier Automatic results.
