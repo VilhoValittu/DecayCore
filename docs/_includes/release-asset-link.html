@@ -1,0 +1,27 @@
+{%- comment -%}
+  Link attributes for one platform's package in the latest release, e.g.
+  <a {% include release-asset-link.html platform="windows" %}>x64</a>
+  -> href=".../releases/download/v1.5.3/DecayCore_1.5.3_windows_native.7z" data-dc-asset="windows_native.7z windows.7z"
+  The endings are tried in order: the package with DecayCore's own window first, then the browser package.
+  They follow asset_suffix and installer_suffix in .github/workflows/release-*.yml.
+  Without a matching package the link opens the latest release page. The script in _layouts/home.html
+  updates the links from the GitHub API and hides those the latest release has no package for.
+{%- endcomment -%}
+{%- case include.platform -%}
+{%- when "windows" -%}{%- assign dc_endings = "windows_native.7z windows.7z" -%}
+{%- when "linux" -%}{%- assign dc_endings = "linux_x86_64.AppImage linux.7z" -%}
+{%- when "linux_arm64" -%}{%- assign dc_endings = "linux_arm64.7z" -%}
+{%- when "macos_arm64" -%}{%- assign dc_endings = "macos_arm64.dmg macos_arm64.7z" -%}
+{%- when "macos_x86_64" -%}{%- assign dc_endings = "macos_x86_64.dmg macos_x86_64.7z" -%}
+{%- endcase -%}
+{%- assign dc_url = "" -%}
+{%- assign dc_ending_list = dc_endings | split: " " -%}
+{%- for ending in dc_ending_list -%}
+  {%- assign dc_match = "_" | append: ending | append: "|" -%}
+  {%- for asset in site.github.latest_release.assets -%}
+    {%- assign dc_name = asset.name | append: "|" -%}
+    {%- if dc_url == "" and dc_name contains dc_match -%}{%- assign dc_url = asset.browser_download_url -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if dc_url == "" -%}{%- capture dc_url -%}https://github.com/{{ site.repository }}/releases/latest{%- endcapture -%}{%- endif -%}
+href="{{ dc_url }}" data-dc-asset="{{ dc_endings }}"

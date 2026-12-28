@@ -90,11 +90,11 @@
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://github.com/VilhoValittu/DecayCore/releases/latest">Download DecayCore<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       <ul class="dc-dl" aria-label="Direct downloads">
-        <li><a href="{% include release-asset-url.html suffix="windows" %}" data-dc-asset="windows">Windows<span>x64</span></a></li>
-        <li><a href="{% include release-asset-url.html suffix="linux" %}" data-dc-asset="linux">Linux<span>x86_64</span></a></li>
-        <li><a href="{% include release-asset-url.html suffix="linux_arm64" %}" data-dc-asset="linux_arm64">Linux<span>ARM64</span></a></li>
-        <li><a href="{% include release-asset-url.html suffix="macos_arm64" %}" data-dc-asset="macos_arm64">macOS<span>Apple silicon</span></a></li>
-        <li><a href="{% include release-asset-url.html suffix="macos_x86_64" %}" data-dc-asset="macos_x86_64">macOS<span>Intel</span></a></li>
+        <li><a {% include release-asset-link.html platform="windows" %}>Windows<span>x64</span></a></li>
+        <li><a {% include release-asset-link.html platform="linux" %}>Linux<span>x86_64</span></a></li>
+        <li><a {% include release-asset-link.html platform="linux_arm64" %}>Linux<span>ARM64</span></a></li>
+        <li><a {% include release-asset-link.html platform="macos_arm64" %}>macOS<span>Apple silicon</span></a></li>
+        <li><a {% include release-asset-link.html platform="macos_x86_64" %}>macOS<span>Intel</span></a></li>
       </ul>
     </div>
     <div class="closing__links">
@@ -121,19 +121,26 @@
 
 <script>
   /* Latest release version and per-platform download links: the build-time values stay if the GitHub API
-     is unreachable or rate-limited. */
+     is unreachable or rate-limited. A link whose package the latest release does not have is hidden, so
+     that no link leads to an older version than the one shown. */
   (function () {
     var versions = document.querySelectorAll('[data-dc-version]');
     var assets = document.querySelectorAll('[data-dc-asset]');
     if ((!versions.length && !assets.length) || !window.fetch) return;
-    var KEY = 'dc-latest-release';
+    var KEY = 'dc-latest-release-2';
     function show(rel) {
       var v = String(rel.tag || '').replace(/^v/, '');
       if (!/^\d+(\.\d+)+$/.test(v)) return;
       versions.forEach(function (el) { el.textContent = 'Version ' + v; });
       assets.forEach(function (el) {
-        var url = rel.assets && rel.assets[el.getAttribute('data-dc-asset')];
+        var url = '';
+        el.getAttribute('data-dc-asset').split(' ').forEach(function (ending) {
+          rel.assets.forEach(function (a) {
+            if (!url && a.name.slice(-ending.length - 1) === '_' + ending) url = a.url;
+          });
+        });
         if (url) el.href = url;
+        (el.closest('li') || el).style.display = url ? '' : 'none';
       });
     }
     try {
@@ -144,12 +151,9 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.tag_name) return;
-        var rel = { tag: d.tag_name, assets: {}, t: Date.now() };
-        var prefix = 'DecayCore_' + d.tag_name.replace(/^v/, '') + '_';
+        var rel = { tag: d.tag_name, assets: [], t: Date.now() };
         (d.assets || []).forEach(function (a) {
-          var name = String(a.name || '');
-          if (name.indexOf(prefix) !== 0 || !/\.7z$/.test(name) || !a.browser_download_url) return;
-          rel.assets[name.slice(prefix.length, -3)] = a.browser_download_url;
+          if (a.name && a.browser_download_url) rel.assets.push({ name: a.name, url: a.browser_download_url });
         });
         show(rel);
         try { sessionStorage.setItem(KEY, JSON.stringify(rel)); } catch (e) {}

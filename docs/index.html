@@ -376,9 +376,9 @@ image: https://vilhovalittu.github.io/DecayCore/pics/DecayCore_logo_light.png
             <div class="ui ui-panel dc-release">
               <div class="ui-head"><div class="ui-title">Latest release</div><span class="ui-spacer"></span><div class="ui-meta">{% include latest-version.html %}</div></div>
               <dl class="dc-out__rows dc-dl-rows">
-                <dt>Windows</dt><dd><a class="link" href="{% include release-asset-url.html suffix="windows" %}" data-dc-asset="windows">x64</a></dd>
-                <dt>Linux</dt><dd><a class="link" href="{% include release-asset-url.html suffix="linux" %}" data-dc-asset="linux">x86_64</a> <a class="link" href="{% include release-asset-url.html suffix="linux_arm64" %}" data-dc-asset="linux_arm64">ARM64</a></dd>
-                <dt>macOS</dt><dd><a class="link" href="{% include release-asset-url.html suffix="macos_arm64" %}" data-dc-asset="macos_arm64">Apple silicon</a> <a class="link" href="{% include release-asset-url.html suffix="macos_x86_64" %}" data-dc-asset="macos_x86_64">Intel</a></dd>
+                <dt>Windows</dt><dd><a class="link" {% include release-asset-link.html platform="windows" %}>x64</a></dd>
+                <dt>Linux</dt><dd><a class="link" {% include release-asset-link.html platform="linux" %}>x86_64</a> <a class="link" {% include release-asset-link.html platform="linux_arm64" %}>ARM64</a></dd>
+                <dt>macOS</dt><dd><a class="link" {% include release-asset-link.html platform="macos_arm64" %}>Apple silicon</a> <a class="link" {% include release-asset-link.html platform="macos_x86_64" %}>Intel</a></dd>
               </dl>
               <p class="dc-release__links"><a class="link" href="{{ '/changelog/' | relative_url }}">Read the changelog</a></p>
             </div>
