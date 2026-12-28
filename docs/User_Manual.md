@@ -43,6 +43,10 @@ each channel's file from the folder, or expand **Load file or enter path manuall
 to upload a file or enter its path. **Suggest files** uses file names to suggest
 channel assignments; check the assignments before running correction.
 
+In the desktop window you can also drag measurement files, or a folder of them,
+from the file manager onto the window. The file names decide the channels, and
+DecayCore asks when a single file's name does not tell its channel.
+
 The sidebar shows the selected file for each channel. Once all required channels
 are loaded, the button changes to **Change files…**. With bass integration enabled,
 the same window shows the main and subwoofer channels.
@@ -88,7 +92,7 @@ When a loaded measurement was not made with DecayCore, a yellow line in the side
 
 ## 3. Choose the operating mode
 
-Select the operating mode on **Setup**. Opening **Advanced** or **IR Window & Decay Control** keeps the selected mode.
+Select the operating mode on **Setup**. Opening **Correction** or **IR Window & Decay Control** keeps the selected mode.
 
 All modes use the same DSP engine. The mode changes who chooses the settings and how tightly the interface constrains them.
 
@@ -121,23 +125,22 @@ Use it when the measurement is trustworthy across the band, ideally with a micro
 
 To see how the goals differ on one real measurement, open the [Automatic goal comparison](https://vilhovalittu.github.io/DecayCore/auto-mode-goals-demo/).
 
-Automatic mode manages many Advanced settings. These settings are collapsed under **Show detailed settings** on Advanced and IR Window & Decay Control. Room dimensions remain visible. Fields that remain enabled are deliberate expert overrides. The final summary reports the effective values used, including any winner refinement.
+Automatic mode manages most settings on Correction and IR Window & Decay Control. They are collapsed under **Show detailed settings** there. Fields the run sets itself are locked; fields that remain enabled are values the run keeps. Room dimensions (on Setup) and Hybrid IIR (in Output settings) stay editable in every mode. The final summary reports the effective values used, including any winner refinement.
 
 ### Basic
 
-Basic provides manual control with conservative defaults and hard safety clamps. Use it for source builds, learning the controls, or making a repeatable manual reference filter.
+Basic provides manual control with conservative defaults and hard safety clamps. Use it for source builds, learning the controls, or making a repeatable manual reference filter. On **Correction**, a value outside Basic's range gets a note with the value the run uses instead, and the switches Basic always keeps on (low-bass boost lock, stereo link) are locked.
 
 ### Advanced
 
 Advanced exposes more correction, phase, timing, and protection controls. It is intended for measured experiments where you understand the effect of each change. Safety-critical numerical guards remain active.
 
-In the Correction preset section on Advanced, choose **Strict**, **Balanced** or **Loose**, review the
+At the top of **Correction limits** on the Correction page, choose **Strict**, **Balanced** or **Loose**, review the
 preview, then press **Apply**. Strict uses tighter correction limits; Balanced is
 the recommended starting point; Loose allows more freedom for fine-tuning. Each
-preset sets the correction slope limit, maximum cut, transition width and
-regularization. Your boost limits, correction range, phase settings and bass
+preset sets the correction slope limit, maximum cut and transition width. Your boost limits, correction range, phase settings and bass
 protection retain their current values. Changing a preset value manually shows
-**Custom**. Automatic mode locks the preset controls because it manages these
+**Custom** and names the closest preset and the values that differ from it. Automatic mode locks the preset controls because it manages these
 settings itself.
 
 Selecting a mode does not rewrite every visible value. Use **Apply mode defaults** when you want to reset the controls to that mode's baseline.
@@ -175,8 +178,9 @@ Match the sample rate to the playback pipeline. More taps give better low-freque
 
 ### Shorten FIRs automatically
 
-In packaged builds, tick **Shorten FIRs automatically** under **Run** on
-**START / Results** and press **START**. It works with **Standard** and with
+In packaged builds, **Shorten FIRs automatically** under **Run** on
+**START / Results** is ticked by default; untick it before **START** to keep
+the full design length. It works with **Standard** and with
 **All four filter types**, where each type gets its own tap count. This generates filters with
 the current settings and then shortens their exported support within a strict
 response-error bound: at every frequency the exported filter stays within 1%
@@ -207,7 +211,7 @@ Use the lower and upper correction limits to keep correction inside the measured
 
 ### Maximum boost and cut
 
-Maximum boost is a ceiling, not a target. Deep cancellation dips often change with microphone position and should not be filled aggressively. Cuts are usually more reliable for reducing peaks.
+Maximum boost is a limit, not a target. Below 200 Hz the limit rises by up to 5 dB where the measurement is reliable, so with 4 dB set the bass can be boosted by up to 9 dB. Raw DSP keeps to the value you set. Deep cancellation dips often change with microphone position and should not be filled aggressively. Cuts are usually more reliable for reducing peaks.
 
 Maximum cut controls the strongest permitted attenuation. Leave enough headroom for the target and any boost that remains.
 
@@ -223,7 +227,7 @@ Bounded Phase, Split Phase and Minimum Phase filters keep the HPF's natural mini
 
 ### Level matching and Stereo Link
 
-Level matching establishes the reference between measurement and target. Stereo Link keeps left and right decisions coherent without forcing identical correction where the channels differ.
+Level matching establishes the reference between measurement and target. Each channel is matched at its own level. Stereo Link gives both filters the same overall gain, so the filters do not move the left/right balance. If one speaker measured louder, that difference stays: the results show it as **Measured level vs other channel**, and you can even it out with the balance control or the speaker levels.
 
 ## 6. Advanced correction features
 
@@ -237,11 +241,11 @@ Adaptive Frequency-Domain Windowing (A-FDW) changes analysis resolution with fre
 
 ### Phase correction
 
-Excess-phase strength controls how much supported phase error is corrected. **Full phase correction up to** and **Phase correction faded out by** bound the correction band. The group-delay gradient limit contains abrupt timing changes.
+Phase correction has its own card on **Correction**. Excess-phase strength controls how much supported phase error is corrected; only Mixed phase reads it. **Full phase correction up to** and **Phase correction faded out by** bound the correction band, and nothing is corrected above **Phase limit**. The group-delay gradient limit contains abrupt timing changes.
 
 ### Hybrid IIR + FIR
 
-Hybrid IIR can move supported narrow bass cuts into CamillaDSP peaking filters and let FIR handle the remaining broadband magnitude and phase correction. The exported CamillaDSP configuration must include both IIR and FIR stages; loading only the WAV omits the transferred cuts. Hybrid IIR can't be ticked while Output settings adds Equalizer APO, PipeWire, HLC, Roon or JRiver files, because those play the FIR alone. The miniDSP files carry the cuts in their PEQ filters. Ticking one of them unticks Hybrid IIR. While Hybrid IIR is on, the setup panel shows a **Hybrid IIR** chip.
+Hybrid IIR, in **Output settings**, can move supported narrow bass cuts into CamillaDSP peaking filters and let FIR handle the remaining broadband magnitude and phase correction. The exported CamillaDSP configuration must include both IIR and FIR stages; loading only the WAV omits the transferred cuts. Hybrid IIR can't be ticked while Output settings adds Equalizer APO, PipeWire, HLC, Roon or JRiver files, because those play the FIR alone. The miniDSP files carry the cuts in their PEQ filters. Ticking one of them unticks Hybrid IIR. While Hybrid IIR is on, the setup panel shows a **Hybrid IIR** chip.
 
 ### Bass Integration
 
@@ -253,18 +257,26 @@ Impulse-response export windowing controls how the final FIR is placed and shape
 
 ### XO Phase Model
 
-The crossover phase model describes expected crossover rotation so phase correction does not mistake it for an unrelated loudspeaker error. Use it only when the crossover topology and slopes are known.
+The crossover phase model describes expected crossover rotation so phase correction does not mistake it for an unrelated loudspeaker error. It describes the speaker's own crossovers. Only **Bounded Phase** uses it: the other filter types do not correct crossover phase, so their slots are hidden.
 
 Each of the five XO slots takes a corner frequency, a slope and a type. **Butterworth** is the default. **Linkwitz-Riley** applies to 12, 24, 36 and 48 dB/oct; 6 and 18 dB/oct are always Butterworth. The type sets the modelled phase turn around the corner, not the frequency response. At 80 Hz the two differ by 1 to 3.5 ms of group delay, depending on the slope. At 2 kHz the difference is under 0.15 ms.
 
-The filter inverts the phase of every crossover you enter, so an entry the speaker does not have adds phase error instead of removing it. After a run, **XO model fit** in the Results tab compares each crossover with the measured phase:
+**Suggest from measurement** reads the crossovers from the loaded left and right measurements. It looks at the direct sound only, before most room reflections arrive.
 
-- **good** or **partial**: the measurement contains the crossover; the percentage is the share of the leftover group-delay spread it removes.
-- **weak**: the crossover explains little of the measurement.
-- **mismatch - check XO**: the measurement shows less group-delay spread without this crossover than with it. Recheck the frequency, slope and type. The log carries the same warning.
-- **not verifiable**: the crossover's own group-delay swing is under 1 ms, room reflections hide it, or it lies outside the measured range. At 24 dB/oct the first case starts at about 250 Hz.
+- With the slots empty, it estimates one or two crossovers between 250 Hz and 6 kHz. The estimate can be off by a few tenths of an octave, so use the manufacturer's figures if you have them.
+- With frequencies entered, it keeps them and finds the slope and type that fit the measurement best.
+- It says so when the measurement shows no crossover, or when reflections hide the answer. It cannot judge a crossover below 250 Hz, such as the one to a subwoofer.
 
-The check only reports; it never changes the filter. With a low crossover, a Bounded Phase filter also limits room phase correction so the filter adds no pre-ringing beyond the crossover's own.
+Nothing changes until you press **Use these**. The slope and type describe the phase of the summed speaker, so they can differ from the electrical slopes the manufacturer states.
+
+The filter inverts the phase of every crossover you enter, so an entry the speaker does not have adds phase error instead of removing it. Before the filters are built, DecayCore compares each crossover with the direct sound of both measurements. **XO model fit** in the Results tab shows the outcome:
+
+- **good** or **partial**: the measurement contains the crossover; the percentage is the share of the leftover phase error it removes.
+- **weak**: the crossover explains little of the measurement. It is still inverted.
+- **mismatch - not inverted, check XO**: the measurement fits better without this crossover than with it. The filter leaves it out on both channels, unless the other channel shows a good fit. Recheck the frequency, slope and type. The log carries the same warning.
+- **not verifiable - used as entered**: room reflections hide the crossover, it turns no phase (6 dB/oct), or it lies outside the measured range. The filter still inverts it, so enter it only if you know it is right.
+
+With a low crossover, a Bounded Phase filter also limits room phase correction so the filter adds no pre-ringing beyond the crossover's own.
 
 ## 7. Generate and read the result
 
@@ -285,7 +297,7 @@ Automatic ranking compares filters made from the same measurements. It is not a 
 
 ### Compare filters
 
-**Compare filters** on the results page opens **Compare FIRs** with the run selected; after a run of **All four filter types**, every result of the batch is selected. The page lists saved runs from the filters folder, newest first, and accepts other FIR WAV files. Choose a channel and press **Create comparison**. The built-in FIR Compare saves an HTML report in `Documents/DecayCore/Analyze` and opens it in your browser.
+**Compare… → With other filters** on the results page opens **Compare FIRs** with the run selected; **With the previous run** also selects the newest earlier saved run of the same filter type; after a run of **All four filter types**, every result of the batch is selected. The page lists saved runs from the filters folder, newest first, and accepts other FIR WAV files. Choose a channel and press **Create comparison**. The built-in FIR Compare saves an HTML report in `Documents/DecayCore/Analyze` and opens it in your browser.
 
 With **Include predicted response and target tracking**, each filter is applied to the current WAV measurement and compared with the target saved with the newest selected run. FIR Compare analyzes the full impulse response without DecayCore's IR window, so its numbers can differ from the results page. Its differences are descriptive, not a ranking.
 
@@ -361,13 +373,25 @@ The **Measure with the filter** card on the **Measure** page measures the room a
 1. Keep the microphone where it was for the measurement the filter was made from, and load the same microphone calibration file in step 1. Without it, the microphone's own error shows up as a difference from the prediction, and DecayCore asks before it measures.
 2. Set the Measure page to 48000 Hz. Only 48 kHz filters can be measured.
 3. Under **Choose filter**, keep **Last run** or pick a saved 48 kHz filter ZIP from the filters folder. Multi-rate and older exports are listed when they contain 48 kHz filters.
-4. Press **Measure left with the filter** or **Measure right with the filter**.
+4. Press **Measure left with the filter** or **Measure right with the filter**. DecayCore measures the speaker three times and averages the takes.
+
+A filter's headroom would lower the sweep but not the noise in the room, so DecayCore gives it back in the playback. This stops where a frequency would play 3 dB louder than without the filter.
 
 The card levels the new measurement to the prediction and reports the difference per octave band: within 2 dB is a match, within 4 dB is close. The **Graph** choice shows Magnitude (with the filter's target), Phase or Group delay, over 20–500 Hz or the full range. The curve without the filter and the prediction for a saved filter need that speaker's measurement loaded as a WAV at the filter's sample rate.
 
-What is applied: the FIR and, with Hybrid IIR, its peaking filters. Not simulated: crossovers, subwoofer routing and gains from a player or convolver config. Only the left and right speakers can be measured. A measurement made here is never saved and cannot be used as a source for a correction.
+What is applied: the FIR and, with Hybrid IIR, its peaking filters. Not simulated: crossovers, subwoofer routing and gains from a player or convolver config. Only the left and right speakers can be measured. A measurement made here is never saved, and a run never corrects from it.
 
 Differences usually come from a moved microphone, a different level, or parts of the playback chain that are not simulated. To check those too, route DecayCore's sweep through your own convolver. Neither measurement replaces listening.
+
+#### Suggested refinement
+
+When the prediction missed over a broad range in the bass, the card suggests a small refinement of the filter: at most three peaking filters, each a cut of up to 3 dB or a boost of up to 1.5 dB. They go halfway towards the prediction, because the difference can also come from the microphone or the room having changed since the first measurement. Dips, differences narrower than half an octave and mains hum are left alone, and nothing is boosted where the speaker rolls off or where the filter would need more headroom.
+
+1. Keep the microphone in place and press **Measure the refined filter**.
+2. The card compares that measurement with the same prediction and says whether the refined filter was better. Only then can it be saved.
+3. **Save filter with the left speaker refined** (or right, or both) writes a new 48 kHz run folder ending in `_refined` beside the original, which is not changed. `Refinement_48000Hz.txt` in it lists the adjustments; they are already in the FIR, so do not add them in a player.
+
+A refinement needs a microphone calibration file and a filter saved in the filters folder. Filters made with crossovers or a subwoofer, and filters refined once already, are not refined. Better here means closer to the prediction at this microphone position; whether it sounds better is for you to hear.
 
 ## 10. Troubleshooting
 

@@ -80,7 +80,7 @@ DecayCore uses an auto-headroom model:
 - output attenuation follows realized max boost plus margin
 - the final gain also covers step/pulse peaks and a limited pink-noise music test on every exported output, because loud music overshoots more than a sine sweep shows
 - normalization remains optional as extra safety
-- stereo-link shares the leveling anchor and window, and both channels get the lower of the two broadband gains
+- stereo-link levels each channel to the target on its own in the same window, and both channels get the lower of the two broadband gains
 
 ## 7) Reproducibility across fs/taps and input formats
 

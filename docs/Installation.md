@@ -27,6 +27,52 @@ line (Apple M1, M2, …) means Apple silicon; a **Processor** line naming Intel
 means an Intel Mac. The two macOS packages are separate builds, so download the
 one that matches.
 
+### Packages with DecayCore's own window
+
+From version 1.5.3 on, releases also have packages that open DecayCore in its own window
+instead of a browser tab, and need no browser.
+Closing the window shuts DecayCore down.
+
+| Platform | How to install |
+|---|---|
+| Windows x64 | Extract `DecayCore_<version>_windows_native.7z` and run `DecayCore_<version>_windows_setup.exe` in it. It needs no administrator rights and adds DecayCore to the Start menu. Uninstall it from **Settings → Apps**. |
+| Linux x86_64 | Make `DecayCore_<version>_linux_x86_64.AppImage` executable (`chmod +x`) and run it. If it says that libraries are missing, run it once in a terminal with `--install-dependencies` (Debian, Ubuntu, Arch). Needs a desktop session (X11 or Wayland). |
+| macOS Apple silicon | Open `DecayCore_<version>_macos_arm64.dmg` and drag DecayCore to Applications. |
+| macOS Intel | Open `DecayCore_<version>_macos_x86_64.dmg` and drag DecayCore to Applications. |
+
+To update, close DecayCore and install the new version the same way; on Linux, use the new
+file instead of the old one. The Windows installer shows which version is installed and removes it,
+also when you choose another folder. Your settings, measurements and filters are kept in updates, and
+also when you uninstall.
+
+The first-launch notes above apply to these packages too. Up to 1.5.3_beta23 they
+were archives with the program itself; if you have such an extracted folder, you can delete it
+after installing. Linux ARM64 has the browser package only, since those computers usually run
+without a display.
+
+### Verify your download (optional)
+
+Each release file is published with a matching `<package>.sha256` checksum
+file. Verifying it confirms the download arrived complete and unaltered. Download
+the `.sha256` file next to the package, keep both in the same folder, then:
+
+- **Windows (PowerShell):** print the hash and compare it with the value in the
+  `.sha256` file.
+  ```powershell
+  (Get-FileHash DecayCore_<version>_windows.7z -Algorithm SHA256).Hash.ToLower()
+  ```
+- **Linux:**
+  ```bash
+  sha256sum -c DecayCore_<version>_linux.7z.sha256
+  ```
+- **macOS:**
+  ```bash
+  shasum -a 256 -c DecayCore_<version>_macos_arm64.7z.sha256
+  ```
+
+A mismatch means the file is corrupted or has been tampered with — delete it and
+download it again.
+
 The Linux installer also adds `xdg-utils`, which opens the local interface in
 your default browser. Run `./install.sh --check` to check the host audio libraries
 and browser launcher. A desktop session and an installed browser are needed for

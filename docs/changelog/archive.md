@@ -6,6 +6,28 @@ permalink: /changelog/archive/
 
 This archive preserves earlier release notes and Finnish translations removed from the shorter main changelog. Return to the [current changelog]({{ '/changelog/' | relative_url }}).
 
+## [1.4.8] - 29-11-2026
+
+### Better group delay correction
+
+Phase correction now evens out bass group delay where it fades in or out, instead of adding delay there. Bass timing usually ends closer to flat, and in my tests no filter came out worse than no correction. Earlier Automatic results are rebuilt.
+
+### Check that the microphone is centred
+
+Check mic position on the Measure page plays two short sweeps from each main speaker and says how far to move the mic, for example "Move the mic about 14 cm toward the left." Guided sessions report it too.
+
+### Check the measurement level in dB SPL
+
+With a calibration file, Check level plays four seconds of pink noise and shows the level in dB SPL, with how many dB to turn the volume up or down. Aim for about 80 dB. Tested with UMIK-1.
+
+### Clearer Measure page
+
+One button starts the guided measurement. Sound check has a card each for Routing, Mic position and Level, with its own result. Review and use opens with a verdict, tiles for level, SNR, headroom and calibration, and a button that uses the take for its channel.
+
+### Fewer measurement faults
+
+Averages of repeated takes keep their treble; before, they could lose up to 10 dB above 10 kHz. A speaker nearer the mic keeps its direct sound, timing ignores strong reflections, and takes that silently lost audio samples are measured again. Re-measure sessions from earlier versions.
+
 ## [1.4.7] - 27-11-2026
 
 ### Less memory at high sample rates

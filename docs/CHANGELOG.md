@@ -11,6 +11,50 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.3] - 28-12-2026
+
+### DecayCore in its own window
+
+New packages open DecayCore in a window of its own, so you no longer need a browser except for ARM Linux. There is an installer for Windows, an AppImage for Linux and a .dmg for macOS.
+
+### Faster runs at high sample rates
+
+Automatic mode searches at your measurement's sample rate and builds the winner at the rate you chose. In my test a 352.8 kHz run from a 48 kHz measurement took 113 s instead of 741 s. Earlier Automatic results are rebuilt.
+
+### Each speaker keeps its own level
+
+When one speaker measured louder than the other, its filter cut too much bass. Each speaker is now matched to the target on its own, and Results shows the level difference. The filters do not move the stereo balance.
+
+### Crossovers read from your measurement
+
+**Suggest from measurement** on the XO page estimates your speaker's crossovers, and tells you when it cannot. Nothing changes until you press **Use these**. Bounded Phase leaves out a crossover that the measurement contradicts, and Results tells you so.
+
+### See how the bass decays
+
+Results and Measure with the filter have two new graphs, **Decay heatmap** and **Waterfall**. Green rings less with the filter, red rings more. They need DecayCore's own measurements; measure again to see the whole decay.
+
+### Measure with the filter shows where it missed
+
+DecayCore averages three takes and marks where the result is more than 2 dB from the prediction. For a broad miss in the bass it suggests a small refinement, which you can save only if a new measurement shows that it helped.
+
+### Results at a glance
+
+Results opens with the verdict and the target error before and after for each speaker. The rest is under **Run details**, and **Open folder** shows the filters. The predicted response is drawn at the level the filter was made for.
+
+### Readable CamillaDSP configs
+
+Exported configs have a clear title and describe the settings, measurements and every filter in them. Add a note of your own with **CamillaDSP notes** in Output settings.
+
+### Changed defaults and pages
+
+- **Shorten FIRs automatically** is on. Untick it to keep the full tap count.
+- New installs start with Max boost 4 dB, Max cut 15 dB and correction from 18 Hz. Your saved settings stay the same.
+- The Strict, Balanced and Loose presets cut at most 8, 12 and 15 dB.
+- A measurement starts after 3 seconds unless you set another start delay.
+- The Advanced page is now called Correction, and Hybrid IIR is in Output settings. Basic mode shows the limits its runs use.
+- The Retro and North styles are gone.
+- The update notice also tells you about betas.
+
 ## [1.5.2] - 13-12-2026
 
 ### Steadier Automatic results
@@ -131,25 +175,3 @@ Earlier runs no longer steer Automatic mode, so the same measurement and setting
 ### Steadier pre-ringing guard
 
 The pre-ringing guard on the final filter now acts in proportion to how far the filter is over its limit. Before, going just over could change the response by up to 4.7 dB.
-
-## [1.4.8] - 29-11-2026
-
-### Better group delay correction
-
-Phase correction now evens out bass group delay where it fades in or out, instead of adding delay there. Bass timing usually ends closer to flat, and in my tests no filter came out worse than no correction. Earlier Automatic results are rebuilt.
-
-### Check that the microphone is centred
-
-Check mic position on the Measure page plays two short sweeps from each main speaker and says how far to move the mic, for example "Move the mic about 14 cm toward the left." Guided sessions report it too.
-
-### Check the measurement level in dB SPL
-
-With a calibration file, Check level plays four seconds of pink noise and shows the level in dB SPL, with how many dB to turn the volume up or down. Aim for about 80 dB. Tested with UMIK-1.
-
-### Clearer Measure page
-
-One button starts the guided measurement. Sound check has a card each for Routing, Mic position and Level, with its own result. Review and use opens with a verdict, tiles for level, SNR, headroom and calibration, and a button that uses the take for its channel.
-
-### Fewer measurement faults
-
-Averages of repeated takes keep their treble; before, they could lose up to 10 dB above 10 kHz. A speaker nearer the mic keeps its direct sound, timing ignores strong reflections, and takes that silently lost audio samples are measured again. Re-measure sessions from earlier versions.

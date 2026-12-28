@@ -74,7 +74,7 @@ Phase processing is constrained by design:
 
 Level handling is deterministic and tied to realized correction:
 - auto-headroom model computes attenuation from realized max boost + margin
-- stereo-linked runs share the leveling anchor and window, and both channels get the lower of the two broadband gains
+- stereo-linked runs level each channel to the target on its own in the same window, and both channels get the lower of the two broadband gains
 - plot-only compensation keeps analysis visuals readable while preserving output safety
 
 ## 7) Comparable evaluation across fs/taps

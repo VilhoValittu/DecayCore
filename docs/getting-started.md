@@ -9,7 +9,7 @@ Let's get your first pair of filters playing. Pick a few recordings you know wel
 
 ## Your first DecayCore filter
 
-1. Download and extract DecayCore.
+1. Download and install DecayCore.
 2. Open DecayCore.
 3. Measure Left and Right with DecayCore's guided workflow to include RT60 and harmonic data.
 4. Select **Automatic**, **Bounded Phase** (the default), and the **balanced** goal.
@@ -29,8 +29,11 @@ You need a calibrated measurement microphone, a way to play the measurement swee
 ### 1. Download and open DecayCore
 
 1. Download the package for your operating system from [GitHub Releases](https://github.com/VilhoValittu/DecayCore/releases/latest).
-2. Extract the archive and start DecayCore.
-3. If the browser does not open, go to `http://127.0.0.1:8080`.
+2. Install and start DecayCore. From version 1.5.3 on, two kinds of package are offered:
+   - **DecayCore in its own window** (recommended): on Windows, extract `_windows_native.7z` and run the setup program in it. On Linux, make the `.AppImage` executable and run it. On a Mac, open the `.dmg` and drag DecayCore to Applications.
+   - **DecayCore in your browser:** extract the `.7z` archive and start DecayCore. If the browser does not open, go to `http://127.0.0.1:8080`. This is the package for Linux ARM64 and for computers without a display.
+
+Not every release has every package.
 
 See the [Installation guide]({{ '/installation/' | relative_url }}) for platform-specific steps or source installation.
 

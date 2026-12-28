@@ -59,8 +59,8 @@ The goal decides what the ranking favors among candidates from the same measurem
 | Balanced (default) | `balanced` | General-purpose ranking. |
 | Room-safe | `room-safe` | More conservative for difficult measurements. |
 | Low-ripple | `low-ripple` | Prefers a smoother low-frequency response around modes. |
-| Prefer bass | `flat` | Gives bass target matching more weight; target strategy locked to `selected`. |
-| Subwoofers | `subwoofers` | Smart Scan 20-200 Hz; analysis and leveling for subwoofer work. |
+| Prefer bass | `flat` | Gives bass target matching more weight and drops most correction limits (slope, regularization, low-bass lock); excursion protection stays on. Target strategy locked to `selected`. |
+| Subwoofers | `subwoofers` | Level range 20-200 Hz; analysis and leveling for subwoofer work. |
 | Full range | `full-range` | Balanced bass, plus a 1/1-octave correction above the bass correction band. |
 
 **Full range** runs the target choice and the search as `balanced`, so the bass correction, the winner and the search cache entry are Balanced's. The exported filter then also corrects above the correction band (`mag_c_max`):
@@ -179,6 +179,7 @@ Goal: manual expert workflow with fewer policy constraints.
 
 ## Additional runtime notes
 
+- **Regularization** has no control in the user interface. The run uses the saved value, and **Apply mode defaults** sets it to the mode's value above.
 - Auto-align is always forced ON by pipeline policy.
 - The DSP runtime caps max boost at `12.0 dB` in all modes. Automatic search also uses an `8.0 dB` candidate-evaluation cap and may choose a lower effective limit.
 - In the UI, IR windowing choices are limited to `auto` and `rew_asym`; `rew_asym` is available only when allowed by filter type and mode rules.

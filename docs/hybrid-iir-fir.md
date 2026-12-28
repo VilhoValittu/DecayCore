@@ -58,7 +58,7 @@ Keep every stage active. Without the IIR filters, the FIR plays with phase corre
 
 ## Settings
 
-Hybrid IIR lives in the **Hybrid FIR-IIR** section of the Advanced tab.
+Hybrid IIR lives in the **Hybrid FIR-IIR** group of Output settings, next to the player files it depends on.
 
 | Setting | Default | Description |
 |---------|---------|-------------|

@@ -73,14 +73,13 @@ Target leveling and correction are separate operations. Leveling establishes the
 | Correction lower/upper limit | Bounds the frequency region where correction is active. |
 | Max boost / Max cut | Limits positive and negative correction demand. |
 | Smoothing | Reduces sensitivity to narrow response detail. |
-| Regularization | Reduces inverse demand in weak or uncertain regions. |
 | Ignore local correction below | Removes small local correction features while retaining broader shape. |
 | Slope limits | Bound rapid correction changes per octave. |
 | Low-bass boost lock | Blocks boost below the selected frequency while retaining permitted cuts. |
 | Excursion Protection | Reduces risky low-frequency boost demand. |
 | Stereo Link | Coordinates channel decisions without requiring identical filters. |
 
-The configured boost limit is a maximum authority, not a requested amount. Automatic mode may apply a stricter effective limit during search and finalization.
+The configured boost limit is a maximum authority, not a requested amount. Below 200 Hz it rises by up to 5 dB with measurement confidence, except in Raw DSP. Automatic mode may apply a stricter effective limit during search and finalization.
 
 ### Full range goal (Automatic mode)
 
@@ -175,7 +174,9 @@ Multi-rate export changes sample rate and tap count by rate family while preserv
 
 The packaged Measure page can measure the room through a finished 48 kHz filter. The whole playback buffer, reference chirps included, passes through each speaker's chain in software: the exported FIR (f64 overlap-add FFT convolution) and, with Hybrid IIR, the exported peaking filters. The deconvolution keeps the clean sweep, so the captured IR is room × filter. If the filtered buffer would peak above -1 dBFS, the whole buffer is lowered by one gain and the attenuation is reported. The curve is read with the run's IR window widened by the filter's span, so a linear-phase filter's pre-ringing stays inside it, as in the prediction.
 
-The result is levelled to the prediction over the run's levelling window and compared in octave bands. Crossovers, subwoofer routing and player gains are not simulated, and the measurement is never saved or offered as a correction source.
+The result is levelled to the prediction over the run's levelling window and compared in octave bands. Crossovers, subwoofer routing and player gains are not simulated, and the measurement is never saved or offered as the source of a run.
+
+Where the measurement stays off the prediction over at least half an octave of the bass, outside dips of the room and mains hum, the page suggests a refinement: at most three peaking filters that remove half of the difference, limited to -3 dB and +1.5 dB. The refined FIR is measured the same way against the same prediction. It can be saved, as a new run folder with a list of the adjustments, only when that measurement is closer to the prediction; the original filter is not changed and a refined filter is not refined again.
 
 ## 13. Reproducibility and caches
 

@@ -59,7 +59,8 @@ After a run, the **Measure with the filter** card on the Measure page measures t
 - **Choose filter** picks the last run or a saved 48 kHz filter ZIP from the filters folder.
 - The FIR is applied and, with Hybrid IIR, its peaking filters. Crossovers, subwoofer routing and player gains are not simulated.
 - If the filtered sweep would peak above -1 dBFS, the whole sweep is lowered by one gain and the card says so.
-- The measurement stays in the comparison: it is never saved and cannot be used as a correction source.
+- The measurement stays in the comparison: it is never saved, and a run never corrects from it.
+- Where the prediction missed over a broad bass range, the card can suggest a small refinement of the filter. You measure the refined filter, and it can be saved, as a new filter, only when that measurement was better.
 
 The [Results guide]({{ '/results/#measured-with-the-filter' | relative_url }}) shows a real room measured this way, and the [manual]({{ '/manual/#measure-with-the-filter' | relative_url }}) describes the card step by step.
 
