@@ -11,10 +11,6 @@ These definitions describe how terms are used in DecayCore. They are intentional
 
 **Adaptive Frequency-Domain Windowing** changes analysis resolution by frequency and measurement confidence. It helps DecayCore follow broad, repeatable behavior instead of narrow reflection detail.
 
-## Bass ringing filter
-
-A short filter at the end of **Bounded Phase** and **Split Phase** correction that makes bass at about 30–160 Hz stop sooner. It is fitted to the impulse responses of all measured microphone positions and built into the exported FIR.
-
 ## Convolution
 
 The process a playback engine uses to apply an FIR impulse response to audio. CamillaDSP, Roon, and Equalizer APO can perform convolution.

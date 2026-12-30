@@ -104,7 +104,6 @@ Includes:
 - Temporal Decay Control (TDC) status and limits
 - A-FDW status and effective bandwidth stats
 - XO and phase clamp lines
-- `BASS RINGING FILTER`: whether it was applied, from how many microphone positions, the predicted 63 Hz octave decay with and without it, its largest added gain and timing change, or the reason it was left out
 
 ### 3.4 RT60 and matching blocks
 

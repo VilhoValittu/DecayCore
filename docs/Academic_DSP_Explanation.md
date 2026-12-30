@@ -153,15 +153,6 @@ $$
 
 Optional TDC slope limiting constrains $$D(f)$$ in dB/oct to avoid narrow stacked notches.
 
-### 6.1 Bass ringing filter
-Bounded Phase (Asymmetric) and Split Phase (Mixed) add one short causal FIR $$w$$ per speaker after synthesis. With $$h_p$$ the impulse response of microphone position $$p$$ after the finished correction, and $$d$$ the shared goal (the corrected level averaged over the positions, smoothed to half an octave, minimum phase, natural sub/main timing), it solves in the 30-160 Hz band
-
-$$
-\min_w \sum_p \lVert h_p * w-d\rVert^2+\lambda\,\lVert w-\delta\rVert^2 .
-$$
-
-The second term keeps the filter close to doing nothing; $$\lambda$$ is raised until the gain, group-delay, pre-ringing, and decay limits hold. Otherwise the stage is left out.
-
 ## 7. Phase modeling and guards
 
 ### 7.1 Theoretical phase baseline

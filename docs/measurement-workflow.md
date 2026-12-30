@@ -25,13 +25,13 @@ The measurement engine is included in packaged releases, not in the public sourc
 
 1. Connect the measurement microphone and select the input and output devices.
 2. Load the microphone calibration file.
-3. Select Left and Right, the number of microphone positions, and repeats per channel. The picture shows where the positions are.
+3. Select Left and Right, the number of microphone positions, and repeats per channel. From version 1.5.4 on, a picture shows where the positions are.
 4. Set measurement volume at the end of the signal chain, such as the amplifier or an analog volume control. Avoid reducing level digitally before the amplifier because that also reduces measurement signal-to-noise ratio.
 5. Run the guided session and follow the prompts when moving the microphone.
 6. Review rejected takes. If many are rejected, check levels, connections, noise, and microphone placement before increasing rejection strictness.
-7. Save the session. Keep all files from the session at the same gain and timing reference, and keep the accompanying metadata and harmonic files beside the WAVs when moving or reusing them. Keep the `position_…` folders beside `final` as well.
+7. Save the session. Keep all files from the session at the same gain and timing reference, and keep the accompanying metadata and harmonic files beside the WAVs when moving or reusing them.
 
-Seven positions is the default and three is a good start when time is short. Position 1 is between your ears, where your head is when you listen; the others are within 50 cm of it. When it is time to move the microphone, the program shows the next position in the picture and gives its distance from position 1, for example "25 cm left, 40 cm forward, 10 cm down". You can choose centimetres or inches. The [bass ringing filter]({{ '/manual/#bass-ringing-filter' | relative_url }}) is fitted to every measured position at once, so it does not depend on one microphone spot.
+The position picture is available from version 1.5.4 on. There, seven positions is the default and three is a good start when time is short. Position 1 is between your ears, where your head is when you listen; the others are within 50 cm of it. When it is time to move the microphone, the program shows the next position in the picture and gives its distance from position 1, for example "25 cm left, 40 cm forward, 10 cm down". You can choose centimetres or inches.
 
 For subwoofer measurement on Windows, configure the output device for 5.1 or 7.1 in Windows Sound settings before starting. DecayCore sends the subwoofer sweep to the LFE channel.
 

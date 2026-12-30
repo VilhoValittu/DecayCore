@@ -57,7 +57,7 @@ the same window shows the main and subwoofer channels.
 
 This is the recommended source for correction when your platform and routing support it. DecayCore analyses the recorded sweep for RT60 decay and harmonic distortion as well as the speaker response. RT60 provides measured decay information; the harmonic curves support boost-risk guidance. Keep the saved session files together so these results remain available when reloading the WAVs.
 
-Open **Measure** and configure the input device, output device, microphone calibration, selected channels, positions, and repeats. A picture shows the microphone positions: position 1 is between your ears and the others are within 50 cm of it. The guided session measures each selected channel, pauses when the microphone must move and shows where the next position is, rejects unusable takes, and saves one impulse-response WAV per channel.
+Open **Measure** and configure the input device, output device, microphone calibration, selected channels, positions, and repeats. A picture shows the microphone positions: position 1 is between your ears and the others are within 50 cm of it (available from version 1.5.4 on). The guided session measures each selected channel, pauses when the microphone must move and shows where the next position is, rejects unusable takes, and saves one impulse-response WAV per channel.
 
 Set measurement volume at the end of the signal chain, such as the amplifier or an analog volume control. Digital attenuation earlier in the chain also lowers measurement signal-to-noise ratio.
 
@@ -235,21 +235,6 @@ Level matching establishes the reference between measurement and target. Each ch
 
 Temporal Decay Control (TDC) reduces supported low-frequency energy that decays too slowly. It is separate from ordinary magnitude matching. Use it only where measurement evidence indicates a decay problem, and keep strength and maximum reduction bounded.
 
-### Bass ringing filter
-
-**Bounded Phase** and **Split Phase** filters end with a short extra filter that makes bass notes stop sooner. It is built into the exported FIR, runs by itself and has no setting. It works at about 30–160 Hz and adds no latency.
-
-TDC decides how much to cut. The bass ringing filter comes after the finished correction and looks at what still rings in the measured impulse responses, then adjusts level and timing together. It is not a second equalizer: the average bass level stays the same.
-
-What helps it:
-
-- Measure several listening positions with the guided measurement. The filter is then fitted to all of them at once, not to one microphone spot. Seven positions is the default; three is a good start when time is short.
-- Keep the whole session folder together. For a saved session the `position_01`, `position_02`… folders must stay beside `final`. If one is missing, only one response is used.
-
-It needs a WAV measurement or a guided one, because a text export has no impulse response. It is also left out with Bass Integration, Hybrid IIR and miniDSP files, with short FIRs, when the correction range does not cover 40–160 Hz, and when it would not shorten the ringing clearly or would break a safety limit. Both speakers get it or neither does.
-
-The results page notes when it was used. **BASS RINGING FILTER** in the Summary gives the predicted decay with and without it, the number of microphone positions, or the reason it was left out.
-
 ### Adaptive Frequency-Domain Windowing
 
 Adaptive Frequency-Domain Windowing (A-FDW) changes analysis resolution with frequency and acoustic confidence. It helps the filter follow broad, repeatable behavior instead of narrow reflection detail.
@@ -424,7 +409,7 @@ Lower the upper correction limit, choose a gentler target, increase smoothing, o
 
 ### Bass still rings
 
-Confirm that the measurement is reliable and TDC is active where needed. Check **BASS RINGING FILTER** in the Summary: if it was not applied, the reason is there. Measuring several positions gives it more to work with. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
+Confirm that the measurement is reliable and TDC is active where needed. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
 
 ### Stereo image is unstable
 
