@@ -51,6 +51,7 @@ Shape bounds:
 Decay bounds:
 - TDC strength and max reduction limits
 - optional TDC slope limit
+- bass ringing filter: at most 3 dB added gain and 25 ms added group delay, left out if ringing would not get shorter
 
 ## 4) Confidence-guided correction improves repeatability
 

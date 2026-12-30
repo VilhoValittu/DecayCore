@@ -69,7 +69,34 @@ The [Automatic goal comparison]({{ '/auto-mode-goals-demo/' | relative_url }}) s
 
 From version 1.5.0 the Measure page has a **Measure with the filter** card. It plays the sweep through the filter in software and measures the room again, so nothing has to be loaded into a player. The new measurement is drawn over the prediction after one level offset, so the shapes can be compared. It works with 48 kHz filters and the left and right speakers.
 
-This is one real room, measured with DecayCore 1.5.1.1: left and right speakers, mic at the listening position, Automatic mode with the Balanced goal, HiFi target and a Bounded Phase filter of 65,536 taps at 48 kHz. The speaker's crossovers at 60, 500 and 2,800 Hz were entered on the XO tab. The filter corrects level from 14 to 262 Hz.
+This is one real room, measured in December 2026 with DecayCore 1.5.4 beta 3: left and right speakers with subwoofers, a filter made from seven microphone positions, and the check made at the listening position. Automatic mode with the Balanced goal, Adaptive target and a Bounded Phase filter of 65,536 taps at 48 kHz. The speaker's crossovers at 510 and 3,000 Hz were entered on the XO tab. The filter corrects level from 20 to 217 Hz and includes the [bass ringing filter]({{ '/manual/#bass-ringing-filter' | relative_url }}).
+
+### Decay
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/left-waterfall.webp' | relative_url }}">
+    <img src="{{ '/pics/verify/left-waterfall.webp' | relative_url }}" alt="Left speaker waterfall from 20 to 500 Hz over 300 ms: without the filter, predicted and measured with the filter. The measured waterfall looks like the predicted one, and the ringing around 40 and 60 Hz is much quieter" width="1848" height="610" loading="lazy">
+  </a>
+  <figcaption>Left speaker, waterfall, 20–500 Hz. Left to right: without the filter, predicted, and measured with the filter. Green is where the sound is quieter than without the filter. The 40 Hz room mode is more than 10 dB quieter from about 100 to 350 ms, and the ringing near 60 and 85 Hz is shorter too.</figcaption>
+</figure>
+
+<figure class="report-figure">
+  <a href="{{ '/pics/verify/right-waterfall.webp' | relative_url }}">
+    <img src="{{ '/pics/verify/right-waterfall.webp' | relative_url }}" alt="Right speaker waterfall from 20 to 500 Hz over 300 ms: without the filter, predicted and measured with the filter. The measured waterfall looks like the predicted one, and the ringing around 40 and 55 Hz is much quieter" width="1848" height="610" loading="lazy">
+  </a>
+  <figcaption>Right speaker, waterfall, 20–500 Hz. The 40 Hz mode is more than 10 dB quieter from about 100 to 380 ms, and so is 55–60 Hz from about 100 to 300 ms.</figcaption>
+</figure>
+
+The same filter in numbers: time the 63 Hz octave takes to fall from -5 to -20 dB, calculated from the exported filter and the measured impulse responses.
+
+| | Without the filter | With the filter |
+|---|---|---|
+| Left, listening position | 89 ms | 48 ms |
+| Right, listening position | 88 ms | 77 ms |
+| Left, average of 7 positions | 87 ms | 63 ms |
+| Right, average of 7 positions | 86 ms | 79 ms |
+
+### Level, phase and group delay
 
 <p class="verify-legend" aria-label="Line colours in the graphs below">
   <span><i class="verify-key verify-key--without"></i>Without the filter</span>
@@ -80,47 +107,47 @@ This is one real room, measured with DecayCore 1.5.1.1: left and right speakers,
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/left-magnitude.png' | relative_url }}">
-    <img src="{{ '/pics/verify/left-magnitude.png' | relative_url }}" alt="Left speaker magnitude from 20 to 500 Hz with and without the filter: the measured line follows the predicted one within about 1 to 2 dB below 140 Hz, and above 140 Hz its dips run deeper than predicted" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/left-magnitude.png' | relative_url }}" alt="Left speaker magnitude from 20 to 500 Hz: the room peaks at 40, 57 and 86 Hz come down, and the measured line follows the predicted one through the bass" width="1558" height="379" loading="lazy">
   </a>
-  <figcaption>Left speaker, magnitude, 20–500 Hz. The room peaks and the level come down, and below 140 Hz the measurement agrees with the prediction within 1–2 dB. Above 140 Hz the measured dips run deeper than predicted. The dips at 72 and 110 Hz are not filled. The target is levelled at 1.1–2.3 kHz, so here it sits about 7 dB above the corrected curves; compare its shape.</figcaption>
+  <figcaption>Left speaker, magnitude, 20–500 Hz. The room peaks at 40, 57 and 86 Hz come down, and the measurement follows the prediction within about 1 dB over most of the bass.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/right-magnitude.png' | relative_url }}">
-    <img src="{{ '/pics/verify/right-magnitude.png' | relative_url }}" alt="Right speaker magnitude from 20 to 500 Hz with and without the filter: below 100 Hz the measured and predicted lines follow the target apart from a dip at 47 Hz, and the cancellation at 110 Hz is not filled" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/right-magnitude.png' | relative_url }}" alt="Right speaker magnitude from 20 to 500 Hz: the room peaks at 40 and 55 Hz come down, and the measured line follows the predicted one through the bass" width="1558" height="379" loading="lazy">
   </a>
-  <figcaption>Right speaker, magnitude, 20–500 Hz. Below 100 Hz the room peaks are brought down to the target, and the measurement agrees with the prediction. The dip at 47 Hz and the cancellation at 110 Hz are not filled.</figcaption>
+  <figcaption>Right speaker, magnitude, 20–500 Hz. The room peaks at 40 and 55 Hz come down, and the measurement follows the prediction within about 1 dB over most of the bass. The deep cancellation at 110 Hz is left alone, which keeps the headroom for the music.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/left-phase.png' | relative_url }}">
-    <img src="{{ '/pics/verify/left-phase.png' | relative_url }}" alt="Left speaker phase from 20 to 500 Hz: the measured line lies on the predicted line across the range" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/left-phase.png' | relative_url }}" alt="Left speaker phase from 20 Hz to 20 kHz: the measured line lies on the predicted line up to about 1 kHz" width="1558" height="429" loading="lazy">
   </a>
-  <figcaption>Left speaker, phase, 20–500 Hz. The filter turns the phase in the bass, and the measured line lies on the prediction across the range, including each wrap at ±180°.</figcaption>
+  <figcaption>Left speaker, phase, 20 Hz–20 kHz. The measured line lies on the prediction up to about 1 kHz, including each wrap at ±180°.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/right-phase.png' | relative_url }}">
-    <img src="{{ '/pics/verify/right-phase.png' | relative_url }}" alt="Right speaker phase from 20 to 500 Hz: the measured line lies on the predicted line across the range" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/right-phase.png' | relative_url }}" alt="Right speaker phase from 20 Hz to 20 kHz: the measured line lies on the predicted line up to about 1 kHz" width="1558" height="429" loading="lazy">
   </a>
-  <figcaption>Right speaker, phase, 20–500 Hz. As on the left, the measured line lies on the prediction across the range.</figcaption>
+  <figcaption>Right speaker, phase, 20 Hz–20 kHz. As on the left, the measured line lies on the prediction up to about 1 kHz.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/left-gd.png' | relative_url }}">
-    <img src="{{ '/pics/verify/left-gd.png' | relative_url }}" alt="Left speaker group delay from 20 to 500 Hz: the delay peaks near 30 and 40 Hz are lowered, and the measured line follows the predicted one" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/left-gd.png' | relative_url }}" alt="Left speaker group delay from 20 to 500 Hz: the delay peak at 41 Hz drops from about 51 to 24 milliseconds, and the measured line follows the predicted one" width="1558" height="429" loading="lazy">
   </a>
-  <figcaption>Left speaker, group delay, 20–500 Hz. The delay peaks of the room modes near 30 and 40 Hz come down, and the measurement follows the prediction.</figcaption>
+  <figcaption>Left speaker, group delay, 20–500 Hz. The delay peak of the 40 Hz room mode drops from about 51 to 24 ms, and the measurement follows the prediction.</figcaption>
 </figure>
 
 <figure class="report-figure">
   <a href="{{ '/pics/verify/right-gd.png' | relative_url }}">
-    <img src="{{ '/pics/verify/right-gd.png' | relative_url }}" alt="Right speaker group delay from 20 to 500 Hz: the delay peak at 40 Hz drops from about 54 to 36 milliseconds, and the measured line follows the predicted one" width="1574" height="428" loading="lazy">
+    <img src="{{ '/pics/verify/right-gd.png' | relative_url }}" alt="Right speaker group delay from 20 to 500 Hz: the delay peak at 41 Hz drops from about 58 to 29 milliseconds, and the measured line follows the predicted one" width="1558" height="429" loading="lazy">
   </a>
-  <figcaption>Right speaker, group delay, 20–500 Hz. The delay peak of the 40 Hz room mode drops from about 54 to 36 ms, and the measurement follows the prediction.</figcaption>
+  <figcaption>Right speaker, group delay, 20–500 Hz. The delay peak of the 40 Hz room mode drops from about 58 to 29 ms and the one at 54 Hz from about 40 to 22 ms. The measurement follows the prediction.</figcaption>
 </figure>
 
-What this shows: the filter does in the room what DecayCore said it would, in level and in timing. What it does not show: that it sounds better. That part is still your ears, at matched volume, with recordings you know.
+What this shows: in the bass the filter does in the room what DecayCore said it would, in level, timing and decay. The rest is up to your ears, at matched volume, with recordings you know.
 
 ### Measuring through your own convolver
 

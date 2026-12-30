@@ -38,7 +38,8 @@ The high-level processing sequence is:
 8. Apply optional Temporal Decay Control and Hybrid IIR modal cuts. In Hybrid IIR and miniDSP modes, the finished magnitude correction moves into a PEQ bank and the FIR keeps phase only.
 9. Construct the selected phase response and apply phase safety guards.
 10. Synthesize, align, gain-stage, and window the FIR impulse.
-11. Validate the final response and export filters, configurations, plots, and summary data.
+11. In Bounded Phase and Split Phase, apply the bass ringing filter to the finished FIR pair (see section 7).
+12. Validate the final response and export filters, configurations, plots, and summary data.
 
 Automatic mode wraps this pipeline in target selection, candidate search, ranking, refinement, and final validation. It does not replace the DSP guards. Its **Full range** goal adds one bounded 1/1-octave stage above the bass correction band (see section 5).
 
@@ -103,6 +104,18 @@ Confidence weighting reduces correction authority where measurements are inconsi
 Temporal Decay Control (TDC) addresses supported low-frequency energy decay separately from magnitude matching. It uses decay evidence to form bounded reduction, subject to strength, maximum-reduction, slope, and frequency policies.
 
 TDC must not create boost or substitute a visually attractive decay estimate for reliable measurement evidence. When decay metadata is unavailable or fails quality checks, the workflow uses its documented conservative fallback and reports it.
+
+### Bass ringing filter
+
+TDC works on the target per frequency. What still rings after the finished correction is a mismatch between a mode's level and its phase, which shows only in the impulse response. Bounded Phase and Split Phase therefore end with one short causal least-squares filter per speaker, designed on the measured impulse responses after the finished FIR and convolved into it.
+
+- **Input:** the impulse response of every microphone position of the session, solved together. If a position is missing or belongs to another session, one response is used.
+- **Goal:** the corrected level itself, smoothed to half an octave and made minimum phase, with the natural timing between subwoofer and main speaker kept. It does not flatten the response further.
+- **Range:** about 30–160 Hz, no added latency, average 30–150 Hz level held. Every departure from the finished correction costs, so frequencies the positions disagree on stay as they were.
+- **Limits:** at most 3 dB of added gain and 25 ms of added group delay; no meaningful increase in energy before the direct sound; decay in the 63 Hz octave must not get longer, and in the 31.5 and 125 Hz octaves by at most 10 %.
+- **Final check:** the pair must shorten the 63 Hz decay by at least 3 % on average, pass FIR validation, and not worsen the bass deviation or the left/right sum beyond fixed limits. A design that fails is tried again closer to the finished correction, then dropped. Both channels get the filter or neither does.
+
+It runs once per exported sample rate on the selected filter, never during the Automatic search. It is not used with other filter types, Bass Integration or separate subwoofer outputs, Hybrid IIR, miniDSP PEQ, FIRs with less than 450 ms after the main peak, corrections that do not cover 40–160 Hz, or measurements without an impulse response. The Summary reports the result or the reason.
 
 ## 8. Phase strategies
 

@@ -157,6 +157,18 @@ Constrains extreme group delay slope (ms/octave), especially in LF.
 - Unrealistic timing behavior
 - Excessively steep excess-phase transitions
 
+### 10. Bass Ringing Filter Limits
+**Location:** dsp/bass_ringing.py, engine_run_parts/bass_ringing_stage.py
+**Stage:** After FIR synthesis (Bounded Phase and Split Phase)
+
+**Why:**
+The filter may only shorten bass ringing. Added gain is limited to 3 dB and added group delay to 25 ms; decay, pre-ringing, bass deviation, and the left/right sum are compared with the finished correction. A design that fails is retried closer to that correction, then dropped for both channels.
+
+**Prevents:**
+- Longer ringing in neighbouring octaves
+- Audible pre-ringing
+- Different bass timing treatment in the two speakers
+
 ## Technical guards
 
 These keep the math and array structure valid.

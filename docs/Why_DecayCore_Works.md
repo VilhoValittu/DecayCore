@@ -72,6 +72,8 @@ Temporal Decay Control (TDC):
 - is independent from static magnitude EQ
 - includes bounded controls (`tdc_strength`, `tdc_max_reduction_db`, optional `tdc_slope_db_per_oct`)
 
+Bounded Phase and Split Phase then add a [bass ringing filter]({{ '/manual/#bass-ringing-filter' | relative_url }}): a short filter fitted to the impulse responses of all microphone positions after the correction is finished. It adjusts level and timing together, and is left out if it would not shorten the ringing.
+
 ## 6) Headroom and channel consistency are part of DSP safety
 
 A "good" filter that clips is still a bad filter.
