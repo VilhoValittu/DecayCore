@@ -5,7 +5,7 @@ description: Plain-language definitions for FIR, impulse response, phase, timing
 permalink: /glossary/
 ---
 
-These definitions describe how terms are used in DecayCore. They are intentionally practical rather than exhaustive.
+These definitions describe how terms are used in DecayCore.
 
 ## A-FDW
 
@@ -18,6 +18,14 @@ The process a playback engine uses to apply an FIR impulse response to audio. Ca
 ## Correction range
 
 The frequency band where the filter corrects magnitude toward the target, normally the bass. Outside it the filter changes only level and timing. In Automatic mode, the **Full range** goal adds a gentle correction above it, smoothed to 1/1 octave and limited to +3/-6 dB.
+
+## CounterBass
+
+An option for **Bounded Phase** and **Split Phase**: each speaker also plays the other channel, quietly and below about 90 Hz, to cancel part of the bass ringing the other speaker leaves behind. Available from version 1.5.4 on.
+
+## DecayTrim
+
+A short filter at the end of **Bounded Phase** and **Split Phase** correction that makes bass at about 30–160 Hz stop sooner. It is fitted to the impulse responses of all measured microphone positions and built into the exported FIR. Available from version 1.5.4 on.
 
 ## Excess phase
 

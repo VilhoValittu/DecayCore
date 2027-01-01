@@ -58,7 +58,7 @@ If you have ever moved a speaker a few centimetres and then listened to the same
   </section>
   <section class="doc-card">
     <h3><a href="{{ '/hybrid-iir-fir/' | relative_url }}">Hybrid IIR + FIR</a></h3>
-    <p>How IIR handles narrow bass resonances while FIR takes care of broader correction.</p>
+    <p>How CamillaDSP PEQ filters carry the EQ while a short FIR corrects phase and group delay.</p>
   </section>
 </div>
 

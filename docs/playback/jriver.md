@@ -22,7 +22,8 @@ JRiver keeps a loaded filter until it restarts, so restart it after you replace 
 
 ## Check before listening
 
-- Filters with subwoofer outputs still need [CamillaDSP]({{ '/playback/camilladsp/' | relative_url }}).
+- Filters with subwoofer outputs leave out the JRiver folder. Use [CamillaDSP]({{ '/playback/camilladsp/' | relative_url }}) for those.
+- With [CounterBass]({{ '/manual/#counterbass' | relative_url }}), the `.cfg` files in the JRiver folder already send each channel to both speakers. Keep the folder whole.
 - Hybrid IIR can't be ticked while the JRiver folder is, because JRiver plays the FIR alone.
 - Start quietly and compare with convolution off at the same volume.
 

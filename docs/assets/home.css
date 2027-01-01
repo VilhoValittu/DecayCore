@@ -18,39 +18,60 @@
   .nav__logo img { width: 32px; height: 32px; border-radius: 8px; display: block; }
   .nav__logo { gap: 10px; }
 
-  /* hero collage pieces (inside the visual): crops of DecayCore's own screens and small result cards */
-  .ly-collage { container-type: inline-size; }
-  .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 22px 48px -22px rgb(20 40 50 / .35); background: #fff; }
-  .ly-piece.crop { background-repeat: no-repeat; background-color: #f5f8fa; }
-  .ly-collage .crop--result { aspect-ratio: 1210 / 482; background: #fff url(../pics/home/result-hero.webp) center / contain no-repeat; }
-  /* the hero's first set: the cards sit 4cqw under the result graph (92% of the collage wide, 1210:482) */
-  .ly-collage .pc--below { top: calc(92cqw * 482 / 1210 + 4cqw); }
-  @media (max-width: 1279px) {
-    .ly-collage .pc--limits { display: none; }
-    .ly-collage .pc--error { width: 44% !important; }
-    .ly-collage .pc--exports { left: 52% !important; width: 44% !important; }
+  /* the first view: dark, the promise beside the measured waterfalls. The header shares its colours until
+     the first view has scrolled away (the script in _layouts/home.html takes .nav--over off) */
+  .dc-hero, .nav--over {
+    --bg: #101a20; --surface: #1b2830; --card: #1b2830; --ink: #f7f9fa; --muted: #9fb0b7; --accent: #5fd0d9;
+    --action: #2bb3bf; --action-ink: #06181b;
+    --line: rgb(247 249 250 / .14); --line-strong: rgb(247 249 250 / .34);
+  }
+  .nav { transition: background-color .2s, color .2s; }
+  main > .dc-hero { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: radial-gradient(90% 80% at 72% 38%, #17414a 0, #101a20 62%); }
+  .dc-hero > .wrap { flex: 1 0 auto; height: auto; display: flex; flex-direction: column; gap: var(--s-7); }
+  .dc-hero__grid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 8fr); gap: 48px; align-items: center; }
+  .dc-hero p, .dc-hero ul, .dc-hero figure { margin: 0; }
+  .dc-hero .dc-hero__kicker { color: var(--accent); font-size: 17px; font-weight: 500; }
+  .dc-hero h1 { margin: 14px 0 24px; font-size: clamp(46px, 4.9vw, 70px); line-height: 1; letter-spacing: -.045em; font-weight: 600; }
+  .dc-hero__lead { max-width: 30em; font-size: 20px; line-height: 1.5; color: #c4d0d5; }
+  .dc-hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .dc-hero__cta .btn { height: 54px; padding-inline: 26px; font-size: 17px; font-weight: 600; }
+  html[data-buttons] .dc-hero__cta .btn--secondary { background: transparent; border-color: var(--line-strong); }
+  html[data-buttons] .dc-hero__cta .btn--secondary:hover { background: rgb(247 249 250 / .08); }
+  .dc-hero .dc-hero__fine { margin-top: 18px; font-size: 15px; color: var(--muted); }
+  .dc-hero__falls { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+  .dc-hero__falls figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 600; color: #c4d0d5; }
+  .dc-hero__falls figure + figure figcaption { color: var(--accent); }
+  .dc-hero__falls img { display: block; width: 100%; height: auto; }
+  .dc-hero__fact { display: flex; align-items: center; gap: 22px; padding-top: 22px; }
+  .dc-hero__fact b { flex: none; font-size: 58px; line-height: 1; letter-spacing: -.04em; font-weight: 600; color: var(--accent); }
+  .dc-hero__fact span { max-width: 25em; font-size: 18px; line-height: 1.4; color: #dbe4e7; }
+  .dc-hero .dc-hero__works { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; padding: 22px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 18px; font-weight: 500; color: #c4d0d5; }
+  .dc-hero__works li:first-child { font-weight: 400; color: var(--muted); }
+  /* the waterfalls draw once from the first moment (back) to the last (front) */
+  @media (prefers-reduced-motion: no-preference) {
+    .dc-hero__falls img { animation: dc-fall 1s .25s cubic-bezier(.3, .6, .3, 1) both; }
+    .dc-hero__falls figure + figure img { animation-delay: .5s; }
+  }
+  @keyframes dc-fall { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @media (max-width: 1023px) {
+    .dc-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .dc-hero h1 { font-size: clamp(38px, 12.6vw, 72px); }
   }
   @media (max-width: 639px) {
-    .ly-collage .pc--error { width: 50% !important; }
-    .ly-collage .pc--exports { left: 58% !important; width: 38% !important; }
+    .dc-hero h1 { margin: 10px 0 16px; }
+    .dc-hero__lead { font-size: 17px; }
+    .dc-hero__cta { margin-top: 22px; }
+    .dc-hero__cta .btn { width: 100%; }
+    .dc-hero__cta .btn--secondary { display: none; }
+    .dc-hero .dc-hero__fine { font-size: 13px; }
+    .dc-hero__falls { gap: 10px; }
+    .dc-hero__falls figcaption { font-size: 14px; letter-spacing: -.01em; }
+    .dc-hero__fact { gap: 14px; }
+    .dc-hero__fact b { font-size: 42px; }
+    .dc-hero__fact span { font-size: 15px; }
+    .dc-hero .dc-hero__works { justify-content: flex-start; gap: 6px 20px; font-size: 16px; }
+    .dc-hero__works li:first-child { width: 100%; }
   }
-  .ly-collage .crop--tdc { background: #fff url(../pics/home/decay-control.webp) center / contain no-repeat; }
-  .pc { color: #1f3038; padding: 3.4cqw 3.6cqw; display: grid; gap: 1.6cqw; align-content: start; font: 400 max(13px, 2cqw)/1.35 var(--font-text); }
-  .pc .lbl { color: #5d6b72; font-size: max(13px, 1.7cqw); }
-  .pc .big { font: 400 max(18px, 4.6cqw)/1.05 var(--font-display); letter-spacing: -0.02em; }
-  .pc .ln { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid #e3e9ec; }
-  .pc .ln b { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .pc .good { color: #0d7480; font-weight: 500; }
-  .pc .chips { display: flex; flex-wrap: wrap; gap: 1.2cqw; }
-  .pc .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw 2cqw; }
-  .pc .chips span { font-size: max(13px, 1.8cqw); font-weight: 500; }
-  .pc svg { width: 100%; height: auto; display: block; }
-  @media (max-width: 639px) { .pc .hide-sm, .pc--limits { display: none; } .ly-collage .crop--result { width: 92% !important; } .pc--exports { height: auto !important; } }
-  /* the hero's headline column starts on the collage's top line, its actions under the lead */
-  .hero--triptych .hero__grid > :first-child { align-self: start; }
-  .hero--triptych .dc-hero-cta { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-3); margin-top: var(--s-6); }
-  .hero--triptych .dc-hero-cta .btn { height: 48px; padding-inline: var(--s-5); font-size: var(--t-body); }
-  @media (max-width: 639px) { .hero--triptych .dc-hero-cta .btn { width: 100%; height: 52px; } }
 
   /* the app frame (sections-library app-frame) */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -193,7 +214,6 @@
   }
   /* stacked faq: air between the release card and the questions; the exports list in one column on a phone */
   @media (max-width: 1023px) { #faq .faq { margin-top: var(--s-6); } }
-  @media (max-width: 639px) { .pc .chips { grid-template-columns: 1fr; } }
   /* listen: the closing line under the three cards */
   #listen .listen-note { margin: var(--card-gap) 0 0; max-width: 60ch; font-size: var(--t-lead); line-height: 1.5; }
   /* download: the nav's Download buttons land here with the heading clear of the sticky nav */

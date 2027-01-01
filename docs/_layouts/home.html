@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ '/pics/favicon.svg' | relative_url }}">
 {% seo %}
 <meta name="google-site-verification" content="-lDppG75tnSsL-qtF1eBLBQWsv3IctR9_RKh65WTiuY">
-<meta name="theme-color" content="#f7f9fa">
+<meta name="theme-color" content="#101a20">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
 </head>
 <body>
 
-<header class="nav">
+<header class="nav nav--over">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="{{ '/pics/DecayCore_logo.svg' | relative_url }}" alt="" width="32" height="32">DecayCore</a>
@@ -119,6 +119,17 @@
   <a class="btn btn--primary" href="#download">Download DecayCore</a>
 </nav>
 
+<script>
+  /* The header wears the dark first view's colours only while that view is under it. */
+  (function () {
+    var nav = document.querySelector('.nav'), hero = document.querySelector('.dc-hero');
+    if (!nav || !hero || !('IntersectionObserver' in window)) return;
+    var h = nav.offsetHeight;
+    new IntersectionObserver(function (es) {
+      nav.classList.toggle('nav--over', es[es.length - 1].isIntersecting);
+    }, { rootMargin: '-' + h + 'px 0px 0px 0px' }).observe(hero);
+  })();
+</script>
 <script>
   /* Latest release version and per-platform download links: the build-time values stay if the GitHub API
      is unreachable or rate-limited. A link whose package the latest release does not have is hidden, so

@@ -84,7 +84,7 @@ Download the result ZIP or open the output folder shown on the results page. It 
 - **Roon:** tick Roon convolution ZIP in Output settings and load the `Roon_Convolution_...zip` from the export in Convolution.
 - **JRiver:** tick JRiver convolution folder and load the `.cfg` for your rate from the `JRiver` folder.
 - **Equalizer APO:** tick Equalizer APO file for a ready-made config, use the Convolution filter and leave enough preamp headroom.
-- **HQPlayer:** export with the Mono layout at the highest rate you play and load the left and right WAV files.
+- **HQPlayer:** tick HQPlayer convolution folder, export at the highest rate you play, and load the left and right WAV files from the `HQPlayer` folder.
 - **miniDSP:** tick miniDSP files, load each `.bin` into the FIR block and each `_PEQ.txt` into the PEQ bank of the same output.
 
 [Playback]({{ '/playback/' | relative_url }}) has step-by-step guides for every player.

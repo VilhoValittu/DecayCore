@@ -17,6 +17,8 @@ DecayCore focuses on peaks the measurements support correcting, broad tonal erro
 - **Split Phase** (formerly Mixed Phase) adds bounded excess-phase correction below a split frequency and stays minimum-phase above it.
 - **Linear Phase** prioritizes linear-phase behavior at the cost of latency.
 
+From version 1.5.4 on, Bounded Phase and Split Phase also end with [DecayTrim]({{ '/manual/#decaytrim' | relative_url }}), a short filter that makes bass notes stop sooner. [CounterBass]({{ '/manual/#counterbass' | relative_url }}) can add to it: each speaker then helps damp the other one's bass.
+
 ## What you need
 
 You need Left and Right measurements and a playback system that accepts convolution filters. Use the packaged application's guided measurement where supported: its RT60 decay data and harmonic curves give the correction measured information about lingering bass and boost risk, alongside the speaker response. Automatic mode can then handle the search. Compatible REW text or impulse-response imports remain an option when needed.

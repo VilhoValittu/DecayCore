@@ -15,7 +15,7 @@ Use the graphs to catch obvious problems, not to choose what sounds best. Start 
 
 DecayCore produces:
 
-1. Interactive dashboards in the UI (Left/Right analysis view).
+1. Interactive graphs in the UI for each channel.
 2. A ZIP package saved to `Documents/DecayCore/filters/<version>/` (safe fallback used if needed):
    - FIR WAV files (either `L_...wav` + `R_...wav` or a single `Stereo_...wav`, depending on layout)
    - Summary report (`Summary_<type>_<fs>Hz.txt`)
@@ -23,11 +23,11 @@ DecayCore produces:
 
 The ZIP focuses on filters, configurations, and summary data. Use the interactive result graphs in the application for visual inspection.
 
-## 2. Reading the dashboard (UI)
+## 2. Reading the graphs (UI)
 
-The result view groups the plots by purpose:
+The **Graphs** tab has one tab for each channel and two groups of views: **In the room** (Response, Phase & group delay, Decay heatmap, Waterfall, Quality) and **Filter alone** (Filter magnitude; Filter phase, delay & impulse). L/R overview shows both channels together. Bass Integration adds the subwoofer views.
 
-### 2.1 Magnitude and Alignment
+### 2.1 Response
 
 Shows:
 - Measured (thin neutral grey context line)
@@ -43,30 +43,29 @@ Read it like this:
 - With the Automatic **Full range** goal, the prediction also follows the target above the correction range, but only as broad 1/1-octave trends. Narrow deviations there are expected and are not corrected.
 - The prediction is arithmetic. To check it in the room, use **Measure with the filter** on the Measure page.
 
-### 2.2 Confidence
+### 2.2 Phase & group delay
 
-Shows measurement confidence on a 0–100% scale. Low confidence reduces correction authority and is a reason to inspect the measurement before increasing correction strength.
-
-### 2.3 Phase
-
-Shows wrapped phase of the predicted response.
-Use it mainly to see whether behavior looks smooth around crossover and correction limits.
-
-### 2.4 Group Delay
-
-Highlights delay structure over frequency.
+Shows the room's phase and group delay, measured and predicted with the filter. It needs the channel's own measurement as a WAV impulse response.
+- Each curve is timed from its own main peak and the filter's latency is removed, so a constant offset is not a difference made by the filter.
 - Broad LF structures often relate to room modes.
 - Sharp local spikes can indicate reflection-related behavior.
 
-### 2.5 Filter (dB)
+### 2.3 Decay heatmap and Waterfall
 
-This is the FIR gain curve after level-compensated plotting.
+Both show how the room's sound dies away at each frequency, measured and predicted with the filter. They are drawn only from measurements made with DecayCore 1.5.3 or later. Grey in the heatmap lies past the end of the measured data.
+
+### 2.4 Quality
+
+Shows the **Correction Confidence Map** and, when A-FDW data is available, **A-FDW effective bandwidth**. Low confidence reduces correction authority and is a reason to inspect the measurement before increasing correction strength.
+
+### 2.5 Filter magnitude
+
+This is the gain of the filter alone, as exported or with the headroom removed.
 Use it to confirm boost/cut aggressiveness and low-frequency policy behavior.
 
-### 2.6 A-FDW Effective BW (oct)
+### 2.6 Filter phase, delay & impulse
 
-Shows effective adaptive bandwidth when available.
-If unavailable, the panel displays "No A-FDW BW data (...)". This is expected in some modes.
+Shows the filter's own phase and group delay with its delay removed, its impulse near the main peak, and the impulse envelope in dB. Use the envelope to check pre-ringing and decay.
 
 ## 3. Reading `Summary_...txt`
 
@@ -94,8 +93,8 @@ Includes:
   - excursion protection seed -> final frequency when auto-tuned
   - winner-polish results for `phase_limit` and `mag_c_min`:
     - `Phase-limit winner polish: applied (X -> Y Hz, rank A -> B, tested [...] Hz)` when the post-search polish improved the winner
-    - `Phase-limit winner polish: not applied` when the original winner was already optimal
-    - `Mag-c-min winner polish: tested, no change (kept X Hz, tested [...] Hz)` when no improvement was found
+    - `Phase-limit winner polish: tested, no change (kept X Hz, tested [...] Hz)` when no improvement was found
+    - the same two forms for `Mag-c-min winner polish`
 
 ### 3.3 Guards and control blocks
 
@@ -104,6 +103,8 @@ Includes:
 - Temporal Decay Control (TDC) status and limits
 - A-FDW status and effective bandwidth stats
 - XO and phase clamp lines
+- `DECAYTRIM, BASS RINGING FILTER`: whether it was applied, from how many microphone positions, the predicted 63 Hz octave decay with and without it, its largest added gain and timing change, or the reason it was left out
+- `COUNTERBASS`, when it was switched on: the predicted 63 Hz octave decay of left, right and both without and with it, or the reason it was left out. Each channel's frequency-response and phase figures are its own filter without CounterBass
 
 ### 3.4 RT60 and matching blocks
 
@@ -123,7 +124,7 @@ Includes:
   - `BOOST/CUT DIAGNOSTICS`
   - `CLAMP DIAGNOSTICS`
   - `STAGE CHECKPOINTS`
-  - `AUTO-ALIGN`
+  - `L/R DIFFERENCE METRICS`
   - `ACOUSTIC EVENTS` (when detected)
 
 ## 4. Practical pass/fail checks
@@ -146,9 +147,9 @@ Use these first:
   - Reduce correction range in upper mids/highs
   - Increase smoothing / reduce aggressive slope behavior
 - Unstable imaging or odd timing:
-  - Check `AUTO-ALIGN` delay and gain difference
+  - Check the R-L arrival and coherent-sum loss in `L/R DIFFERENCE METRICS`
   - Re-verify measurement consistency
 
-The graphs are for diagnosis. They are not the final vote. Compare the filter with bypass at the same volume and trust what you hear.
+The graphs are for diagnosis. Compare the filter with bypass at the same volume and trust what you hear.
 
 If you want to measure with correction active, the sweep must be routed through your convolver. See [Results]({{ '/results/' | relative_url }}) for details.

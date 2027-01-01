@@ -70,7 +70,7 @@ the `.sha256` file next to the package, keep both in the same folder, then:
   shasum -a 256 -c DecayCore_<version>_macos_arm64.7z.sha256
   ```
 
-A mismatch means the file is corrupted or has been tampered with — delete it and
+A mismatch means the file is corrupted or has been tampered with. Delete it and
 download it again.
 
 The Linux installer also adds `xdg-utils`, which opens the local interface in

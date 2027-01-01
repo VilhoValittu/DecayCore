@@ -92,7 +92,7 @@ When a loaded measurement was not made with DecayCore, a yellow line in the side
 
 ## 3. Choose the operating mode
 
-Select the operating mode on **Setup**. Opening **Correction** or **IR Window & Decay Control** keeps the selected mode.
+Select the operating mode on **Setup**. Opening **Correction** or **IR Window & Decay** keeps the selected mode.
 
 All modes use the same DSP engine. The mode changes who chooses the settings and how tightly the interface constrains them.
 
@@ -125,7 +125,7 @@ Use it when the measurement is trustworthy across the band, ideally with a micro
 
 To see how the goals differ on one real measurement, open the [Automatic goal comparison](https://vilhovalittu.github.io/DecayCore/auto-mode-goals-demo/).
 
-Automatic mode manages most settings on Correction and IR Window & Decay Control. They are collapsed under **Show detailed settings** there. Fields the run sets itself are locked; fields that remain enabled are values the run keeps. Room dimensions (on Setup) and Hybrid IIR (in Output settings) stay editable in every mode. The final summary reports the effective values used, including any winner refinement.
+Automatic mode manages most settings on Correction and IR Window & Decay. They are collapsed under **Show detailed settings** there. Fields the run sets itself are locked; fields that remain enabled are values the run keeps. Room dimensions (on Setup) and Hybrid IIR (in Output settings) stay editable in every mode. The final summary reports the effective values used, including any winner refinement.
 
 ### Basic
 
@@ -235,17 +235,51 @@ Level matching establishes the reference between measurement and target. Each ch
 
 Temporal Decay Control (TDC) reduces supported low-frequency energy that decays too slowly. It is separate from ordinary magnitude matching. Use it only where measurement evidence indicates a decay problem, and keep strength and maximum reduction bounded.
 
+### DecayTrim
+
+From version 1.5.4 on, **Bounded Phase** and **Split Phase** filters end with DecayTrim, a short extra filter that makes bass notes stop sooner. It is built into the exported FIR, runs by itself and has no setting. It works at about 30–160 Hz and adds no latency.
+
+TDC decides how much to cut. DecayTrim comes after the finished correction and looks at what still rings in the measured impulse responses, then adjusts level and timing together. The average bass level stays the same. When the measurement verifies the time between the speakers, left and right are designed together, so that bass playing from both also stops sooner.
+
+What helps it:
+
+- Measure several listening positions with the guided measurement. The filter is then fitted to all of them at once, not to one microphone spot. Seven positions is the default; three is a good start when time is short.
+- Keep the whole session folder together. For a saved session the `position_01`, `position_02`… folders must stay beside `final`. If one is missing, only one response is used.
+
+It needs a WAV measurement or a guided one, because a text export has no impulse response. It is also left out with Bass Integration, Hybrid IIR and miniDSP files, with short FIRs, when the correction range does not cover 40–160 Hz, and when it would not shorten the ringing clearly or would break a safety limit. Both speakers get it or neither does.
+
+The results page notes when it was used. **DECAYTRIM, BASS RINGING FILTER** in the Summary gives the predicted decay with and without it, the number of microphone positions, or the reason it was left out.
+
+### CounterBass
+
+Both speakers make the room ring, so one can cancel part of the ringing the other leaves behind. With CounterBass each speaker also plays the other channel, quietly and below about 90 Hz. That sound starts 10 ms after the direct sound and is held 12 dB below the speaker's own correction filter, to keep the stereo image in place. The main filters are refitted to go with it.
+
+Tick **Let the other speaker help damp the bass** in **Output settings** before the run. It is off by default and available from version 1.5.4 on. It needs:
+
+- left and right measured with DecayCore in one session, at five or more microphone positions, with verified timing. Keep the `position_…` folders beside `final`
+- **Bounded Phase** or **Split Phase**. A run of all four filter types uses it for those two
+- a player that can send each channel to both speakers through its own filter: CamillaDSP, Equalizer APO, PipeWire, HLC, Roon or JRiver. HQPlayer and miniDSP cannot
+- Bass Integration and Hybrid IIR off.
+
+Use the exported configuration file. The `Support_…` WAV files beside the main filters belong to it, and the main filters are not meant to be used alone.
+
+How much it helps depends on the room, and is usually a few milliseconds. Compare by ear with a run without it. DecayCore leaves it out when it does not shorten the ringing or a safety limit is not met. **COUNTERBASS** in the Summary gives the predicted decay without and with it, or the reason.
+
+The decay table, the headroom and the left/right sum include CounterBass. The graphs of each speaker on the results page and in Compare FIRs show its own filter without it. To check the whole in the room, use **Measure both with the filter**.
+
 ### Adaptive Frequency-Domain Windowing
 
 Adaptive Frequency-Domain Windowing (A-FDW) changes analysis resolution with frequency and acoustic confidence. It helps the filter follow broad, repeatable behavior instead of narrow reflection detail.
 
 ### Phase correction
 
-Phase correction has its own card on **Correction**. Excess-phase strength controls how much supported phase error is corrected; only Mixed phase reads it. **Full phase correction up to** and **Phase correction faded out by** bound the correction band, and nothing is corrected above **Phase limit**. The group-delay gradient limit contains abrupt timing changes.
+Phase correction has its own card on **Correction**. Excess-phase strength controls how much supported phase error is corrected; only Split Phase reads it. **Full phase correction up to** and **Phase correction faded out by** bound the correction band, and nothing is corrected above **Phase limit**. The group-delay gradient limit contains abrupt timing changes.
 
 ### Hybrid IIR + FIR
 
-Hybrid IIR, in **Output settings**, can move supported narrow bass cuts into CamillaDSP peaking filters and let FIR handle the remaining broadband magnitude and phase correction. The exported CamillaDSP configuration must include both IIR and FIR stages; loading only the WAV omits the transferred cuts. Hybrid IIR can't be ticked while Output settings adds Equalizer APO, PipeWire, HLC, Roon or JRiver files, because those play the FIR alone. The miniDSP files carry the cuts in their PEQ filters. Ticking one of them unticks Hybrid IIR. While Hybrid IIR is on, the setup panel shows a **Hybrid IIR** chip.
+Hybrid IIR, in **Output settings**, moves the magnitude correction, boosts included, into CamillaDSP peaking filters. The FIR then corrects only phase and group delay, and DecayCore shortens it automatically to keep the delay low. Optional modal cuts add a little more attenuation where a room mode still rings. Subwoofer outputs keep their EQ in the FIR.
+
+Load the exported CamillaDSP configuration with both the peaking filters and the FIR stage. The WAV alone leaves the magnitude uncorrected. Hybrid IIR can't be ticked while Output settings adds Equalizer APO, PipeWire, HLC, Roon, JRiver or HQPlayer files, because those players use the FIR alone, or while miniDSP files are ticked, because they fit their own PEQ filters. Ticking one of them unticks Hybrid IIR. While Hybrid IIR is on, the setup panel shows a **Hybrid IIR** chip.
 
 ### Bass Integration
 
@@ -310,6 +344,7 @@ The result ZIP normally includes:
 - `Summary_...txt`
 - `Target_L_...txt` and `Target_R_...txt`: the target each channel was designed for, as REW-compatible text. An all-rates ZIP holds them once, at the selected sample rate
 - CamillaDSP configuration files
+- `Support_...wav` files when **CounterBass** is used; the configuration files load them together with the main filters
 - Sub FIR and crossover settings when Bass Integration is used
 - `Config_...cfg` and `bypass/Bypass_Config_...cfg` for the HLC convolver, when you tick **HLC convolver file** in Output settings
 - `MiniDSP/` with one `.bin` FIR file per output, the PEQ filters as `_PEQ.txt` biquad files and a short loading note, when you tick **miniDSP files (FIR .bin, PEQ .txt)** in Output settings
@@ -330,11 +365,11 @@ Tick **Roon convolution ZIP** in Output settings before the run. Load the `Roon_
 
 ### JRiver Media Center
 
-Tick **JRiver convolution folder** in Output settings. Copy the `JRiver` folder from the export and choose a `.cfg` in **Tools → Options → Audio → DSP Studio & Output Format → Convolution**. The files are named, for example, `DecayCore2.0_441.cfg`, so JRiver switches to the matching file when the playback rate changes. JRiver keeps a loaded filter until it restarts, so restart it after you replace the files.
+Tick **JRiver convolution folder** in Output settings. Copy the `JRiver` folder from the export and choose a `.cfg` in **Tools → Options → Audio → DSP Studio & Output Format → Convolution**. The files are named, for example, `DecayCore2.0_441.cfg`, so JRiver switches to the matching file when the playback rate changes. JRiver keeps a loaded filter until it restarts, so restart it after you replace the files. The folder is left out when the filters include subwoofer outputs.
 
 ### HQPlayer
 
-HQPlayer takes one filter per channel and scales it to the playback rate. Export with the Mono layout at the highest rate you play, then load the left and right WAV files in HQPlayer's convolution settings.
+Tick **HQPlayer convolution folder** in Output settings before the run and export at the highest rate you play. HQPlayer takes one filter per channel and scales it to the playback rate. Copy the `HQPlayer` folder from the export to the playback computer, then load `L_<rate>.wav` and `R_<rate>.wav` in **Convolution → Engine setup…**. The folder is left out when the filters include subwoofer outputs.
 
 ### Equalizer APO
 
@@ -349,7 +384,7 @@ miniDSP plugins don't load WAV files and run short FIR blocks next to a PEQ bank
 - **miniDSP PEQ filters / output** sets the budget, 10 by default to match the 2x4 HD. It sits under the miniDSP choice in Output settings and shows while that box is ticked.
 - Below 65,536 taps the PEQ is fitted on a 65,536-tap design grid, so a short FIR doesn't limit the EQ resolution.
 - The FIR carries the attenuation the largest boost needs, so the FIR and PEQ together don't clip.
-- Equalizer APO, PipeWire, HLC, Roon and JRiver files are unavailable, because they would play the FIR without any EQ. The CamillaDSP file carries the same PEQ.
+- Equalizer APO, PipeWire, HLC, Roon, JRiver and HQPlayer files are unavailable, because they would play the FIR without any EQ. The CamillaDSP file carries the same PEQ.
 - Subwoofer outputs keep their EQ in the FIR.
 
 Set the sample rate to the fixed rate your plugin runs at, for example 96 kHz on the 2x4 HD. The four outputs of a 2x4 HD or Flex share 4,096 FIR taps, so DecayCore shortens a longer tap setting for the run: 2,042 taps per output for left and right, 1,362 with one subwoofer, 1,024 with two. Your saved tap setting stays as it is. Output settings, Setup and START show the limit. Load each `.bin` from the `MiniDSP` folder into the FIR block of the matching output, and each `_PEQ.txt` into the PEQ bank of the same output with the plugin's advanced biquad import. Without the PEQ files the correction has no EQ at all. With subwoofers, set the crossover, delay, gain and polarity in the plugin's own blocks, using the values in the CamillaDSP file. Choose Split Phase or Bounded Phase: Minimum Phase and Linear Phase have no phase correction for the FIR to do.
@@ -373,7 +408,7 @@ The **Measure with the filter** card on the **Measure** page measures the room a
 1. Keep the microphone where it was for the measurement the filter was made from, and load the same microphone calibration file in step 1. Without it, the microphone's own error shows up as a difference from the prediction, and DecayCore asks before it measures.
 2. Set the Measure page to 48000 Hz. Only 48 kHz filters can be measured.
 3. Under **Choose filter**, keep **Last run** or pick a saved 48 kHz filter ZIP from the filters folder. Multi-rate and older exports are listed when they contain 48 kHz filters.
-4. Press **Measure left with the filter** or **Measure right with the filter**. DecayCore measures the speaker three times and averages the takes.
+4. Press **Measure left with the filter** or **Measure right with the filter**. DecayCore measures the speaker three times and averages the takes. From version 1.5.4 on, **Measure both with the filter** plays both speakers at once and shows how they add up in the bass. A filter with CounterBass can be measured only this way, because each channel plays from both speakers.
 
 A filter's headroom would lower the sweep but not the noise in the room, so DecayCore gives it back in the playback. This stops where a frequency would play 3 dB louder than without the filter.
 
@@ -409,7 +444,7 @@ Lower the upper correction limit, choose a gentler target, increase smoothing, o
 
 ### Bass still rings
 
-Confirm that the measurement is reliable and TDC is active where needed. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
+Confirm that the measurement is reliable and TDC is active where needed. Check **DECAYTRIM, BASS RINGING FILTER** in the Summary: if it was not applied, the reason is there. Measuring several positions gives it more to work with. With five or more positions you can also try **CounterBass**. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
 
 ### Stereo image is unstable
 

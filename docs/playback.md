@@ -41,7 +41,8 @@ DecayCore makes the filters; your player runs them. Tick the files for your play
 - **Match the sample rate.** A filter is designed for the rate you export. Export every rate your player switches between, or the one rate your DSP runs at.
 - **Start quietly.** Load the filters with the volume down, then bring it up on music you know well.
 - **Compare with bypass at the same volume.** The export holds bypass filters that match the level and timing of the correction, so the comparison is fair.
-- **Hybrid IIR needs CamillaDSP.** Only the CamillaDSP configuration carries the Hybrid IIR cuts. Equalizer APO, PipeWire, HLC, Roon and JRiver play the FIR alone, so Hybrid IIR can't be ticked while their files are. The miniDSP files fit their own PEQ filters instead.
-- **Subwoofers need CamillaDSP or miniDSP.** Filters with subwoofer outputs leave out the Roon ZIP. CamillaDSP gets the subwoofer FIR and crossover settings; on a miniDSP you set the subwoofer blocks by hand.
+- **Hybrid IIR needs CamillaDSP.** Only the CamillaDSP configuration carries the Hybrid IIR peaking filters, which hold the EQ. Equalizer APO, PipeWire, HLC, Roon, JRiver and HQPlayer play the FIR alone, so Hybrid IIR can't be ticked while their files are. The miniDSP files fit their own PEQ filters instead.
+- **CounterBass needs the exported configuration.** With [CounterBass]({{ '/manual/#counterbass' | relative_url }}), each channel plays from both speakers, so load the configuration file and not the main WAV filters alone. HQPlayer and miniDSP cannot play it.
+- **Subwoofers need CamillaDSP or miniDSP.** Filters with subwoofer outputs leave out the Roon ZIP and the JRiver and HQPlayer folders. CamillaDSP gets the subwoofer FIR and crossover settings; on a miniDSP you set the subwoofer blocks by hand.
 
 The full list of exported files is in the [User Manual]({{ '/manual/#8-export-and-deploy' | relative_url }}). [Results]({{ '/results/' | relative_url }}) explains how to judge the filters once they play.

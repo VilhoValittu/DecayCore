@@ -11,6 +11,38 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.4_beta7] - 1-1-2027
+
+This is a beta. Earlier Automatic results are rebuilt.
+
+### DecayTrim: bass stops ringing sooner
+
+Bounded Phase and Split Phase filters end with a short extra filter that shortens what still rings in the bass. It is automatic, adds no latency and keeps the average bass level. It needs a measurement with an impulse response, and is left out if it would not help.
+
+### CounterBass: the other speaker helps damp the bass
+
+With **Let the other speaker help damp the bass** in Output settings, each speaker also plays the other channel quietly below about 90 Hz, to cancel part of the ringing. It is off by default, and how much it helps depends on the room.
+
+- Measure left and right with DecayCore in one session, at five or more microphone positions.
+- Use Bounded Phase or Split Phase, without Bass Integration or Hybrid IIR.
+- Use the exported configuration file for CamillaDSP, Equalizer APO, PipeWire, HLC, Roon or JRiver. HQPlayer and miniDSP cannot play it.
+
+### Measure both speakers with the filter
+
+**Measure both with the filter** plays left and right at once, so you see how they add up in the bass. Measure with the filter also reads Linear Phase filters correctly and uses your microphone calibration in every comparison.
+
+### See where the microphone goes
+
+The guided measurement shows each microphone position in a picture and tells you how far to move, in centimetres or inches. Seven positions is the new default; choose fewer repeats when time is short.
+
+### Steadier bass alignment and cleaner band edge
+
+Bass Integration avoids alignments that small timing changes would spoil. The correction also ends cleanly at the top of its range, without a small step in level and timing.
+
+### A more consistent window
+
+In DecayCore's own window, pages share one look and START stays in one place. Longer help opens from the info buttons. Saved graph pictures show every panel whole.
+
 ## [1.5.3] - 28-12-2026
 
 ### DecayCore in its own window

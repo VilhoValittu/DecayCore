@@ -66,7 +66,7 @@ $$
 C(f)=\frac{1}{1+\exp\left(1.5(\Delta GD(f)-\theta(f))\right)}.
 $$
 
-Here $$\theta(f)$$ is not a fixed constant: it is a frequency-local threshold curve derived per octave band from the 70th percentile of $$\Delta GD$$, clamped to the range $$[2.5, 8.0]$$ ms (the floor of 2.5 ms applies where local deviation is small).
+Here $$\theta(f)$$ is a frequency-local threshold curve derived per octave band from the 70th percentile of $$\Delta GD$$, clamped to the range $$[2.5, 8.0]$$ ms (the floor of 2.5 ms applies where local deviation is small).
 
 Reflection/resonance nodes are detected as peaks of $$\Delta GD$$ and later reused by TDC.
 
@@ -153,10 +153,27 @@ $$
 
 Optional TDC slope limiting constrains $$D(f)$$ in dB/oct to avoid narrow stacked notches.
 
+### 6.1 DecayTrim and CounterBass
+Bounded Phase (Asymmetric) and Split Phase (Mixed) add one short causal FIR $$w$$ per speaker after synthesis (DecayTrim). With $$h_p$$ the impulse response of microphone position $$p$$ after the finished correction, and $$d$$ the shared goal (the corrected level averaged over the positions, smoothed to half an octave, minimum phase, natural sub/main timing), it solves in the 30-160 Hz band
+
+$$
+\min_w \sum_p \lVert h_p * w-d\rVert_{\mathrm{late}}^2+\lambda\,\lVert w-\delta\rVert^2 .
+$$
+
+The norm gives the most weight to what is left after the first 50 ms. The second term keeps the filter close to doing nothing; $$\lambda$$ is raised until the gain, group-delay, pre-ringing, and decay limits hold. Otherwise the stage is left out. When the time between the speakers is verified, $$w_L$$ and $$w_R$$ are solved together and the sum of the two responses gets a term of its own.
+
+CounterBass, when switched on, adds a support filter per speaker. With $$h_{L,p}$$ and $$h_{R,p}$$ the two speakers' responses, the left channel is then heard as
+
+$$
+h_{L,p} * w_L + h_{R,p} * s_{L\to R},
+$$
+
+and the right channel likewise. The support filters $$s$$ are limited to below about 90 Hz, start 10 ms after the direct sound, and stay 12 dB below the speaker's correction filter.
+
 ## 7. Phase modeling and guards
 
 ### 7.1 Theoretical phase baseline
-Theoretical phase $$\phi_{theo}(f)$$ is built from the configured XO analog models (Butterworth or Linkwitz-Riley) and the HPF. The FIR baseline of Asymmetric and Mixed inverts the crossovers; Linear Phase uses no phase model (below). An HPF inside a Linear Phase FIR is linear-phase with it. In the other filter types the HPF stays minimum-phase: its minimum phase, computed from the applied magnitude, is expected in the measurement-plus-correction sum so it is not mistaken for excess phase, and an HPF run as an external IIR is left out of the model.
+Theoretical phase $$\phi_{theo}(f)$$ is built from the configured XO analog models (Butterworth or Linkwitz-Riley) and the HPF. Only the Asymmetric FIR uses the crossover model and inverts the crossovers; Mixed and Minimum leave crossover phase alone, and Linear Phase uses no phase model (below). An HPF inside a Linear Phase FIR is linear-phase with it. In the other filter types the HPF stays minimum-phase: its minimum phase, computed from the applied magnitude, is expected in the measurement-plus-correction sum so it is not mistaken for excess phase, and an HPF run as an external IIR is left out of the model.
 
 ### 7.2 Excess phase correction
 

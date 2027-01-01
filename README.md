@@ -24,7 +24,7 @@ DecayCore helps you measure what is happening and build FIR correction filters f
 | --- | --- |
 | **Measure** | Guided sweeps with RT60 and harmonic distortion in the packaged release, or REW text exports and impulse-response WAV files. Measure the room again through the finished filter and compare it with the prediction |
 | **Correct** | Bounded, Split, Minimum and Linear Phase FIR. Automatic, Basic and Advanced modes. Bass correction by default; the Automatic goal Full range adds a gentle 1/1-octave correction above the bass |
-| **Protect** | Cuts first, limited boost only where the measurement supports it, guarded deep nulls, Temporal Decay Control for lingering bass |
+| **Protect** | Cuts first, limited boost only where the measurement supports it, guarded deep nulls, Temporal Decay Control for lingering bass, and DecayTrim, a short filter fitted to every measured position that makes bass stop ringing sooner. With CounterBass, each speaker also helps damp the other one's bass |
 | **Export** | WAV impulse responses for CamillaDSP, Roon, Equalizer APO and other convolvers. miniDSP: phase FIR plus PEQ biquads |
 
 ## Correction with restraint
@@ -58,7 +58,7 @@ See the [Installation guide](https://vilhovalittu.github.io/DecayCore/installati
 | | |
 | --- | --- |
 | ![Measure tab: configure capture devices and run guided room measurements](docs/pics/ui_2.png)<br>**Measure** | ![Target tab: shape the target curve, leveling and gain behavior](docs/pics/ui_4.png)<br>**Target** |
-| ![Advanced tab: refine correction shaping, bass protection and confidence controls](docs/pics/ui_5.png)<br>**Advanced** | ![IR Window & Decay Control tab: control export windowing and temporal processing](docs/pics/ui_6.png)<br>**IR Window & Decay Control** |
+| ![Correction tab: correction limits, phase correction, bass protection and expert settings](docs/pics/ui_5.png)<br>**Correction** | ![IR Window & Decay tab: control export windowing and temporal processing](docs/pics/ui_6.png)<br>**IR Window & Decay** |
 
 <details>
 <summary>More screenshots: Setup and XO</summary>

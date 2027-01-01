@@ -21,7 +21,8 @@ With the matrix processor on, load the same files in the **Process** field of th
 
 ## Check before listening
 
-- Check the channel assignment. Getting Left and Right the right way round is still one of hi-fi's more cost-effective adjustments.
+- Check that Left and Right go to the right channels.
+- [CounterBass]({{ '/manual/#counterbass' | relative_url }}) can't be used with the HQPlayer folder, because HQPlayer takes one filter per channel.
 - Hybrid IIR can't be ticked while the HQPlayer folder is, because HQPlayer plays the FIR alone.
 - Filters with subwoofer outputs leave out the HQPlayer folder. Use [CamillaDSP]({{ '/playback/camilladsp/' | relative_url }}) for those.
 - Start quietly and compare with convolution off at the same volume.

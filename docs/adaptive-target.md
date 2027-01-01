@@ -17,7 +17,7 @@ In AUTO mode, DecayCore can determine the target curve in three ways:
 
 - **Adaptive: derive target from room acoustics** (default): scores built-in curves to choose a base, then adjusts it using broad, stereo-consistent bass evidence.
 - **Auto: search best built-in**: evaluates multiple built-in target curves in parallel and picks the best-ranked match.
-- **Use selected target curve from Target page**: uses the target curve manually selected in the Target tab and disables automatic target search.
+- **Use selected target curve from Target page**: uses the target curve manually selected on the Target page and disables automatic target search.
 
 Best-ranked means the closest fit to your measurement, not the sound you will prefer. If the result sounds off, try another target and listen again.
 
@@ -51,7 +51,7 @@ DecayCore's built-in measurement is the recommended source: it analyses the reco
 
 Ordinary REW frequency-response text exports do not carry recorded decay. A suitable imported impulse-response WAV can supply RT60 through analysis of its decay, though it does not include the separate harmonic curves from a DecayCore session. If reliable RT60 remains unavailable, the target can still reduce an overly strong broad bass shelf, but it will not add bass lift.
 
-**If you are using external measurements and RT60 data is not available, switching to the `Auto: search best built-in` strategy is generally the safer choice.** The built-in curve search evaluates how well different targets match the measured room and picks the best-ranked result regardless of RT60 data.
+If you are using external measurements and RT60 data is not available, the `Auto: search best built-in` strategy is generally the safer choice. The built-in curve search evaluates how well different targets match the measured room and picks the best-ranked result regardless of RT60 data.
 
 ## Related pages
 

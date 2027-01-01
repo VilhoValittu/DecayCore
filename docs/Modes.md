@@ -19,7 +19,7 @@ DecayCore has three operating modes:
 
 The DSP engine is shared across all three. What changes is how much the program searches for you, which defaults are applied, and whether policy clamps are enforced at runtime.
 
-Across all modes, the correction philosophy stays the same: cuts are the main tool, while boost remains tightly bounded and safety-sensitive.
+Across all modes, the correction philosophy stays the same: cuts do most of the work, and boost is tightly limited.
 
 ## How modes are applied
 
@@ -37,7 +37,7 @@ Goal: let DecayCore search for a good preset automatically.
 
 - Runs automatic preset search before final export, ranked for the selected goal.
 - Can auto-select the target curve, or respect the selected target if `auto_target_mode=selected`.
-- Reuses cache hits when the same measurements and relevant settings are seen again.
+- Reuses the finished result when the same measurements and relevant settings are seen again.
 - Uses the current UI values as the search baseline and constraints, then reports the winning preset.
 
 ### Target selection strategy (auto_target_mode)
@@ -46,7 +46,7 @@ In AUTO mode, three target strategies are available from the Setup tab:
 
 - **Adaptive: derive target from room acoustics** (default): scores built-in curves to select a base, then moves it within -3 to +1 dB using broad, stereo-consistent evidence: a bass shelf below 500 Hz sets the bass amount, and a broadband tilt around 1 kHz (at most ±0.3 dB/oct, from the 500 Hz-10 kHz slope) follows half of the room's slope. It reduces adaptation when channels disagree and permits bass lift only with reliable stereo RT60 evidence. An uncertain base choice falls back to Harman6; Speech and Cinema are never a base. It skips the full multi-curve candidate search.
 - **Auto: search best built-in**: evaluates multiple built-in target curves in parallel and picks the best-ranked match. Use it when the measurement source is unknown or external.
-- **Use selected target curve from Target page**: uses the target curve manually selected in the Target tab. Disables automatic target search.
+- **Use selected target curve from Target page**: uses the target curve manually selected on the Target page. Disables automatic target search.
 
 When `auto_goal` is set to "Prefer bass", the mode is locked to `selected`.
 
@@ -89,7 +89,7 @@ The correction is applied only in AUTO. In BASIC and ADVANCED a saved `full-rang
 - Bass-first AI: ON (`max 200 Hz`)
 - Stereo link: ON by default
 - Excursion protection: ON
-- Low-bass cut: ON, `40 Hz`
+- Low-bass cut: OFF (`40 Hz` stored). AUTO always keeps it off.
 
 Notes:
 - Fresh config files start with `Asymmetric` (shown as Bounded Phase) as the default filter type before any mode-defaults button is applied.
@@ -104,10 +104,10 @@ Goal: predictable manual results with hard guard rails.
 - `lvl_mode` is forced to `Auto` in pipeline/runtime.
 - `stereo_link` is forced ON.
 - `enable_tdc` is forced ON.
-- `enable_afdw` is forced ON.
 - `low_bass_cut_enable` is forced ON.
-- `ir_export_window_mode` is forced to `auto`.
-- Critical System Health issues block the run in BASIC.
+- `unsafe_raw_dsp` is forced OFF.
+- `ir_export_window_mode` is forced to `auto`, except that Bounded Phase always uses `rew_asym`.
+- Critical System Health issues block the run, as they do in AUTO.
 
 ### BASIC defaults
 
@@ -122,6 +122,7 @@ Goal: predictable manual results with hard guard rails.
 - Slope limits (global/boost/cut): `12 / 6 / 24 dB/oct`
 - DF smoothing: ON
 - TDC: ON (`50%`, max reduction `9 dB`, slope `6 dB/oct`)
+- A-FDW: ON
 - Bass-first AI: ON (`max 180 Hz`)
 - Leveling: `Auto + Median`, window `500-2000 Hz`
 - Excursion protection: ON
@@ -143,8 +144,8 @@ Goal: predictable manual results with hard guard rails.
 - `tdc_slope_db_per_oct`: `0.0..12.0`
 - `mixed_split_freq`: `100.0..200.0 Hz`
 - `low_bass_cut_hz`: `20.0..100.0 Hz`
-- Forced booleans: `enable_tdc=True`, `enable_afdw=True`, `low_bass_cut_enable=True`, `stereo_link=True`
-- Forced mode: `ir_export_window_mode='auto'`
+- Forced booleans: `enable_tdc=True`, `low_bass_cut_enable=True`, `stereo_link=True`, `unsafe_raw_dsp=False`
+- Forced mode: `ir_export_window_mode='auto'` (Bounded Phase: `rew_asym`)
 
 ## ADVANCED
 
@@ -153,7 +154,7 @@ Goal: manual expert workflow with fewer policy constraints.
 ### ADVANCED policy behavior
 
 - No BASIC-style mode clamps are applied by policy.
-- Critical System Health issues are warned, but not blocked by mode policy.
+- Most critical System Health issues warn without blocking the run. Issues that make a run impossible block it in every mode.
 - Advanced-only controls remain available.
 
 ### ADVANCED defaults
@@ -174,7 +175,7 @@ Goal: manual expert workflow with fewer policy constraints.
 - Leveling: `Auto + Median`, window `200-3000 Hz`
 - Stereo link: ON by default
 - Excursion protection: ON
-- Low-bass cut: ON, `40 Hz`
+- Low-bass cut: OFF (`40 Hz` stored)
 - IR windowing mode: `auto`
 
 ## Additional runtime notes
@@ -182,7 +183,7 @@ Goal: manual expert workflow with fewer policy constraints.
 - **Regularization** has no control in the user interface. The run uses the saved value, and **Apply mode defaults** sets it to the mode's value above.
 - Auto-align is always forced ON by pipeline policy.
 - The DSP runtime caps max boost at `12.0 dB` in all modes. Automatic search also uses an `8.0 dB` candidate-evaluation cap and may choose a lower effective limit.
-- In the UI, IR windowing choices are limited to `auto` and `rew_asym`; `rew_asym` is available only when allowed by filter type and mode rules.
+- In the UI, IR windowing choices are limited to `auto` and `rew_asym`; `rew_asym` is available only when allowed by filter type and mode rules. Bounded Phase always runs with `rew_asym`, whatever the setting says.
 
 ## Implementation reference
 

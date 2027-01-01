@@ -15,7 +15,7 @@ Yes. The name changed from CamillaFIR to DecayCore to avoid confusion with Camil
 
 ## Does DecayCore work only with CamillaDSP?
 
-No. CamillaDSP is one option. DecayCore also writes ready-made files for Roon, JRiver Media Center, Equalizer APO, PipeWire and the HLC convolver, and FIR and PEQ files for miniDSP plugins such as the 2x4 HD. HQPlayer and other convolvers take the WAV filters directly. [Playback]({{ '/playback/' | relative_url }}) has a loading guide for each.
+No. CamillaDSP is one option. DecayCore also writes ready-made files for Roon, JRiver Media Center, HQPlayer, Equalizer APO, PipeWire and the HLC convolver, and FIR and PEQ files for miniDSP plugins such as the 2x4 HD. Other convolvers take the WAV filters directly. [Playback]({{ '/playback/' | relative_url }}) has a loading guide for each.
 
 ## Is DecayCore mainly a boost tool?
 
@@ -31,7 +31,7 @@ By default, yes: the correction range covers the bass, where the room does most 
 
 ## Can I check the filter in the room?
 
-Yes. **Measure with the filter** on the Measure page plays the sweep through a 48 kHz filter in software, measures the left or right speaker again and compares the result with the prediction, including phase and group delay. Nothing has to be loaded into a player. Your player's crossovers, subwoofer routing and gains are not included; route the sweep through your convolver to check those. The [Results guide]({{ '/results/#measured-with-the-filter' | relative_url }}) shows an example.
+Yes. **Measure with the filter** on the Measure page plays the sweep through a 48 kHz filter in software, measures the left or right speaker again, or both at once from version 1.5.4, and compares the result with the prediction, including phase and group delay. Nothing has to be loaded into a player. Your player's crossovers, subwoofer routing and gains are not included; route the sweep through your convolver to check those. The [Results guide]({{ '/results/#measured-with-the-filter' | relative_url }}) shows an example.
 
 ## Does DecayCore include measurement?
 
@@ -51,7 +51,7 @@ Download DecayCore from the official GitHub releases page:
 
 The packaged release also includes guided measurement and Automatic mode.
 
-## DecayCore behaves strangely — what should I try first?
+## DecayCore behaves strangely. What should I try first?
 
 Open **About DecayCore → Maintenance**. Use **Clear automatic-mode caches** for unexpected Automatic results or **Reset settings to defaults** for a damaged configuration. Neither action removes measurements, target presets, or exported filters.
 

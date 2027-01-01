@@ -1,6 +1,6 @@
 ---
 title: DecayCore Configuration and Data Paths
-description: Locate DecayCore configuration, automatic-mode caches, optimization journals, measurement files, logs, and exports on each supported platform.
+description: Locate DecayCore configuration, automatic-mode caches, measurement files, logs, and exports on each supported platform.
 hide_page_heading: true
 permalink: /manual/paths/
 ---
@@ -11,7 +11,7 @@ permalink: /manual/paths/
 
 Use **About DecayCore → Maintenance** for normal cache or settings recovery. The paths below are for manual inspection, migration, and startup recovery when the application cannot open.
 
-DecayCore stores configuration files, Automatic-mode journals and caches, measurements, and exports in platform-specific user directories.
+DecayCore keeps its settings and Automatic-mode caches in platform-specific user directories. Measurements, exported filters and logs go to `Documents/DecayCore`, where they are easier to find.
 
 ## Main configuration file
 
@@ -39,9 +39,9 @@ $XDG_CONFIG_HOME/DecayCore/config.json
 
 **Example:** `C:\Users\username\AppData\Roaming\DecayCore\config.json`
 
-## Data directory (measurements, filters, Optuna database)
+## Data directory (caches, target presets, calibration files)
 
-The data directory contains measurement files, exported filters, and Optuna optimization journals.
+The data directory contains the Automatic-mode caches, your saved target presets (`target_presets/`) and microphone calibration files (`mic_calibration/`). Measurements and logs are saved here only when the Documents folder cannot be written. On Windows and macOS it is the same directory as the configuration directory.
 
 ### Linux / Unix-like systems (XDG-compliant)
 ```
@@ -65,76 +65,37 @@ $XDG_DATA_HOME/DecayCore/
 
 **Example:** `C:\Users\username\AppData\Roaming\DecayCore\`
 
-## Optuna optimization database
+## Automatic-mode caches
 
-When using automatic mode, DecayCore uses Optuna to optimize filter parameters across trials. Optimization data is stored in journal files (SQLite databases) within the data directory.
+| File | Contents |
+|---|---|
+| `decaycore_auto_mode_cache_<compat>.json` | Results of completed automatic runs. `<compat>` is the compatibility version of the search, for example `am157`. |
+| `auto_mode_filter_priors.json` | Filter priors saved from earlier winners. |
 
-### File naming
+A run with the same measurements and settings as a completed one takes its result from the cache instead of searching again.
 
-Optuna journal filenames follow the pattern:
-```
-decaycore_optuna_[FILTER_TYPE]_[MEASUREMENT_ID]_[VERSION].log
-```
-
-**Parameters:**
-- `[FILTER_TYPE]`: `asymmetric`, `linear`, `minimum`, or `mixed`
-- `[MEASUREMENT_ID]`: Measurement identity or `nomeasurement` if no measurement is active
-- `[VERSION]`: Program compatibility version (e.g., `v1_2_0`), omitted if current version
-
-**Examples:**
-- `decaycore_optuna_mixed_nomeasurement.log`: Mixed filter, no measurement context
-- `decaycore_optuna_asymmetric_headphone_micdistance1cm.log`: Asymmetric filter, specific measurement
-- `decaycore_optuna_linear_nomeasurement_v1_0_0.log`: Historical version-tagged database
-
-### Target curve optimization
-
-When running automatic mode with a specific target curve selected:
-```
-decaycore_optuna_target_[FILTER_TYPE]_[MEASUREMENT_ID]_[VERSION].log
-```
-
-**Example:**
-- `decaycore_optuna_target_asymmetric_headphone.log`: Target curve optimization for asymmetric filters
-
-### Path examples
-
-#### Linux
-```
-~/.local/share/DecayCore/decaycore_optuna_mixed_nomeasurement.log
-~/.local/share/DecayCore/decaycore_optuna_target_asymmetric_headphone.log
-```
-
-#### macOS
-```
-~/Library/Application Support/DecayCore/decaycore_optuna_mixed_nomeasurement.log
-~/Library/Application Support/DecayCore/decaycore_optuna_target_asymmetric_headphone.log
-```
-
-#### Windows
-```
-%APPDATA%\DecayCore\decaycore_optuna_mixed_nomeasurement.log
-%APPDATA%\DecayCore\decaycore_optuna_target_asymmetric_headphone.log
-```
+The search history itself stays in memory and is gone when the run ends. Files named `decaycore_optuna_...` are left over from older versions, which saved the history to disk. DecayCore no longer reads them, and you can delete them.
 
 ## Resetting caches and configuration (troubleshooting)
 
 If DecayCore behaves strangely, for example automatic mode returns unexpected
-results, reuses stale optimization data, or the app fails to start cleanly after
+results, reuses a stale result, or the app fails to start cleanly after
 a settings change, start by deleting the automatic-mode disk caches and
-`config.json`. DecayCore regenerates these files on the next run, so removing
-them only forces a fresh recomputation.
+`config.json`. DecayCore creates these files again when needed. Removing the
+caches only forces a fresh search; removing `config.json` resets your settings to
+defaults.
 
 What to remove:
 
-- **Optuna journals:** `decaycore*optuna*.log` (and any `.log.lock` files)
 - **Auto-mode result cache:** `decaycore_auto_mode_cache_*.json`
 - **Filter priors:** `auto_mode_filter_priors.json`
 - **Main config:** `config.json`
+- **Search history from older versions:** `decaycore*optuna*`
 
-from the data directory (and any leftover `~/.camillafir/` directory from an old
-version), as listed in
-the tables above. Your saved measurements, target presets and exported filters
-under `Documents/DecayCore/` are not affected.
+`config.json` is in the configuration directory and the others are in the data
+directory. An old version may also have left a `~/.camillafir/` directory. Your target presets,
+and the measurements and exported filters under `Documents/DecayCore/`, are not
+affected.
 
 ### In-app reset
 
@@ -144,7 +105,7 @@ can clear the caches without losing your settings:
 
 | Action | Removes | Keeps |
 |---|---|---|
-| Clear automatic-mode caches | Optuna journals, auto-mode result cache, filter priors | `config.json`, target presets |
+| Clear automatic-mode caches | Auto-mode result cache, filter priors, search history left by older versions | `config.json`, target presets |
 | Reset settings to defaults | `config.json` (page reloads with factory defaults) | automatic-mode caches, target presets |
 
 Both ask for confirmation and list what will be removed. Neither is available
@@ -156,7 +117,7 @@ directory.
 
 The repository ships ready-made cleanup scripts under
 [`config_delete/`](https://github.com/VilhoValittu/DecayCore/tree/main/config_delete)
-that locate and remove exactly these files for you. Run the one for your OS:
+that locate and remove these files for you. Run the one for your OS:
 
 | OS      | Script                                |
 |---------|---------------------------------------|
@@ -170,9 +131,8 @@ shell scripts also accept `--dry-run` to preview without deleting, and
 
 ## Data from older versions
 
-Settings, caches and search histories written by older versions are not migrated.
-Settings that cannot be read fall back to defaults, and caches and search
-histories are rebuilt on demand. The old `~/.camillafir/` directory is no longer
+Caches written by older versions are not migrated; they are rebuilt on demand.
+Settings that cannot be read fall back to defaults. The old `~/.camillafir/` directory is no longer
 read; delete it manually, or with the helper scripts, once you no longer need it.
 
 ## Summary table
@@ -180,7 +140,7 @@ read; delete it manually, or with the helper scripts, once you no longer need it
 | Component | Linux | macOS | Windows |
 |-----------|-------|-------|---------|
 | **Config** | `~/.config/DecayCore/config.json` | `~/Library/Application Support/DecayCore/config.json` | `%APPDATA%\DecayCore\config.json` |
-| **Data/Optuna** | `~/.local/share/DecayCore/` | `~/Library/Application Support/DecayCore/` | `%APPDATA%\DecayCore\` |
+| **Caches, target presets** | `~/.local/share/DecayCore/` | `~/Library/Application Support/DecayCore/` | `%APPDATA%\DecayCore\` |
 | **Old, unused** | `~/.camillafir/` | `~/.camillafir/` | `~/.camillafir/` |
 | **Measurements** | `~/Documents/DecayCore/measurement/` | `~/Documents/DecayCore/measurement/` | `%USERPROFILE%\Documents\DecayCore\measurement\` |
 | **Filters** | `~/Documents/DecayCore/filters/` | `~/Documents/DecayCore/filters/` | `%USERPROFILE%\Documents\DecayCore\filters\` |
@@ -197,7 +157,7 @@ To locate these directories on your system:
 # Config
 cat ~/.config/DecayCore/config.json
 
-# Data/Optuna
+# Automatic-mode caches
 ls ~/.local/share/DecayCore/
 
 # Measurements
@@ -209,7 +169,7 @@ ls ~/Documents/DecayCore/measurement/
 # Config
 cat ~/Library/Application\ Support/DecayCore/config.json
 
-# Data/Optuna
+# Automatic-mode caches
 ls ~/Library/Application\ Support/DecayCore/
 
 # Measurements
@@ -221,7 +181,7 @@ ls ~/Documents/DecayCore/measurement/
 # Config
 type "$env:APPDATA\DecayCore\config.json"
 
-# Data/Optuna
+# Automatic-mode caches
 dir "$env:APPDATA\DecayCore\"
 
 # Measurements
@@ -229,5 +189,5 @@ dir "$env:USERPROFILE\Documents\DecayCore\measurement\"
 ```
 
 Or open File Explorer and navigate to:
-- **Config/Data:** `%APPDATA%\DecayCore\`
+- **Config and caches:** `%APPDATA%\DecayCore\`
 - **Measurements:** `%USERPROFILE%\Documents\DecayCore\measurement\`

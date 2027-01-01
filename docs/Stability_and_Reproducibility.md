@@ -9,7 +9,7 @@ permalink: /how-it-works/stability/
 
 ## In brief
 
-Repeatable results require identical measurements, settings, application behavior, and comparison context. DecayCore combines deterministic processing, bounded correction, versioned compatibility, and exported diagnostics to make differences inspectable.
+Repeatable results require identical measurements, settings, application behavior, and comparison context. DecayCore processes the same input the same way every time, limits the correction, tracks compatibility by version, and exports diagnostics that help explain why two runs differ.
 
 The limits reduce the chance that a small measurement or setting change produces a large filter change.
 
@@ -23,9 +23,8 @@ Given the same:
 
 DecayCore produces repeatable outputs.
 
-The pipeline keeps its behavior deterministic for fixed inputs and settings.
-Automatic mode may use seeded Optuna-backed search, but the seed is derived deterministically from the measurement/signature context so identical runs remain reproducible.
-Cache reuse in automatic-mode target and preset search does not change this. Nothing an earlier run saved steers a new search: there is no warm start from earlier winners or journals, and the seed leaves out measurement metadata. An exact repeat with the same signature returns the stored result instead of searching again.
+Automatic mode uses DecayCore's own seeded search. The seed is derived from the measurements and the settings signature, so identical runs give identical results.
+Cache reuse in automatic-mode target and preset search does not change this. Nothing an earlier run saved steers a new search: there is no warm start from earlier winners, the search history is not saved to disk, and the seed leaves out measurement metadata. An exact repeat with the same signature returns the stored result instead of searching again.
 
 ## 2) Input robustness: TXT and WAV/IR
 
@@ -51,6 +50,7 @@ Shape bounds:
 Decay bounds:
 - TDC strength and max reduction limits
 - optional TDC slope limit
+- DecayTrim and CounterBass: at most 3 dB added gain and 25 ms added group delay, left out if ringing would not get shorter
 
 ## 4) Confidence-guided correction improves repeatability
 
@@ -64,7 +64,7 @@ Practical effect: small mic-position changes usually alter details, not the whol
 
 ## 5) Phase-domain safeguards
 
-Phase processing is constrained by design:
+Phase processing has these limits:
 - `phase_limit` bounds correction bandwidth
 - Mixed-phase excess correction is faded from LF to HF
 - Mixed-only limits cap excess delay and pre-ringing risk
@@ -90,10 +90,7 @@ Scores then stay comparable when only the grid changes.
 
 DecayCore records:
 - Summary version stamp and key effective parameters
-- run timing breakdown (Read, DSP, ZIP/PNG, Render, Total)
 - expanded System Health warnings for source completeness and risky settings
-
-If two runs differ, diagnostics help explain why.
 
 ## Reproducible-run checklist
 
@@ -104,4 +101,4 @@ If two runs differ, diagnostics help explain why.
 5. Keep phase strategy fixed.
 6. Keep headroom margin and stereo-link policy fixed.
 7. Verify System Health is clean before exporting.
-8. Compare Summary outputs and timing data when validating repeated runs.
+8. Compare Summary outputs when validating repeated runs.

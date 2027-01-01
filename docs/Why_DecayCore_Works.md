@@ -15,7 +15,7 @@ Controlled cuts and bounded shaping do most of the work. Boost is limited to reg
 
 ## 1) Time-domain first, then frequency-domain shaping
 
-In-room measurements combine multiple phenomena:
+An in-room measurement mixes several things:
 - propagation delay (time-of-flight)
 - loudspeaker/crossover behavior
 - room reflections and comb filtering
@@ -49,13 +49,11 @@ DecayCore uses explicit limits, including:
 - `low_bass_cut_hz` / excursion-oriented low-bass safety
 - `reg_strength` to avoid null-filling behavior
 
-These limits contain gain and slope demand, especially around deep nulls.
-
 ## 4) Phase reconstruction with layered safety
 
 Phase correction can improve transients, but only if it is constrained.
 
-DecayCore provides multiple safety layers:
+DecayCore limits it in several ways:
 - `phase_limit` to bound correction bandwidth
 - FDW / A-FDW to reduce reflection-driven phase noise
 - Mixed-phase excess correction fade (LF full correction -> HF no correction)
@@ -65,12 +63,14 @@ DecayCore provides multiple safety layers:
 
 ## 5) TDC targets ringing that EQ alone cannot fix
 
-Room modes are not only amplitude peaks; they are time-domain energy storage.
+Room modes store energy, so they ring as well as raise the level.
 
 Temporal Decay Control (TDC):
 - shapes decay behavior directly
 - is independent from static magnitude EQ
 - includes bounded controls (`tdc_strength`, `tdc_max_reduction_db`, optional `tdc_slope_db_per_oct`)
+
+From version 1.5.4 on, Bounded Phase and Split Phase then add [DecayTrim]({{ '/manual/#decaytrim' | relative_url }}): a short filter fitted to the impulse responses of all microphone positions after the correction is finished. It adjusts level and timing together, and is left out if it would not shorten the ringing. With [CounterBass]({{ '/manual/#counterbass' | relative_url }}), an option, each speaker also plays the other channel quietly in the deep bass to cancel part of its ringing.
 
 ## 6) Headroom and channel consistency are part of DSP safety
 
@@ -89,13 +89,12 @@ For comparisons across settings, DecayCore provides:
 - multi-rate generation with auto-taps time-length mapping
 - deterministic WAV policy aligned with TXT baseline behavior
 
-## 8) Operational transparency
+## 8) Inspecting a run
 
 To inspect a run, use:
 
 - System Health checks for risky settings and missing sources
 - Summary for the version stamp and effective parameters
-- run timing breakdown for read, DSP, export, and render stages
 
 When comparing or adjusting filters:
 

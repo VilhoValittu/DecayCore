@@ -23,6 +23,7 @@ Don't load the export ZIP itself: it also holds the bypass filters, and Roon may
 ## Check before listening
 
 - Filters with subwoofer outputs leave out the Roon ZIP. Use [CamillaDSP]({{ '/playback/camilladsp/' | relative_url }}) for those.
+- With [CounterBass]({{ '/manual/#counterbass' | relative_url }}), the Roon ZIP already sends each channel to both speakers. Load it as it is.
 - Hybrid IIR can't be ticked while the Roon ZIP is, because Roon plays the FIR alone.
 - Start quietly and compare with convolution off at the same volume.
 

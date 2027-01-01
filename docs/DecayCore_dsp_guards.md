@@ -11,24 +11,14 @@ permalink: /how-it-works/guards/
 
 Principled guards define acceptable acoustic behavior. Technical guards prevent invalid math, unsafe array state, and unstable FIR output. This page is the complete guard reference, not a tuning guide.
 
-This document defines all major guard mechanisms in the DSP pipeline and classifies them as either:
-
-- **Principled Guard** → Part of DSP philosophy (defines intended acoustic behavior)
-- **Technical Guard** → Implementation safety mechanism (prevents instability, invalid math, or edge-case failure)
-
-Each guard includes:
-- Location (module level)
-- Typical config keys (if applicable)
-- Pipeline stage
-- Why it exists (design intent)
-- What failure it prevents (engineering perspective)
+Each entry gives the module, the pipeline stage, typical config keys where there are any, why the guard exists, and what it prevents.
 
 ## Principled guards
 
 These define how DecayCore is *intended* to behave acoustically.
 
 ### 1. Mixed Excess Mask (LF-only phase blending)
-**Location:** dsp_phase / mixed-phase logic
+**Location:** dsp/phase_ir_phase_parts/, dsp/phase_ir_phase_models.py
 **Stage:** Phase construction
 
 **Why:**
@@ -135,7 +125,6 @@ Reduces correction strength in low-confidence regions.
 **Stage:** Final normalization
 
 **Config (typical):**
-- auto_headroom_enable
 - auto_gain_spike_threshold_db
 - gain margin (Automatic mode: 1.10 dB)
 
@@ -147,7 +136,7 @@ Keeps the global output level safe. The final headroom gain covers the sinusoida
 - Hidden overload caused by combined boosts
 
 ### 9. GD Gradient Limiter
-**Location:** dsp/decaycore_dsp.py
+**Location:** dsp/phase_ir_phase_gradient.py
 **Stage:** Phase-domain limiting
 
 **Why:**
@@ -156,6 +145,33 @@ Constrains extreme group delay slope (ms/octave), especially in LF.
 **Prevents:**
 - Unrealistic timing behavior
 - Excessively steep excess-phase transitions
+
+### 10. Null Guard
+**Location:** dsp/correction_baseline.py, dsp/mag_shape.py
+**Stage:** Target shaping
+
+**Config (typical):**
+- residual_null_guard_enable
+- null_guard_depth_db (starts at a 5 dB dip, full weight at 10 dB)
+
+**Why:**
+Lowers the target at narrow cancellation nulls, by at most 85 % of the dip's depth and 12 dB. It can only remove boost; it never adds or deepens a cut.
+
+**Prevents:**
+- Boost into cancellation nulls
+
+### 11. DecayTrim and CounterBass Limits
+**Location:** dsp/bass_ringing.py, dsp/bass_support.py, engine_run_parts/bass_ringing_stage.py, engine_run_parts/bass_support_stage.py
+**Stage:** After FIR synthesis (Bounded Phase and Split Phase)
+
+**Why:**
+These filters may only shorten bass ringing. Added gain is limited to 3 dB and added group delay to 25 ms; decay, pre-ringing, bass deviation, and the left/right sum are compared with the finished correction. A design that fails is retried closer to that correction, then dropped for both channels. CounterBass is also held below about 90 Hz and 12 dB below the speaker's correction filter, and its headroom covers both filters playing in phase.
+
+**Prevents:**
+- Longer ringing in neighbouring octaves
+- Audible pre-ringing
+- Different bass timing treatment in the two speakers
+- A stereo image pulled towards the other speaker
 
 ## Technical guards
 
@@ -209,7 +225,7 @@ Keeps numerical behavior stable.
 - Invalid magnitude/phase arrays
 
 ### 5. Frequency Axis Sanitization
-**Location:** dsp_preprocess / dsp_correction
+**Location:** dsp/dsp_preprocess.py, dsp/dsp_correction.py
 **Stage:** Preprocessing
 
 **Why:**
@@ -221,7 +237,7 @@ Guarantees monotonic and unique frequency axis.
 
 ## Dependency map
 
-This section describes which mechanisms typically dominate when multiple guards affect the same risk.
+This map shows which guards usually dominate when several of them affect the same risk.
 
 Legend:
 - A → B : If A is strong, B becomes mostly a safety net.
@@ -271,12 +287,9 @@ Rare last-resort guards:
 - Spike guard
 - NaN sanitization
 
-If a rare guard triggers frequently, treat it as an upstream design issue rather than a tuning feature.
+If a rare guard triggers frequently, look for the cause upstream instead of tuning the guard.
 
 ## Design rule
-
-Principled guards define intended acoustic behavior.
-Technical guards keep the math and structure stable.
 
 Principled guards may be user-adjustable.
 Technical guards must never be disabled.

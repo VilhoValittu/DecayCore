@@ -31,6 +31,7 @@ Tick **HLC convolver file** in Output settings before the run. The export then h
 ## Check before listening
 
 - The Equalizer APO and PipeWire configs name the sample rate they were designed for at the top. Match it to the playback rate.
+- With [CounterBass]({{ '/manual/#counterbass' | relative_url }}), use the whole config and keep the `Support_…` WAV files with the main filters. Each channel then plays from both speakers.
 - Hybrid IIR can't be ticked while any of these boxes is, because these convolvers play the FIR alone.
 - Start quietly and compare with bypass at the same volume.
 

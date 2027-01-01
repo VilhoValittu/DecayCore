@@ -33,7 +33,7 @@ Your saved tap setting stays as it is. Output settings, Setup and START show the
 3. Choose Split Phase or Bounded Phase. Minimum Phase and Linear Phase leave the FIR no phase correction to do.
 4. If your plugin has more or fewer PEQ slots, set **miniDSP PEQ filters / output**. It sits under the miniDSP choice in Output settings and shows while that box is ticked. The default is 10, to match the 2x4 HD.
 
-While miniDSP is ticked, Hybrid IIR and the Equalizer APO, PipeWire, HLC, Roon and JRiver files are unavailable: they would play the FIR without its EQ. The CamillaDSP file carries the same PEQ.
+While miniDSP is ticked, Hybrid IIR and the Equalizer APO, PipeWire, HLC, Roon, JRiver and HQPlayer files are unavailable: they would play the FIR without its EQ. The CamillaDSP file carries the same PEQ. DecayTrim and CounterBass are not used either.
 
 ## Load
 

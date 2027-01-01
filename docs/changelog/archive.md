@@ -577,10 +577,9 @@ firewall for private networks.
 
 ### A small bug, a stronger safety net
 
-This release fixes a small, four-line stereo validation bug with a much longer
-list of safeguards around it. The correction engine has not been broadly
-changed: the extra work makes the existing safety policy more accurate,
-transparent and dependable.
+This release fixes a four-line stereo validation bug and adds a much longer
+list of safeguards around it. The correction engine is mostly unchanged; the
+extra work went into the existing safety checks.
 
 Final FIR validation now evaluates the least favourable left or right channel
 for pre-ringing energy and group delay, while reporting both channels
@@ -589,7 +588,7 @@ room behaviour no longer causes false rejections. Linear-phase centring delay
 is removed before group-delay analysis, eliminating spurious results of around
 1.36 seconds, and unreliable spectral-null points are excluded.
 
-The surrounding failure paths are now deliberately conservative. Missing FIR
+The surrounding failure paths are now conservative. Missing FIR
 validation is rejected, new settings default to rejection while explicitly
 saved warning policies remain compatible, and an all-rejected fallback is
 clearly identified as a hard-gate failure in the report. If the excess-delay
@@ -597,9 +596,7 @@ guard cannot be calculated, excess-phase correction is disabled and the
 diagnostic is retained instead of silently bypassing the safeguard.
 
 Automatic mode's cache version has been advanced so results created under the
-older validation policy cannot be reused. In short: a tiny root cause, a more
-trustworthy final check, and clearer evidence when DecayCore chooses the safe
-fallback.
+older validation policy cannot be reused.
 
 ## [1.3.4] - 19-9-2026
 
@@ -842,11 +839,11 @@ Multi-rate taps now scale by sample-rate family: 44.1/48 kHz uses 65536 taps,
 
 ### Lower memory use after demanding runs
 
-DecayCore now limits its largest DSP caches by both entry count and retained array size. Oversized results are not kept in memory, and runtime caches are cleared when a run ends — including interrupted or failed runs. This prevents high-sample-rate processing and repeated smoothing from leaving hundreds of megabytes reserved while the application is idle, without giving up useful caching during the run itself.
+DecayCore now limits its largest DSP caches by both entry count and retained array size. Oversized results are not kept in memory, and runtime caches are cleared when a run ends, also after an interrupted or failed run. High-sample-rate processing and repeated smoothing no longer leave hundreds of megabytes reserved while the application is idle. Caching during the run still works as before.
 
 Statistics can now stay in array form inside the DSP pipeline and are converted only when needed for output. This avoids unnecessary intermediate copies during memory-intensive processing.
 
-### More accurate and transparent dual-sub integration
+### More accurate dual-sub integration
 
 When AUTO Bass Integration is enabled, the two subwoofer measurement inputs are now available directly on the Basic page. Bass Integration v5 combines separately measured subwoofers as their phase-preserving measured pressure sum, matching the shared mono sub branch used in the exported CamillaDSP configuration without inventing a virtual per-sub delay.
 
@@ -858,9 +855,9 @@ Candidate validation now also checks the mono-centre listening scenario alongsid
 
 Automatic mode is exclusive to packaged releases; source builds continue to offer the complete Basic and Advanced manual workflows.
 
-### Take your filters anywhere with one click
+### Download filters from the results page
 
-The **Download filters (.zip)** button returns at the very bottom of the results page, letting you download all filters and configuration files directly from there — especially useful when DecayCore is running on another computer or device.
+The **Download filters (.zip)** button is back at the bottom of the results page. It downloads all filters and configuration files, which helps when DecayCore is running on another computer or device.
 
 ## Finnish notes from current releases
 
@@ -898,11 +895,11 @@ target-esihaku käyttää aina 44,1 kHz / 65 536 taps
 
 ### Pienempi muistinkäyttö vaativien ajojen jälkeen
 
-DecayCore rajaa nyt suurimmat DSP-välimuistit sekä alkioiden määrän että niihin säilöttyjen taulukoiden koon perusteella. Ylisuuria tuloksia ei jätetä muistiin, ja ajonaikaiset välimuistit tyhjennetään aina ajon päättyessä — myös keskeytyneen tai epäonnistuneen ajon jälkeen. Näin korkean näytteenottotaajuuden käsittely ja toistuvat tasoitukset eivät jätä satoja megatavuja varatuiksi sovelluksen odottaessa, mutta ajon aikana hyödyllinen välimuisti säilyy käytössä.
+DecayCore rajaa nyt suurimmat DSP-välimuistit sekä alkioiden määrän että niihin säilöttyjen taulukoiden koon perusteella. Ylisuuria tuloksia ei jätetä muistiin, ja ajonaikaiset välimuistit tyhjennetään aina ajon päättyessä, myös keskeytyneen tai epäonnistuneen ajon jälkeen. Näin korkean näytteenottotaajuuden käsittely ja toistuvat tasoitukset eivät jätä satoja megatavuja varatuiksi sovelluksen odottaessa, mutta ajon aikana hyödyllinen välimuisti säilyy käytössä.
 
 Tilastotiedot voivat nyt pysyä DSP-putkessa taulukkomuodossa ja ne muunnetaan vasta tulostusta varten. Tämä vähentää tarpeettomia väliaikaisia kopioita muistia vaativassa käsittelyssä.
 
-### Tarkempi ja läpinäkyvämpi kahden subwooferin integrointi
+### Tarkempi kahden subwooferin integrointi
 
 Kun AUTO Bass Integration on käytössä, kahden subwooferin mittaustiedostot voi nyt valita suoraan Basic-sivulta. Bass Integration v5 yhdistää erikseen mitatut subwooferit niiden vaiheen säilyttäväksi mitatuksi äänenpainesummaksi. Malli vastaa viedyssä CamillaDSP-konfiguraatiossa käytettävää yhteistä monosub-lähtöä ilman laskennallista subwooferikohtaista lisäviivettä.
 
@@ -916,9 +913,9 @@ Ehdokkaiden validointi tarkistaa nyt vasemman ja oikean kanavan lisäksi kuuntel
 
 Automaattitila sisältyy julkaisupaketteihin; lähdeversiossa Basic- ja Advanced-tilat toimivat edelleen kokonaisuudessaan.
 
-### Filtterit mukaan yhdellä klikkauksella
+### Filtterien lataus tulossivulta
 
-**Lataa filtterit (.zip)** -painike tekee paluun aivan tulokset sivun pohjalle, lataa kaikki suodattimet ja asetustiedostot suoraan tulossivulta — kätevää erityisesti silloin, kun DecayCore toimii toisella tietokoneella tai laitteella.
+**Lataa filtterit (.zip)** -painike on taas tulossivun alareunassa. Se lataa kaikki suodattimet ja asetustiedostot, mikä on kätevää, kun DecayCore toimii toisella tietokoneella tai laitteella.
 
 ---
 
@@ -926,79 +923,79 @@ Automaattitila sisältyy julkaisupaketteihin; lähdeversiossa Basic- ja Advanced
 
 ## [1.2.1] 31-7-2026
 
-### Adaptive Target v2 — a target that stays a target
+### Adaptive Target v2
 
-Adaptive Target now treats Harman6 as a stable reference instead of mistaking its own bass shelf for room buildup. Room evidence is measured against the baseline curve and evaluated per channel, so one noisy channel can no longer drag the target off course: when left and right disagree, adaptation is reduced or falls back to the Harman6 baseline. Channel level offsets stay neutral.
+Adaptive Target now treats Harman6 as a stable reference instead of mistaking its own bass shelf for room buildup. Room evidence is measured against the baseline curve and evaluated per channel, so one noisy channel no longer skews the target: when left and right disagree, adaptation is reduced or falls back to the Harman6 baseline. Channel level offsets stay neutral.
 
-Every adaptation is bounded to −2.0…+0.75 dB and faded out by 500 Hz, so the target guides the correction instead of quietly becoming a second correction stage. RT60 is now used only as a confidence signal that limits extra bass lift — never as a reason to add it. AUTO no longer applies a separate full-band output tilt or a measurement-derived high-frequency target rise.
+Every adaptation is bounded to −2.0…+0.75 dB and faded out by 500 Hz, so the target does not become a second correction stage. RT60 is now used only as a confidence signal that limits extra bass lift, never as a reason to add it. AUTO no longer applies a separate full-band output tilt or a measurement-derived high-frequency target rise.
 
-Target smoothing (`smooth_oct`) now genuinely affects the synthesised curve, and both the log and the export summary tell you which adaptation was applied — and, if it was not, exactly why.
+Target smoothing (`smooth_oct`) now affects the synthesised curve. The log and the export summary say which adaptation was applied, or why none was.
 
 ### Smoother corrections: Ignore local correction below
 
 I tracked down the cause of the jagged corrected response: it originates in magnitude correction, not in the phase type or the IR window. Because auto-gain shifts the whole curve downwards, the old boost limit no longer recognised local peaks that had moved into negative territory.
 
-The fix is a real threshold based on the locally smoothed response, and it is yours to control:
+The fix is a threshold based on the locally smoothed response, and you can set it yourself:
 
 **Advanced → Shaping → Fine tune → Ignore local correction below (dB)**
 
-The range is `0–3 dB` and the default `2.0 dB` is verified all the way through to the DSP configuration. Set it to `0` to keep every local detail, or raise it for a smoother, more conservative filter.
+The range is `0–3 dB` and the default is `2.0 dB`. Set it to `0` to keep every local detail, or raise it for a smoother, more conservative filter.
 
-### Hybrid IIR — every decibel of modal cut accounted for
+### Hybrid IIR reports how each modal cut is made
 
-Hybrid IIR now follows a clear chain of custody. A cut moved from FIR to IIR is still compensated in FIR. After the FIR limits are applied, the remaining mode is re-analysed, and only a verified residual mode earns an additional uncompensated cut. The total cut always respects the Max cut, confidence, group-delay, priority, voice-risk and residual-authority limits, and Min cut priority now applies to `room_mode` events as well. The peak strength found during measurement fitting also contributes to the safe total limit.
+A cut moved from FIR to IIR is still compensated in FIR. After the FIR limits are applied, the remaining mode is re-analysed, and only a verified residual mode earns an additional uncompensated cut. The total cut always respects the Max cut, confidence, group-delay, priority, voice-risk and residual-authority limits, and Min cut priority now applies to `room_mode` events as well. The peak strength found during measurement fitting also contributes to the safe total limit.
 
-The export summary reports FIR transfer, residual extra, the authority limit and the total cut separately, so you can see precisely how each modal cut was reached.
+The export summary reports FIR transfer, residual extra, the authority limit and the total cut separately.
 
 ### A clearer view of the AUTO run
 
-Steps 1–8 now always sit above the Automatic mode details section, in their own separate bar. Run progress, the selected solution and the details appear below the navigation, so a long AUTO run is easy to follow without losing your place.
+Steps 1–8 now always sit above the Automatic mode details section, in their own separate bar. Run progress, the selected solution and the details appear below the navigation, which makes a long AUTO run easier to follow.
 
 ### Inspect the final FIR around its impulse peak
 
-The Timing view now includes the actual final FIR impulse for each output channel. The impulse is normalized to its main peak, with the peak aligned to `0 ms` and a focused default range of `−25…+50 ms`. This makes pre-ringing and the immediate post-impulse behaviour visible without the full filter length compressing the interesting part of the graph.
+The Timing view now includes the actual final FIR impulse for each output channel. The impulse is normalized to its main peak, with the peak aligned to `0 ms` and a focused default range of `−25…+50 ms`. Pre-ringing and what happens right after the peak are now visible; the full filter length used to compress them.
 
 ### User Manual updated
 
-The manual now documents the AUTO mode Advanced page: which controls remain editable, how locked fields and presets behave, the range, default and effect of Ignore local correction below, the excess-phase and group-delay controls, a pointer to the Hybrid IIR settings, and a reminder that the final values are always confirmed in the export summary.
+The manual now documents the AUTO mode Advanced page: which controls remain editable, how locked fields and presets behave, the range, default and effect of Ignore local correction below, the excess-phase and group-delay controls, and where to find the Hybrid IIR settings. The final values are always in the export summary.
 
 ---
 
-### Adaptive Target v2 — target pysyy targetina
+### Adaptive Target v2
 
-Adaptive Target kohtelee Harman6:ta nyt vakaana kiintopisteenä sen sijaan, että tulkitsisi sen oman bassoshelfin huoneen korostumaksi. Basso lasketaan pohjakäyrään suhteutettuna ja kanavakohtaisesti, joten yksi kohiseva kanava ei enää vedä targetia harhaan: kun vasen ja oikea ovat eri mieltä, adaptointia pienennetään tai palataan Harman6-pohjaan. Kanavien tasosiirrot pysyvät neutraaleina.
+Adaptive Target kohtelee Harman6:ta nyt vakaana kiintopisteenä sen sijaan, että tulkitsisi sen oman bassoshelfin huoneen korostumaksi. Basso lasketaan pohjakäyrään suhteutettuna ja kanavakohtaisesti, joten yksi kohiseva kanava ei enää vääristä targetia: kun vasen ja oikea ovat eri mieltä, adaptointia pienennetään tai palataan Harman6-pohjaan. Kanavien tasosiirrot pysyvät neutraaleina.
 
-Target-muutos on rajattu −2,0…+0,75 dB ja häivytetään pois 500 Hz:iin mennessä, joten target ohjaa korjausta eikä muutu huomaamatta toiseksi korjausvaiheeksi. RT60 toimii nyt vain confidence-signaalina, joka rajoittaa basson lisäystä — se ei koskaan ole syy lisätä sitä. AUTO ei enää käytä erillistä full-band output tiltiä eikä mittausperäistä HF-nousua, joten diskantti pysyy siellä, mihin sen itse asetit.
+Target-muutos on rajattu −2,0…+0,75 dB ja häivytetään pois 500 Hz:iin mennessä, joten siitä ei tule toista korjausvaihetta. RT60 toimii nyt vain confidence-signaalina, joka rajoittaa basson lisäystä. Se ei koskaan ole syy lisätä bassoa. AUTO ei enää käytä erillistä full-band output tiltiä eikä mittausperäistä HF-nousua, joten diskantti pysyy siellä, mihin sen itse asetit.
 
-Targetin tasoitus (`smooth_oct`) vaikuttaa nyt aidosti syntetisoituun käyrään, ja sekä loki että vientiyhteenveto kertovat, mikä adaptointi tehtiin — ja jos sitä ei tehty, miksi..
+Targetin tasoitus (`smooth_oct`) vaikuttaa nyt syntetisoituun käyrään. Loki ja vientiyhteenveto kertovat, mikä adaptointi tehtiin tai miksi sitä ei tehty.
 
 ### Tasaisempi korjaus: Ohita tätä pienemmät paikalliskorjaukset
 
 Sahalaidan syy varmistui: se syntyy magnitudikorjauksessa, ei vaihetyypissä tai IR-ikkunassa. Koska auto-gain siirtää koko käyrää alaspäin, vanha boost-raja ei enää tunnistanut negatiiviselle puolelle siirtyneitä paikallisia korostuksia.
 
-Ratkaisuna on aito, paikalliseen tasoitettuun vasteeseen perustuva raja, jonka säädät itse:
+Ratkaisuna on paikalliseen tasoitettuun vasteeseen perustuva raja, jonka säädät itse:
 
 **Advanced → Shaping → Fine tune → Ohita tätä pienemmät paikalliskorjaukset (dB)**
 
-Säätöalue on `0–3 dB`, ja oletusarvo `2,0 dB` on varmennettu DSP-konfiguraatioon asti. Arvo `0` säilyttää kaiken paikallisen yksityiskohdan, suurempi arvo antaa tasaisemman ja varovaisemman suodattimen.
+Säätöalue on `0–3 dB` ja oletusarvo `2,0 dB`. Arvo `0` säilyttää kaiken paikallisen yksityiskohdan, suurempi arvo antaa tasaisemman ja varovaisemman suodattimen.
 
-### Hybrid IIR — jokainen desibeli modaalileikkausta perusteltuna
+### Hybrid IIR kertoo, miten modaalileikkaus muodostuu
 
-Hybrid IIR noudattaa nyt selkeää ketjua. FIR:ltä IIR:lle siirretty leikkaus kompensoidaan edelleen FIR:ssä. FIR-rajoitusten jälkeen jäljelle jäävä moodi analysoidaan uudelleen, ja vain varmennettu residual-moodi saa kompensoimattoman lisäleikkauksen. Kokonaisleikkaus noudattaa aina Max cut-, confidence-, GD-, priority-, voice-risk- ja residual-authority-rajoja, ja Min cut priority koskee nyt myös `room_mode`-tapahtumia. Myös mittaussovituksen löytämä huippuvoimakkuus osallistuu turvallisen kokonaisrajan määrittämiseen.
+FIR:ltä IIR:lle siirretty leikkaus kompensoidaan edelleen FIR:ssä. FIR-rajoitusten jälkeen jäljelle jäävä moodi analysoidaan uudelleen, ja vain varmennettu residual-moodi saa kompensoimattoman lisäleikkauksen. Kokonaisleikkaus noudattaa aina Max cut-, confidence-, GD-, priority-, voice-risk- ja residual-authority-rajoja, ja Min cut priority koskee nyt myös `room_mode`-tapahtumia. Myös mittaussovituksen löytämä huippuvoimakkuus osallistuu turvallisen kokonaisrajan määrittämiseen.
 
-Vientiyhteenveto raportoi erikseen FIR-siirron, residual-lisäleikkauksen, authority-rajan ja kokonaisleikkauksen, joten näet tarkasti, miten jokainen modaalileikkaus muodostui.
+Vientiyhteenveto raportoi erikseen FIR-siirron, residual-lisäleikkauksen, authority-rajan ja kokonaisleikkauksen.
 
 ### Selkeämpi näkymä AUTO-ajoon
 
-Navigointi 1–8 on nyt aina Automatic mode details -osion yläpuolella ja omassa erillisessä palkissaan. Ajon eteneminen, valittu ratkaisu ja yksityiskohdat näkyvät navigoinnin alla, joten pitkääkin AUTO-ajoa on helppo seurata paikkaa kadottamatta.
+Navigointi 1–8 on nyt aina Automatic mode details -osion yläpuolella ja omassa erillisessä palkissaan. Ajon eteneminen, valittu ratkaisu ja yksityiskohdat näkyvät navigoinnin alla, joten pitkää AUTO-ajoa on helpompi seurata.
 
 ### Lopullinen FIR-impulssi tarkasti huipun ympäriltä
 
-Timing-näkymä näyttää nyt jokaiselle lähtökanavalle todellisen lopullisen FIR-suodattimen impulssin. Impulssi normalisoidaan päähuippuun, huippu kohdistetaan kohtaan `0 ms` ja oletusnäkymä rajataan alueelle `−25…+50 ms`. Näin pre-ringing ja impulssin jälkeinen käyttäytyminen erottuvat ilman, että suodattimen koko pituus litistää kuvaajan olennaisenosan.
+Timing-näkymä näyttää nyt jokaiselle lähtökanavalle todellisen lopullisen FIR-suodattimen impulssin. Impulssi normalisoidaan päähuippuun, huippu kohdistetaan kohtaan `0 ms` ja oletusnäkymä rajataan alueelle `−25…+50 ms`. Pre-ringing ja heti huipun jälkeinen osa näkyvät nyt; aiemmin suodattimen koko pituus litisti ne.
 
 ### Käyttöopas päivitetty
 
-Opas kuvaa nyt AUTO-tilan Advanced-sivun: mitkä säädöt jäävät käyttäjän muokattaviksi, miten lukitut kentät ja presetit toimivat, Ohita tätä pienemmät paikalliskorjaukset -asetuksen alueen, oletusarvon ja vaikutuksen, excess phase- ja GD-säätöjen kuvaukset, viittauksen Hybrid IIR -asetuksiin sekä muistutuksen siitä, että lopulliset arvot tarkistetaan aina vientiyhteenvedosta.
+Opas kuvaa nyt AUTO-tilan Advanced-sivun: mitkä säädöt jäävät käyttäjän muokattaviksi, miten lukitut kentät ja presetit toimivat, Ohita tätä pienemmät paikalliskorjaukset -asetuksen alueen, oletusarvon ja vaikutuksen, excess phase- ja GD-säätöjen kuvaukset sekä viittauksen Hybrid IIR -asetuksiin. Lopulliset arvot näkyvät aina vientiyhteenvedossa.
 
 ---
 
@@ -1008,19 +1005,19 @@ Opas kuvaa nyt AUTO-tilan Advanced-sivun: mitkä säädöt jäävät käyttäjä
 
 You can now download the active target curve from the Target page as a `.txt` file. The file contains the green preview curve at 400 points between 10 and 20,000 Hz, including the level and tilt adjustments from Advanced and Manual modes. Target is compatible almost every program (REW, MSO etc.)
 
-You can also save important target curves as named presets. Save, select, and remove presets directly on the Target page, so your proven starting points are always ready for the next measurement.
+You can also save important target curves as named presets. Save, select, and remove presets directly on the Target page.
 
 ### Clearer graphs and results
 
-Confidence is now shown on its own full-size graph row with a clear 0–100% scale. The overlapping confidence axis has been removed from the Magnitude graph, making it easier to assess measurement reliability at a glance.
+Confidence is now shown on its own full-size graph row with a clear 0–100% scale. The overlapping confidence axis has been removed from the Magnitude graph.
 
-The results graph view has been refreshed for greater clarity. Every graph now also has a ⛶ button that opens it in a maximized view. Close the view with the × button or the Esc key.
+The results graph view has been redesigned. Every graph now also has a ⛶ button that opens it in a maximized view. Close the view with the × button or the Esc key.
 
-Completed results are now found directly in the indicated output folder. The separate ZIP download button and the unnecessary graph-download reference in the completion message have been removed to keep the workflow straightforward.
+Completed results are now found directly in the indicated output folder. The separate ZIP download button and the unnecessary graph-download reference in the completion message have been removed.
 
-### More transparent AUTO-mode scoring
+### What the AUTO-mode score means
 
-The AUTO-mode settings card and result diagnostics now clearly explain that scoring is based on the current measurement and listening room. This makes it reliable for comparing solutions from the same measurement set, but it is not intended for comparisons between different speakers or rooms.
+The AUTO-mode settings card and result diagnostics now explain that scoring is based on the current measurement and listening room. Use it to compare solutions from the same measurement set, not different speakers or rooms.
 
 ---
 
@@ -1028,49 +1025,49 @@ The AUTO-mode settings card and result diagnostics now clearly explain that scor
 
 Target-sivulla voit nyt ladata käytössä olevan tavoitekäyrän `.txt`-tiedostona. Tiedosto sisältää esikatselun vihreän käyrän 400 pisteellä välillä 10–20 000 Hz sekä Advanced- ja Manual-tilan taso- ja tilt-säädöt. Ladattava target on yhteensopiva melkein kaikkien ohjelmien kanssa (REW, MSO jne.)
 
-Tärkeät tavoitekäyrät voi myös tallentaa nimetyiksi esiasetuksiksi. Esiasetuksia on helppo tallentaa, valita ja poistaa suoraan Target-sivulla, joten toimivat lähtökohdat säilyvät aina valmiina seuraavaa mittausta varten.
+Tärkeät tavoitekäyrät voi myös tallentaa nimetyiksi esiasetuksiksi. Esiasetuksia on helppo tallentaa, valita ja poistaa suoraan Target-sivulla.
 
 ### Selkeämmät kuvaajat ja tulokset
 
-Confidence esitetään nyt omana täyskokoisena kuvaajarivinään selkeällä 0–100 % asteikolla. Magnitude-kuvaajan päällekkäinen confidence-akseli on poistettu, jotta mittaustulosten luotettavuus on helpompi nähdä yhdellä silmäyksellä.
+Confidence esitetään nyt omana täyskokoisena kuvaajarivinään selkeällä 0–100 % asteikolla. Magnitude-kuvaajan päällekkäinen confidence-akseli on poistettu.
 
-Tulosten grafiikkanäkymä on uudistettu selkeämmäksi. Jokaisessa kuvaajassa on nyt myös ⛶-painike, jolla valittu kuvaaja avautuu maksimoituun näkymään. Näkymän voi sulkea ×-painikkeesta tai Esc-näppäimellä.
+Tulosten grafiikkanäkymä on uudistettu. Jokaisessa kuvaajassa on nyt myös ⛶-painike, jolla valittu kuvaaja avautuu maksimoituun näkymään. Näkymän voi sulkea ×-painikkeesta tai Esc-näppäimellä.
 
-Valmiit tulokset löytyvät jatkossa suoraan ilmoitetusta tallennuskansiosta. Tulossivulta poistettiin erillinen ZIP-latauspainike ja tarpeeton kuvaajan lataukseen viittaava valmisilmoitus, jotta työnkulku pysyy suoraviivaisena.
+Valmiit tulokset löytyvät jatkossa suoraan ilmoitetusta tallennuskansiosta. Tulossivulta poistettiin erillinen ZIP-latauspainike ja tarpeeton kuvaajan lataukseen viittaava valmisilmoitus.
 
-### Läpinäkyvämpi AUTO-tilan pisteytys
+### Mitä AUTO-tilan pisteet kertovat
 
-AUTO-tilan asetuskortti ja tulosdiagnostiikka kertovat nyt selkeästi, että pisteytys perustuu kyseiseen mittaukseen ja kuunteluhuoneeseen. Se auttaa vertailemaan saman mittauskokonaisuuden ratkaisuja luotettavasti, mutta ei ole tarkoitettu eri kaiuttimien tai huoneiden keskinäiseen vertailuun.
+AUTO-tilan asetuskortti ja tulosdiagnostiikka kertovat nyt, että pisteytys perustuu kyseiseen mittaukseen ja kuunteluhuoneeseen. Sillä voi vertailla saman mittauskokonaisuuden ratkaisuja, mutta ei eri kaiuttimia tai huoneita.
 
 ---
 
 ## [1.1.9]
 
-### Smarter final validation for better AUTO results
+### Final validation of AUTO results
 
-DecayCore 1.1.9 gives AUTO mode a more dependable final say. P6 now validates the three strongest candidates using their actually realised FIR filters, then performs a weighted reranking based on the result. The raw impulse response is resampled only once, keeping the added validation efficient. A warning can promote a better candidate, while a rejected result gives way to an accepted one. The existing hard DSP safety gates always remain the highest priority.
+P6 now validates the three strongest candidates using their finished FIR filters, then performs a weighted reranking based on the result. The raw impulse response is resampled only once to save time. A warning can promote a better candidate, while a rejected result gives way to an accepted one. The existing hard DSP safety gates always remain the highest priority.
 
 If P6 changes the winner, the exact materialised preset is now stored in the cache. Linear-phase FIR filters also receive a dedicated pre-ringing check; minimum-phase and minimum-causal filters skip it where the check is not applicable.
 
 ### More precise and consistent phase correction
 
-Phase authority now uses true log-frequency octave smoothing and stays cleanly at zero above its upper limit. Phase authority and P6 settings also travel through `FilterConfig`, keeping the selected correction policy consistent from optimization to the finished filter.
+Phase authority now uses true log-frequency octave smoothing and stays at zero above its upper limit. Phase authority and P6 settings also go through `FilterConfig`, so optimization and the finished filter use the same correction policy.
 
-### Faster, more trustworthy caching and RT60 analysis
+### Faster caching and RT60 analysis
 
-RT60 smoothing now uses an O(n) prefix-sum implementation. A new 32-entry LRU cache with BLAKE2b content keys, single-flight computation, copied results, and safe generation-based clearing makes repeated analysis faster without allowing stale or shared mutable results to leak between runs.
+RT60 smoothing now uses an O(n) prefix-sum implementation. A new 32-entry LRU cache with BLAKE2b content keys, single-flight computation, copied results, and safe generation-based clearing makes repeated analysis faster and keeps stale or shared mutable results from leaking between runs.
 
 A measured RT60 value always takes priority over fallback cache data. The content-based RT60 cache can be reused across runs, but is never written to disk. Cache identities now cover phase authority, P6, and raw impulse-response data; the cache schema was updated to version 27 and AUTO compatibility to `am42`.
 
-### More robust measurement sessions and wider stereo
+### Measurement sessions and wider stereo
 
 RT60 analysis now uses a peak-anchored 1 s + 6 s window without modifying the raw impulse response. Guided sessions save up to two channels in parallel, but only after all captures at a position are complete.
 
-Stereo linking has also been fixed, delivering a wider stereo image.
+Stereo linking has also been fixed, which gives a wider stereo image.
 
 ### Bass can no longer drop out of AUTO scoring
 
-The lower bound of the AUTO fit score no longer follows the candidate's own correction band. It is now anchored to the estimated −6 dB point of the speakers, raised by the HPF cutoff and the subwoofer crossover where applicable. Uncorrected bass modes therefore always count against a candidate, and the optimizer can no longer improve its score by shrinking the correction band away from the bass — for every filter type. The residual-peak scoring uses the same shared logic.
+The lower bound of the AUTO fit score no longer follows the candidate's own correction band. It is now anchored to the estimated −6 dB point of the speakers, raised by the HPF cutoff and the subwoofer crossover where applicable. Uncorrected bass modes therefore always count against a candidate, and the optimizer can no longer improve its score by shrinking the correction band away from the bass. This applies to every filter type. The residual-peak scoring uses the same shared logic.
 
 ### Optimization goals keep their intent
 
@@ -1078,7 +1075,7 @@ The goals "bass" / "prefer bass", "acoustic", and "hybrid" are no longer collaps
 
 ### Room-adaptive correction bands
 
-Temporal Decay Control and hybrid IIR cuts now narrow their frequency bands to the room's estimated Schroeder frequency, where modal correction is physically justified. The bands only narrow — they never extend beyond the previous 300 Hz and 200 Hz caps.
+Temporal Decay Control and hybrid IIR cuts now narrow their frequency bands to the room's estimated Schroeder frequency, where modal correction is physically justified. The bands only narrow; they never extend beyond the previous 300 Hz and 200 Hz caps.
 
 ### Real decay data for imported measurements
 
@@ -1090,15 +1087,15 @@ New retro-theme. C64 inspirated.
 
 ---
 
-### Älykkäämpi loppuvalidointi parantaa AUTO-tuloksia
+### AUTO-tulosten loppuvalidointi
 
-DecayCore 1.1.9 tekee AUTO-tilan lopullisesta valinnasta entistä luotettavamman. P6 validoi nyt kolme vahvinta ehdokasta niiden oikeasti toteutuneilla FIR-suodattimilla ja tekee tulosten perusteella painotetun uudelleensijoituksen. Raaka impulssivaste näytteistetään uudelleen vain kerran, joten lisävalidointi pysyy tehokkaana. Varoitus voi nostaa paremman ehdokkaan voittajaksi, kun taas hylätty tulos väistyy hyväksytyn tieltä. DSP:n ehdottomat turvarajat säilyvät aina tärkeimpinä.
+P6 validoi nyt kolme vahvinta ehdokasta niiden valmiilla FIR-suodattimilla ja tekee tulosten perusteella painotetun uudelleensijoituksen. Raaka impulssivaste näytteistetään uudelleen vain kerran ajan säästämiseksi. Varoitus voi nostaa paremman ehdokkaan voittajaksi, kun taas hylätty tulos väistyy hyväksytyn tieltä. DSP:n ehdottomat turvarajat säilyvät aina tärkeimpinä.
 
 Jos P6 vaihtaa voittajaa, täsmälleen sama toteutunut asetuspaketti tallentuu nyt myös välimuistiin. Lineaarivaiheiset FIR-suodattimet saavat lisäksi oman pre-ringing-tarkastuksen; minimum phase- ja minimum causal -suodattimilla tarkastus ohitetaan silloin, kun se ei ole sovellettavissa.
 
 ### Tarkempi ja johdonmukaisempi vaiheenkorjaus
 
-Vaiheauktoriteetti käyttää nyt aitoa log-taajuista oktaavitasoitusta ja pysyy ylärajansa jälkeen puhtaasti nollassa. Vaiheauktoriteetin ja P6:n asetukset kulkevat myös `FilterConfigin` kautta, joten valittu korjauspolitiikka säilyy samana optimoinnista valmiiseen suodattimeen asti.
+Vaiheauktoriteetti käyttää nyt aitoa log-taajuista oktaavitasoitusta ja pysyy ylärajansa jälkeen nollassa. Vaiheauktoriteetin ja P6:n asetukset kulkevat myös `FilterConfigin` kautta, joten valittu korjauspolitiikka säilyy samana optimoinnista valmiiseen suodattimeen asti.
 
 ### Nopeampi ja luotettavampi välimuisti sekä RT60-analyysi
 
@@ -1106,15 +1103,15 @@ RT60-tasoitus käyttää nyt O(n)-aikaista prefix sum -laskentaa. Uusi 32 alkion
 
 Mitattu RT60-arvo ohittaa aina fallback-välimuistin tiedot. Sisältöpohjaista RT60-välimuistia voidaan hyödyntää ajojen välillä, mutta sitä ei koskaan kirjoiteta levylle. Välimuistin tunniste huomioi nyt vaiheauktoriteetin, P6:n ja raa'an impulssivasteen tiedot; välimuistiskeema päivitettiin versioon 27 ja AUTO-yhteensopivuus versioon `am42`.
 
-### Varmemmat mittaussessiot ja avarampi stereo
+### Mittaussessiot ja avarampi stereo
 
 RT60-analyysi käyttää nyt impulssihuippuun ankkuroitua 1 s + 6 s analyysi-ikkunaa muuttamatta raakaa impulssivastetta. Ohjattu sessio tallentaa enintään kaksi kanavaa rinnakkain, mutta vasta kun kaikki mittauspaikan kaappaukset ovat valmiit.
 
-Stereo link -toiminto on lisäksi korjattu, ja lopputuloksena on aiempaa avarampi stereokuva.
+Stereo link -toiminto on lisäksi korjattu, ja stereokuva on aiempaa avarampi.
 
 ### Basso ei voi enää pudota AUTO-pisteytyksestä
 
-AUTO-tilan sovituspisteen alaraja ei enää seuraa ehdokkaan omaa korjauskaistaa. Se ankkuroituu nyt kaiuttimien estimoituun −6 dB -pisteeseen, jota HPF-rajataajuus ja subwoofer-jakotaajuus tarvittaessa nostavat. Korjaamattomat bassomoodit lasketaan siten aina ehdokasta vastaan, eikä optimoija voi enää parantaa pistettään kutistamalla korjauskaistaa basson yläpuolelle — millään suodatintyypillä. Residuaalipiikkien pisteytys käyttää samaa jaettua logiikkaa.
+AUTO-tilan sovituspisteen alaraja ei enää seuraa ehdokkaan omaa korjauskaistaa. Se ankkuroituu nyt kaiuttimien estimoituun −6 dB -pisteeseen, jota HPF-rajataajuus ja subwoofer-jakotaajuus tarvittaessa nostavat. Korjaamattomat bassomoodit lasketaan siten aina ehdokasta vastaan, eikä optimoija voi enää parantaa pistettään kutistamalla korjauskaistaa basson yläpuolelle millään suodatintyypillä. Residuaalipiikkien pisteytys käyttää samaa jaettua logiikkaa.
 
 ### Optimointitavoitteet säilyttävät tarkoituksensa
 
@@ -1122,7 +1119,7 @@ Tavoitteita "bass" / "prefer bass", "acoustic" ja "hybrid" ei enää litistetä 
 
 ### Huoneeseen mukautuvat korjauskaistat
 
-Temporal Decay Control ja hybridi-IIR-leikkaukset kaventavat nyt taajuuskaistansa huoneen estimoituun Schroeder-taajuuteen, jossa modaalinen korjaus on fysikaalisesti perusteltua. Kaistat vain kapenevat — ne eivät koskaan ylitä aiempia 300 Hz:n ja 200 Hz:n ylärajoja.
+Temporal Decay Control ja hybridi-IIR-leikkaukset kaventavat nyt taajuuskaistansa huoneen estimoituun Schroeder-taajuuteen, jossa modaalinen korjaus on fysikaalisesti perusteltua. Kaistat vain kapenevat; ne eivät koskaan ylitä aiempia 300 Hz:n ja 200 Hz:n ylärajoja.
 
 ### Aitoa jälkikaiuntadataa importatuille mittauksille
 
@@ -1198,14 +1195,14 @@ Lisätty ohjeistus äänenvoimakkuuden säätämiseen mittauksen aikana.
 
 ### Automatic mode: bass correction restored for every filter type
 
-Fixed an issue where automatic mode could leave low-frequency room modes uncorrected — the
+Fixed an issue where automatic mode could leave low-frequency room modes uncorrected: the
 correction range started around 120–140 Hz instead of reaching down to the high-pass cutoff.
 The residual-peak score was measured only inside the chosen correction band, so the optimizer
 could "hide" an uncorrected bass mode by raising the lower correction bound (mag_c_min) above it
 and scoring a clean (but bass-less) result. The residual window is now anchored to the high-pass
-cutoff — and to the subwoofer crossover when bass integration is active — instead of the
+cutoff, and to the subwoofer crossover when bass integration is active, instead of the
 optimizer-chosen lower bound, so uncorrected bass modes are always penalised and automatic mode
-corrects the bass for every filter type. The Asymmetric (low-latency) filter additionally gets
+corrects the bass for every filter type. The Asymmetric (low-latency) filter also gets
 softened deep-bass residual scoring, because its short pre-ring window leaves a partly
 unavoidable residual that should not push the optimizer away from correcting the bass.
 
@@ -1215,7 +1212,7 @@ Cache versions were bumped; previous automatic-mode results are recomputed on th
 
 ### Automaattitila: basson korjaus palautettu kaikille filtterityypeille
 
-Korjattu vika, jossa automaattitila saattoi jättää matalat huonemoodit korjaamatta — korjausalue
+Korjattu vika, jossa automaattitila saattoi jättää matalat huonemoodit korjaamatta: korjausalue
 alkoi vasta noin 120–140 Hz:stä sen sijaan että olisi ulottunut alas ylipäästösuotimen
 rajataajuuteen asti. Residual-peak-pisteytys mitattiin vain valitulla korjauskaistalla, joten
 optimointi pystyi "piilottamaan" korjaamattoman bassomoodin nostamalla korjauksen alarajan
@@ -1234,7 +1231,7 @@ Cache-versiot päivitettiin; aiemmat automaattitilan tulokset lasketaan uudellee
 ## [1.1.6] - 21-6-2026
 
 ### Rust replaces Numba
-Rust replaces Numba from version 1.1.6 onward. This results in significantly smaller packaged builds of the application. No other functional changes.
+Rust replaces Numba from version 1.1.6 onward. The packaged builds are much smaller. No other functional changes.
 
 ---
 
@@ -1273,125 +1270,121 @@ Jos tapsien määrä on alle 65536 niin ohjelma tekee HPF:n IIR-muodossa. Näin 
 
 ## [1.1.4] - 19-6-2026
 
-### Bass Integration v2 — phase done right
+### Bass Integration v2
 
-The headline of this release is a rebuilt bass integration engine. Instead of chasing the flattest possible magnitude response, v2 optimizes for the best possible phase behavior through the crossover region — the part that actually determines how tight, fast, and connected the low end feels. The result is bass that locks in with the mains, with cleaner transients and a more cohesive transition between subwoofer and main speakers.
+The bass integration engine has been rebuilt. v2 optimizes phase behavior through the crossover region instead of chasing the flattest possible magnitude response. The result is cleaner transients and a more cohesive transition between subwoofer and main speakers.
 
 ### Higher-resolution exports
 
-Multi-rate export now reaches even further, adding 352.8 kHz and 384 kHz to the available export sample rates. High-resolution and DSD-adjacent workflows are now fully covered, so you can match the exact rate your playback chain expects without resampling.
+Multi-rate export now includes 352.8 kHz and 384 kHz, so you can match the rate your playback chain expects without resampling.
 
-### More accurate, more reliable filtering
+### More accurate filtering
 
-Several improvements sharpen the core DSP. The −6 dB calculation is now more robust, giving more dependable crossover and bandwidth measurements. Stereo policy and filter generation have been reworked with new guard thresholds and smoothing functions, producing cleaner, more stable filters and fewer edge-case surprises across a wider range of measurements.
+The −6 dB calculation is more reliable, which improves crossover and bandwidth measurements. Stereo policy and filter generation have new guard thresholds and smoothing functions, so filters are more stable across different measurements.
 
-### Better AUTO results out of the box
+### Cache winner polish on by default
 
-Cache winner polish is now enabled by default. AUTO mode automatically refines its best candidate, so you get a more finished result without changing any settings — better default quality with zero extra effort.
+Cache winner polish is now enabled by default. AUTO mode refines its best candidate without any change to your settings.
 
 ---
 
-### Bass Integration v2 — vaiheenkorjaus pääosassa
+### Bass Integration v2
 
-Tämän julkaisun terävintä kärkeä on uudelleenrakennettu Bass Integration-moottori. Sen sijaan, että v2 tavoittelisi mahdollisimman tasaista vastetta, se optimoi parhaan mahdollisen vaihekäyttäytymisen jakotaajuusalueella — juuri sen osan, joka ratkaisee, miten tiukalta, nopealta ja yhtenäiseltä matalat taajuudet tuntuvat. Lopputuloksena basso lukittuu pääkaiuttimiin, transientit ovat puhtaampia ja siirtymä subwooferin ja pääkaiuttimien välillä on puhtaampi.
+Bass Integration -moottori on rakennettu uudelleen. v2 optimoi vaihekäyttäytymistä jakotaajuusalueella eikä tavoittele mahdollisimman tasaista vastetta. Tuloksena transientit ja siirtymä subwooferin ja pääkaiuttimien välillä ovat puhtaampia.
 
-### Korkeamman resoluution vientiformaatit
+### Korkeammat näytteenottotaajuudet viennissä
 
-Monitaajuusvienti yltää nyt entistä korkeammille taajuuksille : valittaviin näytteenottotaajuuksiin on lisätty 352,8 kHz ja 384 kHz. Tapsien määrä on kova. Korkearesoluutioiset ja DSD formaatit ovat nyt täysin edustettuina, joten dsp:si voi valita juuri sen taajuuden valmiista paketista, jota toistoketjusi odottaa, ilman tarvetta uudelleen näytteistämiselle.
+Monitaajuusvientiin on lisätty 352,8 kHz ja 384 kHz. Tapsien määrä on kova. Voit valita valmiista paketista juuri sen taajuuden, jota toistoketjusi odottaa, ilman uudelleennäytteistystä.
 
-### Tarkempi ja luotettavampi DSP-moottori
+### Tarkempi DSP-moottori
 
-Useat parannukset terävöittävät DSP-moottoria. −6 dB:n laskenta on nyt vakaampi, mikä antaa luotettavammat tulokset jakotaajuuksien laskentaan. Stereo-policy ja suodattimien generointi on uudistettu uusilla suojakynnyksillä ja pehmennysfunktioilla, mikä tuottaa puhtaampia ja vakaampia suodattimia sekä vakaamman lopputuloksen erillaisilla mittausdatoilla.
+−6 dB:n laskenta on nyt vakaampi, mikä antaa luotettavammat tulokset jakotaajuuksien laskentaan. Stereo-policy ja suodattimien generointi käyttävät uusia suojakynnyksiä ja pehmennysfunktioita, joten suodattimet ovat vakaampia erilaisilla mittausdatoilla.
 
-### Parempia AUTO-tuloksia suoraan oletuksena
+### Voittajan viimeistely oletuksena
 
-Välimuistin voittajan viimeistely on nyt oletuksena käytössä. AUTO-tila hienosäätää automaattisesti parhaan ehdokkaansa, joten saat viimeistellymmän tuloksen muuttamatta mitään asetuksia — parempi oletuslaatu ilman ylimääräistä vaivaa. Toimii myös toisella ajolla, kun cache-ajo on käytössä.
+Välimuistin voittajan viimeistely on nyt oletuksena käytössä. AUTO-tila hienosäätää parhaan ehdokkaansa ilman asetusten muuttamista. Toimii myös toisella ajolla, kun cache-ajo on käytössä.
 
 ---
 
 ## [1.1.3] - 14-6-2026
 
-### New UI — cleaner, faster, more polished
+### New UI
 
-DecayCore 1.1.3 brings a clear visual refresh to the NiceGUI app. The new layout is easier to scan, sections feel more consistent, and important controls are easier to find without digging through the page. Basic, Advanced, Target, Files, Window, and XO views now feel more connected, making the whole workflow smoother from setup to export.
+The NiceGUI app has a new layout. Sections are more consistent and important controls are easier to find in the Basic, Advanced, Target, Files, Window, and XO views.
 
-### Better guidance and clearer everyday use
+### Target preview, manual and themes
 
-This release also improves the small details that shape daily use. Target preview information is presented more clearly, the User Manual dialog is cleaner and easier to close, and responsive theme updates help the app look better across different screen sizes. Even simple actions now feel more focused.
+Target preview information is clearer, the User Manual dialog is easier to close, and the themes adapt better to different screen sizes.
 
-### Linux measurement — easier routing, better subwoofer handling
+### Linux measurement
 
-Built-in measurement has been improved especially for Linux users. Output-channel handling for subwoofer measurements is now more robust, routing is clearer, and the measurement UI does a better job of supporting real-world device setups. The result is a simpler measurement path with less guesswork and better confidence when selecting outputs and running captures.
+Built-in measurement has been improved especially for Linux users. Output-channel handling for subwoofer measurements is more reliable, routing is clearer, and choosing outputs takes less guesswork.
 
 ---
 
 ## [1.1.2.1] - 13-6-2026
 
-### AUTO Mode cache compatibility — cleaner upgrades, fewer stale decisions
+### AUTO mode cache compatibility
 
-DecayCore 1.1.2.1 is a focused reliability update for AUTO mode. Cache and target-search compatibility markers have been refreshed so new search behavior is not mixed with older stored results. In practice, this makes upgrades feel safer and more predictable: AUTO mode starts from the right assumptions, avoids reusing outdated target-trial data, and keeps its decisions aligned with the latest logic.
-
-### Smoother day-to-day use
-
-This is a small release, but an important one for trust. If you move to 1.1.2.1 after earlier 1.1.x builds, DecayCore is now better at knowing when old cache data should be left behind, helping searches stay consistent instead of inheriting stale optimization history.
+Cache and target-search compatibility markers have been updated, so new search behavior is not mixed with older stored results. After upgrading from an earlier 1.1.x build, AUTO mode no longer reuses outdated target-trial data.
 
 ---
 
 ## [1.1.2] - 12-6-2026
 
-### Phase correction — a major step forward in timing and focus
+### Phase correction
 
-DecayCore 1.1.2 delivers a significant upgrade to phase correction. The new behavior improves timing precision and stereo focus more confidently, while staying conservative where the measurement does not support aggressive correction. In practice, this means cleaner transients, better coherence through the critical correction range, and a more natural result without pushing phase work too far.
+Phase correction improves timing precision and stereo focus more than before. It stays conservative where the measurement does not support stronger correction.
 
-### Mixed-phase behavior — stronger benefits, safer boundaries
+### Mixed-phase behavior
 
-Mixed-phase correction now does a better job of turning real acoustic evidence into audible improvement. DecayCore is more selective about where phase correction is useful, more careful around risky regions, and better at preserving stable behavior above the frequencies where room correction should stay restrained.
+Mixed-phase correction is more selective about where phase correction is useful, more careful in risky regions, and more stable above the frequencies where room correction should stay restrained.
 
-### Better real-world confidence
+### Benefit against risk
 
-This release also improves how DecayCore balances phase benefit against phase risk in real rooms. The result is a more trustworthy correction profile: stronger where timing cleanup helps, calmer where the room or measurement suggests caution.
+Phase benefit is now weighed against phase risk more carefully: correction is stronger where it helps timing and weaker where the room or measurement calls for caution.
 
 ---
 
 ## [1.1.1] - 11-6-2026
 
-### Measurement blending — smarter multi-position merging
+### Multi-position merging
 
-DecayCore now combines multi-position measurements more carefully. Low frequencies still benefit from shared room averaging, the middle range blends smoothly, and the high end stays anchored to the main listening position. That means cleaner results and fewer unwanted high-frequency dips.
+DecayCore now combines multi-position measurements more carefully. Low frequencies still benefit from shared room averaging, the middle range blends smoothly, and the high end stays anchored to the main listening position. This reduces unwanted high-frequency dips.
 
-### Acoustic confidence — more reliable decisions in real rooms
+### Acoustic confidence
 
-Confidence and modal detection are now more robust against noisy measurement data. New frequency-local thresholds help DecayCore keep clear bass problems in focus while ignoring misleading high-frequency noise.
+Confidence and modal detection now tolerate noisy measurement data better. New frequency-local thresholds pick out clear bass problems and ignore misleading high-frequency noise.
 
-### RT60 and stability — stronger support for difficult measurements
+### RT60 fitting
 
-RT60 fitting is now more resistant to spikes and outliers, giving DecayCore a steadier view of room decay. Cache handling has also been updated so the new analysis logic stays consistent and predictable in AUTO mode.
+RT60 fitting is now more resistant to spikes and outliers. Cache handling has been updated to match the new analysis logic in AUTO mode.
 
 ---
 
 ## [1.1.0] - 11-6-2026
 
-### AUTO Mode — More room-aware correction decisions
+### AUTO mode
 
-DecayCore's AUTO mode now makes correction decisions from a stronger acoustic model. Modal support, decay need, confidence, repeatability, null risk, and reflection risk are evaluated together, helping the filter focus on problems the measurement actually supports while staying conservative around uncertain or risky regions.
+AUTO mode now evaluates modal support, decay need, confidence, repeatability, null risk, and reflection risk together. The filter corrects problems the measurement supports and stays conservative in uncertain or risky regions.
 
-### Residual peaks — Smarter handling of stubborn bass problems
+### Residual peaks
 
-Residual peak analysis is now more modal-aware. DecayCore can distinguish real room-mode buildup from ordinary ripple more reliably, promote well-supported modal residuals, and refine the winner around the frequencies that matter most. This improves cleanup of stubborn low-frequency peaks without turning AUTO mode into an over-correction engine.
+Residual peak analysis tells real room-mode buildup from ordinary ripple more reliably, and refines the winner around well-supported modal residuals. This cleans up stubborn low-frequency peaks without over-correcting.
 
-### Bass correction — Better confidence where the room allows it
+### Bass correction
 
-Low-frequency correction is now easier to unlock when the measurement is consistent. Q-factor estimation, robust gradient checks, adaptive RT60 delta limits, and tuned confidence thresholds help DecayCore separate correctable bass buildup from low-confidence measurement artifacts.
+Low-frequency correction is now easier to unlock when the measurement is consistent. Q-factor estimation, gradient checks, adaptive RT60 delta limits, and tuned confidence thresholds help DecayCore separate correctable bass buildup from low-confidence measurement artifacts.
 
-### Hybrid IIR + FIR — More useful modal targeting
+### Hybrid IIR + FIR
 
-Hybrid IIR modal cuts are now better integrated with residual peak winner polish. When a supported modal peak remains after FIR correction, AUTO mode can explore a targeted Hybrid IIR option with safer frequency bounds and confidence-aware gating. The default upper modal range has been expanded to 200 Hz for rooms where the evidence supports it.
+Hybrid IIR modal cuts now work better with residual peak winner polish. When a supported modal peak remains after FIR correction, AUTO mode can explore a targeted Hybrid IIR option with safer frequency bounds and confidence-aware gating. The default upper modal range has been expanded to 200 Hz for rooms where the evidence supports it.
 
-### Advanced controls and reporting — Clearer, more inspectable results
+### Advanced controls and reporting
 
-Advanced confidence-pull controls now expose frequency range and separate cut/boost shaping behavior. Presets have been updated, and result summaries report the applied confidence-pull behavior more clearly, making it easier to understand why the final filter is cautious, assertive, or somewhere in between.
+Advanced confidence-pull controls now expose frequency range and separate cut/boost shaping behavior. Presets have been updated, and result summaries report the applied confidence-pull behavior more clearly.
 
-### Reliability — Cache signatures updated for the new acoustic policy
+### Cache signatures
 
 AUTO cache signatures now include the updated residual peak scoring, gain authority, confidence model, and Hybrid IIR policy details. This prevents older cached decisions from being reused under the new 1.1.0 acoustic logic.
 
@@ -1399,29 +1392,29 @@ AUTO cache signatures now include the updated residual peak scoring, gain author
 
 ## [1.0.9.3] - 9-6-2026
 
-### Target Synthesis — Enhanced cache and algorithm stability
+### Target synthesis cache
 
-Target curve synthesis now includes algorithm versioning in cache keys, ensuring compatibility across updates. This prevents stale cached targets from being incorrectly reused when synthesis logic changes, guaranteeing more reliable and predictable results in AUTO mode.
+Cache keys for target curve synthesis now include the algorithm version. Old cached targets are not reused when the synthesis logic changes.
 
-### Prediction Plot — Clearer target visualization
+### Prediction plot
 
-The prediction plot now prominently displays selected targets, making it easy to see which house curve is being applied to your measurement. Visual clarity has been improved for faster interpretation of target-curve choices and correction alignment.
+The prediction plot now shows the selected target, so you can see which house curve is applied to your measurement.
 
 ### Refined null guard handling
 
-The null guard target implementation now features improved maximum frequency constraints, providing better control over bass region protection and preventing overly aggressive corrections in critical low-frequency bands.
+The null guard target has improved maximum-frequency limits. They protect the bass region better and prevent overly aggressive low-frequency correction.
 
 ---
 
 ## [1.0.9.2] - 8-6-2026
 
-### Documentation — Enhanced User Manual and clarity
+### User Manual
 
-The User Manual has been significantly improved with clearer descriptions of the Crossover (XO) Phase Model and better real-world examples. A new performance example demonstrates DecayCore's effectiveness on actual challenging room measurements, making it easier to understand what the tool can achieve in practice.
+The User Manual describes the Crossover (XO) Phase Model more clearly and has better examples, including a new one from a difficult room measurement.
 
-### Results — Improved badge rendering and formatting
+### Results badges
 
-Status badges and performance indicators are now rendered more cleanly and consistently throughout the results interface. Enhanced formatting makes it easier to scan and interpret measurement quality, correction confidence, and acoustic improvement at a glance.
+Status badges and performance indicators are now drawn consistently across the results page, so measurement quality, correction confidence, and acoustic improvement are easier to read.
 
 ---
 
@@ -1435,51 +1428,51 @@ Status badges and performance indicators are now rendered more cleanly and consi
 
 ## [1.0.9] - 5-6-2026
 
-### Shutdown — Cleaner application control
+### Shutdown
 
-Closing DecayCore is now simpler. A new Quit button and tab-close shutdown cleanly close the server without manual intervention. The application now exits gracefully on all platforms.
+A new Quit button closes the server, and so does closing the browser tab. This works on all platforms.
 
-### AUTO Mode — Improved cache and stability
+### AUTO mode cache
 
-The automatic mode cache is now version-aware, ensuring old cache data doesn't get mixed with new results. The `mag_c_min` handling has been unified across all components, making results more predictable and reliable across different measurement conditions.
+The automatic mode cache now tracks its version, so old cache data is not mixed with new results. `mag_c_min` is handled the same way in all components.
 
-### macOS — Enhanced app bundle
+### macOS app bundle
 
-The macOS application now includes a convenient Start_Decay.command launcher, making it easier to start the app. Measurement directory handling improved and app bundle identifier updated for better system integration.
+The macOS application now includes a Start_Decay.command launcher. Measurement directory handling has been improved and the app bundle identifier updated.
 
-### Error handling — Safer audio backend
+### Audio backend errors
 
-Audio backend issues (such as PortAudio errors) are now handled with clean error messages instead of crashes. Measurement startup is more robust even on systems with challenging audio configurations.
+Audio backend issues (such as PortAudio errors) now give an error message instead of a crash. Measurement starts more reliably on systems with difficult audio configurations.
 
-### Code quality — Comprehensive testing and documentation
+### Tests and documentation
 
-Added extensive test coverage for configuration, UI state management, and health checks. Internal DSP architecture documentation is clearer to support future development.
+Added tests for configuration, UI state management, and health checks. The internal DSP architecture documentation is clearer.
 
 ---
 
 ## [1.0.8] - 4-6-2026
 
-### UI — Details panel auto-scrolling
+### Details panel scrolls by itself
 
-During long AUTO mode runs, the details panel now automatically scrolls to show the latest updates as they arrive. No more manual scrolling needed to follow the search progress in real time.
+During long AUTO mode runs, the details panel now automatically scrolls to the latest updates.
 
-### Adaptive Target — Tuned bass response
+### Adaptive Target bass
 
-The Adaptive target strategy now delivers +2 dB more bass energy, improving the perceived low-frequency balance and punch. This tuning is based on measured RT60 decay data for more accurate, room-aware results.
+The Adaptive target strategy now gives +2 dB more bass, for better low-frequency balance and punch. The tuning is based on measured RT60 decay data.
 
-### AUTO Mode — Relaxed RT60 constraint for bass boost
+### Relaxed RT60 limit for bass boost
 
-The RT60 delta limit has been increased to 4 dB, allowing AUTO mode to apply the full bass boost range without overly conservative gating. Rooms with varying bass decay characteristics can now achieve stronger, more confident low-frequency correction when the measurement supports it.
+The RT60 delta limit has been increased to 4 dB, so AUTO mode can use the full bass boost range. Rooms where bass decay varies can get stronger low-frequency correction when the measurement supports it.
 
 ---
 
 ## [1.0.7] - 31-5-2026
 
-### Results — Hybrid IIR/FIR cuts now shown in overview
+### Hybrid IIR/FIR cuts shown in the results overview
 
-When using Hybrid IIR + FIR mode, the designed modal cuts are now listed in the results overview. Each applied biquad cut is shown along with rejection reasons for any candidates that were ruled out, making it easy to see exactly what was corrected and why some cuts were skipped.
+When using Hybrid IIR + FIR mode, the designed modal cuts are now listed in the results overview. Each applied biquad cut is shown along with rejection reasons for any candidates that were ruled out.
 
-### Plots — updated colors and contrast
+### Plot colors and contrast
 
 The color palette for prediction and results plots has been revised. Curves are now easier to distinguish from each other on both light and dark backgrounds.
 
@@ -1491,32 +1484,32 @@ The color palette for prediction and results plots has been revised. Curves are 
 
 ## [1.0.6] - 26-5-2026
 
-### Hybrid IIR + FIR bass correction — new feature
+### New: Hybrid IIR + FIR bass correction
 
 DecayCore can now combine a small set of IIR Peaking EQ biquad cuts with the standard FIR filter to handle the narrowest, most stubborn room modes more precisely.
 
 - **Targeted narrow-mode cuts**: the hybrid stage detects confirmed modal peaks in the bass using confidence and group-delay excess thresholds, then designs conservative IIR cuts (no boosts ever). The FIR magnitude target is adjusted so the FIR corrects only what the IIR leaves behind.
-- **CamillaDSP integration**: the designed biquads are exported as Peaking EQ filter entries in the CamillaDSP YAML configuration alongside the FIR convolver, ready to deploy as a two-stage pipeline.
+- **CamillaDSP integration**: the designed biquads are exported as Peaking EQ filter entries in the CamillaDSP YAML configuration alongside the FIR convolver.
 - **Conservative by default**: disabled by default. Up to 3 cuts per channel, limited to the 20–150 Hz range, with minimum confidence and group-delay excess requirements. Controlled from the Advanced tab.
 
-### Adaptive Target — new target strategy
+### New target strategy: Adaptive
 
 AUTO mode now offers three target selection strategies. The new `Adaptive` mode derives a custom target directly from room measurements instead of searching through built-in curves.
 
-- **Faster runs**: skips the multi-curve search phase entirely. When you have a clear room measurement, Adaptive can reach a good starting filter significantly faster than the default search.
+- **Faster runs**: skips the multi-curve search phase entirely. When you have a clear room measurement, Adaptive can reach a good starting filter much faster than the default search.
 - **Room-aware target synthesis**: starts from a Harman6-style reference and adjusts bass buildup and tilt compensation based on what the measurement actually shows. When RT60 data is available (automatic with DecayCore's built-in measurement tool), the compensation is further refined using measured decay times across bass, mid, and treble bands.
-- **Best with built-in measurements**: RT60 data is captured automatically when you measure with DecayCore's integrated tool. External REW or WAV imports typically do not include RT60 data — in that case, the `Auto: search best built-in` strategy remains the safer and more thorough choice.
+- **Best with built-in measurements**: RT60 data is captured automatically when you measure with DecayCore's integrated tool. External REW or WAV imports typically do not include RT60 data. In that case, the `Auto: search best built-in` strategy remains the safer and more thorough choice.
 
-### Bass Integration — Direct DAC improvements
+### Bass Integration: Direct DAC
 - **Dual subwoofer support**: AUTO mode can now average two subwoofer measurements together before integration, improving reliability when two subs are in use.
 - **Allpass filter option**: Direct DAC bass integration can now apply an allpass filter to improve sub-to-main phase alignment. The option is selectable from the UI and AUTO mode can choose it automatically.
-- **Smarter integration scoring**: cancellation risk evaluation, guard band handling, and group-delay thresholds have all been tightened. More integration candidates are now correctly rejected before they reach the winner stage.
-- **Clearer rejection reasons**: when a bass integration candidate is dropped, the reason is now logged explicitly so it is easy to understand why a particular configuration was ruled out.
+- **Integration scoring**: cancellation risk evaluation, guard band handling, and group-delay thresholds have all been tightened. More integration candidates are now correctly rejected before they reach the winner stage.
+- **Clearer rejection reasons**: when a bass integration candidate is dropped, the reason is now logged.
 
 ### Auto mode
-- **Winner rationale**: AUTO mode now explains why a particular filter was selected, including the key factors that made it the winner. This appears in the diagnostics and search results sections.
+- **Winner rationale**: AUTO mode now explains why a particular filter was selected. This appears in the diagnostics and search results sections.
 - **Per-run compute context**: auto mode now builds a stable computation context at run start and caches intermediate results within that run, reducing redundant recalculation during long searches.
-- **Measurement metadata identity**: the measurement identity is now tracked more precisely through DSP policy, ensuring the cache correctly separates results that differ only in measurement or policy details.
+- **Measurement metadata identity**: the measurement identity is now tracked more precisely through DSP policy, so the cache separates results that differ only in measurement or policy details.
 - Corrected the maximum safe boost cap to 8 dB for consistency across all code paths.
 
 ### Measurement
@@ -1533,18 +1526,18 @@ AUTO mode now offers three target selection strategies. The new `Adaptive` mode 
 
 ## [1.0.5] - 19-5-2026
 
-### Performance / Auto mode — major speedup without quality loss
+### Performance / Auto mode: faster at the same quality
 - **Parallel target curve evaluation**: target curve trials now run concurrently via ProcessPool workers instead of sequentially, substantially reducing the target selection phase duration.
-- **Dynamic ripple constraints for Optuna**: search refinement now uses measurement-adaptive ripple bounds, shrinking the search space more efficiently and converging to better results with fewer trials.
-- **Improved local refinement**: new exploration floor calculation and enhanced candidate filtering steer local search toward promising regions, eliminating wasted trials.
-- **Tuned Optuna parameters**: search configuration updated based on performance profiling — trial counts reduced where they add no value, increased where they matter.
-- **Earlier candidate filtering**: weak candidates are pruned earlier in the search, preventing poor choices from advancing to later stages and accelerating convergence.
+- **Dynamic ripple constraints for Optuna**: search refinement now uses measurement-adaptive ripple bounds, so the search space shrinks faster and better results need fewer trials.
+- **Local refinement**: a new exploration floor calculation and better candidate filtering steer local search toward promising regions and waste fewer trials.
+- **Tuned Optuna parameters**: search configuration updated based on performance profiling. Trial counts were reduced where they add no value and increased where they matter.
+- **Earlier candidate filtering**: weak candidates are pruned earlier in the search and no longer reach later stages.
 - Added IR validation metrics to the finalization stage to verify winner quality before selection is locked.
 - Improved validation feedback is now surfaced more clearly on the results page.
 - Added dynamic search space shrinking: when local refinement finds a strong anchor, the variation range contracts automatically.
 
 ### UI
-- Condensed auto mode status messages for improved clarity and information density during a run.
+- Shortened auto mode status messages during a run.
 - Improved error handling and logging across several modules.
 
 ### Cleanup
