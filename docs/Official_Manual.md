@@ -109,14 +109,14 @@ TDC must not create boost or substitute a visually attractive decay estimate for
 
 TDC works on the target per frequency. What still rings after the finished correction is a mismatch between a mode's level and its phase, which shows only in the impulse response. Bounded Phase and Split Phase therefore end with DecayTrim: one short causal least-squares filter per speaker, designed on the measured impulse responses after the finished FIR and convolved into it.
 
-- **Input:** the impulse response of every microphone position of the session, solved together. If a position is missing or belongs to another session, one response is used.
+- **Input:** the impulse response of every microphone position of a DecayCore session, solved together. Both speakers need at least five positions; with fewer, the solution would fit those points only. If a position is missing, belongs to another session or has an unusable response, DecayTrim is left out.
 - **Goal:** the corrected level itself, smoothed to half an octave and made minimum phase, with the natural timing between subwoofer and main speaker kept. What is left after the first 50 ms weighs most. It does not flatten the response further.
 - **Left and right together:** when the time between the speakers is verified, both filters are solved at once and their sum is a goal too. Otherwise, or when that pair is refused, each speaker is designed alone.
 - **Range:** about 30–160 Hz, no added latency, average 30–150 Hz level held. Every departure from the finished correction costs, so frequencies the positions disagree on stay as they were.
 - **Limits:** at most 3 dB of added gain and 25 ms of added group delay; no meaningful increase in energy before the direct sound; decay in the 63 Hz octave must not get longer, and in the 31.5 and 125 Hz octaves by at most 10 %.
 - **Final check:** the pair must shorten the 63 Hz decay by at least 3 % on average, pass FIR validation, and not worsen the bass deviation or the left/right sum beyond fixed limits. A design that fails is tried again closer to the finished correction, then dropped. Both channels get the filter or neither does.
 
-It runs once per exported sample rate on the selected filter, never during the Automatic search. It is not used with other filter types, Bass Integration or separate subwoofer outputs, Hybrid IIR, miniDSP PEQ, FIRs with less than 450 ms after the main peak, corrections that do not cover 40–160 Hz, or measurements without an impulse response. The Summary reports the result or the reason.
+It runs once per exported sample rate on the selected filter, never during the Automatic search. It is not used with other filter types, Bass Integration or separate subwoofer outputs, Hybrid IIR, miniDSP PEQ, FIRs with less than 450 ms after the main peak, corrections that do not cover 40–160 Hz, or measurements made with other programs. The Summary reports the result or the reason.
 
 ### CounterBass
 

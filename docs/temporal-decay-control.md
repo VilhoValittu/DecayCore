@@ -22,7 +22,7 @@ TDC uses decay evidence to form a low-frequency reduction separate from target m
 
 From version 1.5.4 on, TDC is no longer the only part that works on decay. **Bounded Phase** and **Split Phase** filters end with DecayTrim, a short extra filter fitted to the measured impulse responses after the rest of the correction is finished. TDC cuts level where energy lingers; DecayTrim adjusts level and timing together so that the note stops sooner. It works at about 30–160 Hz, keeps the average bass level, adds no latency, and is built into the exported FIR.
 
-It uses every microphone position of a guided session at once, so measuring several positions helps. If it would not shorten the ringing clearly, or a safety limit would be exceeded, it is left out and the Summary says why.
+It needs left and right measured with DecayCore at five or more microphone positions, and uses all of them at once. If it would not shorten the ringing clearly, or a safety limit would be exceeded, it is left out and the Summary says why.
 
 ## CounterBass
 

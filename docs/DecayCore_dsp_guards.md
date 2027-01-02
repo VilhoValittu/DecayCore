@@ -165,7 +165,7 @@ Lowers the target at narrow cancellation nulls, by at most 85 % of the dip's dep
 **Stage:** After FIR synthesis (Bounded Phase and Split Phase)
 
 **Why:**
-These filters may only shorten bass ringing. Added gain is limited to 3 dB and added group delay to 25 ms; decay, pre-ringing, bass deviation, and the left/right sum are compared with the finished correction. A design that fails is retried closer to that correction, then dropped for both channels. CounterBass is also held below about 90 Hz and 12 dB below the speaker's correction filter, and its headroom covers both filters playing in phase.
+These filters may only shorten bass ringing. Both need at least five microphone positions of a DecayCore measurement, because a filter fitted to fewer holds at those points only. Added gain is limited to 3 dB and added group delay to 25 ms; decay, pre-ringing, bass deviation, and the left/right sum are compared with the finished correction. A design that fails is retried closer to that correction, then dropped for both channels. CounterBass is also held below about 90 Hz and 12 dB below the speaker's correction filter, and its headroom covers both filters playing in phase.
 
 **Prevents:**
 - Longer ringing in neighbouring octaves

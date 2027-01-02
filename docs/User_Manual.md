@@ -241,14 +241,14 @@ From version 1.5.4 on, **Bounded Phase** and **Split Phase** filters end with De
 
 TDC decides how much to cut. DecayTrim comes after the finished correction and looks at what still rings in the measured impulse responses, then adjusts level and timing together. The average bass level stays the same. When the measurement verifies the time between the speakers, left and right are designed together, so that bass playing from both also stops sooner.
 
-What helps it:
+What it needs:
 
-- Measure several listening positions with the guided measurement. The filter is then fitted to all of them at once, not to one microphone spot. Seven positions is the default; three is a good start when time is short.
-- Keep the whole session folder together. For a saved session the `position_01`, `position_02`… folders must stay beside `final`. If one is missing, only one response is used.
+- Left and right measured with DecayCore at five or more microphone positions. Seven is the default. The filter is then fitted to all of them at once, not to one microphone spot. Files from other programs do not qualify.
+- The whole session folder. For a saved session the `position_01`, `position_02`… folders must stay beside `final`. If one is missing, DecayTrim is left out.
 
-It needs a WAV measurement or a guided one, because a text export has no impulse response. It is also left out with Bass Integration, Hybrid IIR and miniDSP files, with short FIRs, when the correction range does not cover 40–160 Hz, and when it would not shorten the ringing clearly or would break a safety limit. Both speakers get it or neither does.
+It is also left out with Bass Integration, Hybrid IIR and miniDSP files, with short FIRs, when the correction range does not cover 40–160 Hz, and when it would not shorten the ringing clearly or would break a safety limit. Both speakers get it or neither does.
 
-The results page notes when it was used. **DECAYTRIM, BASS RINGING FILTER** in the Summary gives the predicted decay with and without it, the number of microphone positions, or the reason it was left out.
+On **Setup**, the Bounded Phase and Split Phase cards name DecayTrim only when your settings and the loaded measurement allow it. Otherwise the card tells why not. The results page notes when it was used. **DECAYTRIM, BASS RINGING FILTER** in the Summary gives the predicted decay with and without it, the number of microphone positions, or the reason it was left out.
 
 ### CounterBass
 
@@ -444,7 +444,7 @@ Lower the upper correction limit, choose a gentler target, increase smoothing, o
 
 ### Bass still rings
 
-Confirm that the measurement is reliable and TDC is active where needed. Check **DECAYTRIM, BASS RINGING FILTER** in the Summary: if it was not applied, the reason is there. Measuring several positions gives it more to work with. With five or more positions you can also try **CounterBass**. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
+Confirm that the measurement is reliable and TDC is active where needed. Check **DECAYTRIM, BASS RINGING FILTER** in the Summary: if it was not applied, the reason is there. It needs at least five microphone positions measured with DecayCore. With them you can also try **CounterBass**. A persistent room mode may need speaker or listening-position changes, acoustic treatment, or a carefully verified Hybrid IIR cut.
 
 ### Stereo image is unstable
 

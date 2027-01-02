@@ -6,6 +6,49 @@ permalink: /changelog/archive/
 
 This archive preserves earlier release notes and Finnish translations removed from the shorter main changelog. Return to the [current changelog]({{ '/changelog/' | relative_url }}).
 
+## [1.5.0] - 5-12-2026
+
+### Measure with the filter
+
+Measure a speaker through your last filter or a saved one on the Measure page, and see how close it comes to the prediction. DecayCore applies the filter itself, so no player setup is needed. Only 48 kHz filters are supported.
+
+The graph shows magnitude, phase or group delay, with the filter's target behind the magnitude curve.
+
+### New Automatic mode goal: Full range
+
+Full range corrects the bass the way Balanced does, then evens out the rest of the range in gentle 1/1 octave steps, by at most +3 or -6 dB. Boost fades out above 10 kHz.
+
+### No clipping on loud music
+
+Each final filter is tested with loud, limited pink noise and turned down if it would clip. Automatic filters play at least 1 dB quieter, and their high-pass stops at 24 dB/oct. Earlier Automatic results are rebuilt.
+
+### Same bass at every tap count and sample rate
+
+The bass correction no longer changes with the tap count or sample rate. Before, the same measurement could give filters up to 3 dB apart in the bass.
+
+### More bass from Prefer bass
+
+Prefer bass now gives more bass, without boosting into room peaks. The finish line shows the real correction boost instead of 0.0 dB.
+
+### Run progress you can follow
+
+The run card names the filter type and current step, shows the time left once it can be measured, and has a Stop button. With All four filter types, each finished type shows its score while the next one runs.
+
+### Warning for measurements from other programs
+
+DecayCore tells you when a measurement was not made with DecayCore, in the sidebar, the Choose files dialog and the result. Such files still work, but DecayCore's own measurements give the best result.
+
+### Clearer graphs
+
+Response graphs show the deviation from the target in a panel of their own, with the measurement as a thin grey line. Hovering shows every curve's value at once. Measure and Target graphs follow the light or dark theme.
+
+### Also fixed
+
+- TXT measurements without phase data no longer get phase correction for timing that was never measured.
+- TXT files with duplicated or out-of-order rows load, and errors name the file.
+- In Advanced mode with manual level, the target tilt reaches the filter once instead of twice.
+- With a gain margin set, the subwoofer no longer plays louder than the mains.
+
 ## [1.4.9] - 2-12-2026
 
 ### Full speed on Windows in the background

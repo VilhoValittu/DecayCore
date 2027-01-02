@@ -25,7 +25,7 @@ An option for **Bounded Phase** and **Split Phase**: each speaker also plays the
 
 ## DecayTrim
 
-A short filter at the end of **Bounded Phase** and **Split Phase** correction that makes bass at about 30–160 Hz stop sooner. It is fitted to the impulse responses of all measured microphone positions and built into the exported FIR. Available from version 1.5.4 on.
+A short filter at the end of **Bounded Phase** and **Split Phase** correction that makes bass at about 30–160 Hz stop sooner. It is fitted to the impulse responses of all measured microphone positions, at least five measured with DecayCore, and built into the exported FIR. Available from version 1.5.4 on.
 
 ## Excess phase
 
