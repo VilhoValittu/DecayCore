@@ -6,6 +6,20 @@ permalink: /changelog/archive/
 
 This archive preserves earlier release notes and Finnish translations removed from the shorter main changelog. Return to the [current changelog]({{ '/changelog/' | relative_url }}).
 
+## [1.4.9] - 2-12-2026
+
+### Full speed on Windows in the background
+
+Windows 11 slowed DecayCore down to save power when its console window was minimized or behind other windows, which is usual during an Automatic run. DecayCore now turns this off. A test run took 74 s instead of 115 s. The filters stay the same.
+
+### Same inputs, same filter
+
+Earlier runs no longer steer Automatic mode, so the same measurement and settings give the same filter every time. Repeating a finished run reuses its filter and takes seconds instead of minutes. Earlier Automatic results are rebuilt.
+
+### Steadier pre-ringing guard
+
+The pre-ringing guard on the final filter now acts in proportion to how far the filter is over its limit. Before, going just over could change the response by up to 4.7 dB.
+
 ## [1.4.8] - 29-11-2026
 
 ### Better group delay correction

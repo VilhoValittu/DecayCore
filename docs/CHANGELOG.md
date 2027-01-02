@@ -11,6 +11,22 @@ This page contains the five latest stable releases. [Older releases and Finnish 
 
 ## [Unreleased]
 
+## [1.5.5] - 2-1-2027
+
+Earlier Automatic results are rebuilt.
+
+### Less ringing at the very bottom
+
+When the filter cuts the lowest bass, the cut now continues below the point where your subwoofers roll off. Before, it ended in a step that could ring around 20 Hz. In my test with subwoofers, the predicted decay at 20 Hz went from 177 to 151 ms; in one other room it got longer. Speakers that roll off above 25 Hz are not affected.
+
+### DecayTrim and CounterBass respect the left-right limit
+
+Both now stay within the limit that the rest of the correction has for the left-right difference in the bass. If one of them would go over it, DecayCore tries a gentler version, or leaves it out.
+
+### DecayTrim and CounterBass in the manual
+
+The manual in the program now explains what they do and what they need.
+
 ## [1.5.4_beta7] - 1-1-2027
 
 This is a beta. Earlier Automatic results are rebuilt.
@@ -193,17 +209,3 @@ Response graphs show the deviation from the target in a panel of their own, with
 - TXT files with duplicated or out-of-order rows load, and errors name the file.
 - In Advanced mode with manual level, the target tilt reaches the filter once instead of twice.
 - With a gain margin set, the subwoofer no longer plays louder than the mains.
-
-## [1.4.9] - 2-12-2026
-
-### Full speed on Windows in the background
-
-Windows 11 slowed DecayCore down to save power when its console window was minimized or behind other windows, which is usual during an Automatic run. DecayCore now turns this off. A test run took 74 s instead of 115 s. The filters stay the same.
-
-### Same inputs, same filter
-
-Earlier runs no longer steer Automatic mode, so the same measurement and settings give the same filter every time. Repeating a finished run reuses its filter and takes seconds instead of minutes. Earlier Automatic results are rebuilt.
-
-### Steadier pre-ringing guard
-
-The pre-ringing guard on the final filter now acts in proportion to how far the filter is over its limit. Before, going just over could change the response by up to 4.7 dB.
