@@ -18,6 +18,17 @@ DecayCore helps you measure what is happening and build FIR correction filters f
 
 > DecayCore was formerly called CamillaFIR. The name changed to avoid confusion with CamillaDSP; full CamillaDSP compatibility remains.
 
+## Bass that stops sooner
+
+![Predicted bass decay in one real room. Around 63 Hz with both speakers playing: 75 ms with the correction only, 38 ms with DecayTrim, 33 ms with DecayTrim and CounterBass. Right speaker at 40 Hz: 157 ms with no filter, 94 ms with a traditional Linear Phase filter, 39 ms with Bounded Phase and both](docs/pics/decaytrim-counterbass.png)
+
+Equalization sets how loud the bass is. DecayTrim and CounterBass work on how long it lasts.
+
+- **DecayTrim** is a short filter at the end of the correction, fitted to every microphone position at once. Bounded Phase and Split Phase filters get it automatically when it shortens the ringing. It adds no latency.
+- **CounterBass** lets each speaker help damp the other one's bass below about 90 Hz. Switch it on in Output settings. It needs at least five microphone positions and a player that can send each channel to both speakers.
+
+These are predictions from one room measured at seven positions with version 1.5.5. Linear Phase is there only to compare with a traditional filter type; it cannot use DecayTrim or CounterBass. How much CounterBass adds depends on the room: in simulated rooms it averaged only about 1 %. Both are in the packaged release. [See how they work](https://vilhovalittu.github.io/DecayCore/temporal-decay-control/#decaytrim).
+
 ## At a glance
 
 | | |
